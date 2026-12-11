@@ -32,10 +32,12 @@ def pop_cap(level: int) -> int:
 def trait_counts(unit_names: Iterable[str], unit_lookup: dict[str, dict]) -> dict[str, int]:
     """场上羁绊计数。只统计场上（不含备战席），且每个单位只算一次。"""
     counts: dict[str, int] = {}
+    seen: set[str] = set()
     for name in unit_names:
         u = unit_lookup.get(name)
-        if not u:
+        if not u or name in seen:
             continue
+        seen.add(name)
         for t in u["traits"]:
             counts[t] = counts.get(t, 0) + 1
     return counts

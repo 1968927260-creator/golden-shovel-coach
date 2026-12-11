@@ -278,8 +278,10 @@ function renderPool() {
 
 function traitStats() {
   const counts = new Map();
+  const seen = new Set();               // 同名弈子上多只，但羁绊只算一份
   for (const u of state.slots) {
-    if (!u) continue;
+    if (!u || seen.has(u.name)) continue;
+    seen.add(u.name);
     for (const t of (state.unitsByName.get(u.name)?.traits || [])) counts.set(t, (counts.get(t) || 0) + 1);
   }
   const list = [];
@@ -653,7 +655,6 @@ function moveUnit(src, target) {
       state.slots[target.index] = state.bench[src.index];
       state.bench[src.index] = current || null;
     } else {
-      if (isUnitPlaced(src.name)) { toast("这个弈子已经在棋盘上了"); return; }
       if (!current && onBoard() >= cap) { toast(`已经 ${cap} 人口了，升级或先下场一个`); return; }
       if (current) pushToBench(current);
       state.slots[target.index] = { name: src.name, star: 1, items: [] };
@@ -661,7 +662,7 @@ function moveUnit(src, target) {
   } else if (target.kind === "bench") {
     const existing = state.bench[target.index];
     if (src.kind === "pool") {
-      if (existing || isUnitPlaced(src.name)) { if (existing) return; toast("这个弈子已经在棋盘上了"); return; }
+      if (existing) return;
       state.bench[target.index] = { name: src.name, star: 1, items: [] };
     } else if (src.kind === "slot") {
       state.bench[target.index] = state.slots[src.index];
@@ -715,15 +716,8 @@ function equipTo(target, name) {
   renderAll(); save();
 }
 
-// 同名弈子是否已在棋盘或备战席（同一弈子只能存在一个）
-function isUnitPlaced(name) {
-  return state.slots.some((u) => u && u.name === name)
-    || state.bench.some((u) => u && u.name === name);
-}
-
 function addFromPool(name) {
   if (!state.unitsByName.has(name)) return;
-  if (isUnitPlaced(name)) { toast("这个弈子已经在棋盘上了"); return; }
   if (onBoard() < popCap()) {
     const idx = state.slots.findIndex((x) => !x);
     if (idx >= 0) {
