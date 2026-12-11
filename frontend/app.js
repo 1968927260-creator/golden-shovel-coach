@@ -25,7 +25,6 @@ const state = {
   level: 7, gold: 20, stage: "3-2", hp: 60,
   selected: null,
   pool: { cost: null, q: "", trait: "" },
-  priorityItems: [],      // 推荐阵容的优先装备（棋盘下方三格）
   owned: [],                 // 手里拥有的散件/成装
   augments: [],              // 已选海克斯（最多 3 个）
   augmentList: [],
@@ -192,7 +191,6 @@ function renderAll() {
   renderTraits();
   renderStarPop();
   renderLoadout();
-  renderPriorityItems(state.priorityItems || []);
   syncPhaseTabs();
   syncInputs();
 }
@@ -390,23 +388,6 @@ function craftableList() {
   return out;
 }
 
-// 优先装备里还没着落的几件，差哪个散件
-function priorityGaps() {
-  const have = {};
-  state.owned.forEach((n) => { have[n] = (have[n] || 0) + 1; });
-  const onBoardItems = state.slots.filter(Boolean).flatMap((u) => u.items || [])
-    .concat(state.bench.filter(Boolean).flatMap((u) => u.items || []));
-  return (state.priorityItems || []).filter((n) => n && !onBoardItems.includes(n)).map((n) => {
-    const it = itemInfo(n);
-    const comp = it.composition || [];
-    const need = {};
-    comp.forEach((c) => { need[c] = (need[c] || 0) + 1; });
-    const lack = Object.keys(need).filter((c) => (have[c] || 0) < need[c])
-      .map((c) => `${c}${need[c] > 1 ? " ×" + (need[c] - (have[c] || 0)) : ""}`);
-    return { name: n, lack, ready: comp.length === 2 && lack.length === 0 };
-  });
-}
-
 function renderCraft() {
   const box = $("craft-box");
   if (!box) return;
@@ -418,13 +399,6 @@ function renderCraft() {
         return `<button class="chip craftable" data-craft="${esc(n)}" title="用 ${esc((it.composition || []).join(" + "))} 合成">${ic}${esc(n)}</button>`;
       }).join("")
     : '<span class="muted">手里的散件还凑不出一件成装</span>';
-  const gaps = priorityGaps();
-  $("craft-hint").innerHTML = gaps.length
-    ? gaps.map((g) => `<div>${g.ready
-        ? `<b>${esc(g.name)}</b> 散件已齐，点上面的名字直接合成`
-        : `<b>${esc(g.name)}</b> 还差 ${esc(g.lack.join("、"))}`}</div>`).join("")
-    : "";
-  $("craft-hint").hidden = !gaps.length;
 }
 
 function renderLoadout() {
@@ -679,6 +653,7 @@ function moveUnit(src, target) {
       state.slots[target.index] = state.bench[src.index];
       state.bench[src.index] = current || null;
     } else {
+      if (isUnitPlaced(src.name)) { toast("这个弈子已经在棋盘上了"); return; }
       if (!current && onBoard() >= cap) { toast(`已经 ${cap} 人口了，升级或先下场一个`); return; }
       if (current) pushToBench(current);
       state.slots[target.index] = { name: src.name, star: 1, items: [] };
@@ -686,7 +661,7 @@ function moveUnit(src, target) {
   } else if (target.kind === "bench") {
     const existing = state.bench[target.index];
     if (src.kind === "pool") {
-      if (existing) return;
+      if (existing || isUnitPlaced(src.name)) { if (existing) return; toast("这个弈子已经在棋盘上了"); return; }
       state.bench[target.index] = { name: src.name, star: 1, items: [] };
     } else if (src.kind === "slot") {
       state.bench[target.index] = state.slots[src.index];
@@ -740,8 +715,15 @@ function equipTo(target, name) {
   renderAll(); save();
 }
 
+// 同名弈子是否已在棋盘或备战席（同一弈子只能存在一个）
+function isUnitPlaced(name) {
+  return state.slots.some((u) => u && u.name === name)
+    || state.bench.some((u) => u && u.name === name);
+}
+
 function addFromPool(name) {
   if (!state.unitsByName.has(name)) return;
+  if (isUnitPlaced(name)) { toast("这个弈子已经在棋盘上了"); return; }
   if (onBoard() < popCap()) {
     const idx = state.slots.findIndex((x) => !x);
     if (idx >= 0) {
@@ -1230,30 +1212,11 @@ const BD_LABELS = {
   level_fit: "等级匹配", pivot: "转型成本（越低越好）",
 };
 
-function renderPriorityItems(list) {
-  const box = $("priority-items");
-  if (!box) return;
-  box.innerHTML = [0, 1, 2].map((i) => {
-    const n = list[i];
-    if (!n) return `<div class="pr-slot empty"><span>+</span></div>`;
-    const info = itemInfo(n);
-    return `<div class="pr-slot" title="${esc(n)}">${info.icon ? `<img src="${esc(info.icon)}" alt="">` : esc(String(n).slice(-1))}</div>`;
-  }).join("");
-}
-
 function renderRecommendation(r) {
   if (!r.matches || !r.matches.length) {
     $("rec-body").innerHTML = `<div class="notice">${esc((r.notes || ["没有匹配到可用阵容"])[0])}</div>`;
     return;
   }
-  // 棋盘下方「优先装备」：取第一套推荐阵容里出现最多的装备
-  const top = r.matches[0] || {};
-  const comp = state.comps.find((c) => c.id === top.comp_id) || state.comps.find((c) => c.name === top.name);
-  const prio = [];
-  for (const u of (comp?.board || [])) for (const it of (u.items || [])) if (!prio.includes(it)) prio.push(it);
-  state.priorityItems = prio.slice(0, 3);
-  renderPriorityItems(state.priorityItems);
-
   const traits = (r.current_traits || []).filter((t) => t.count >= 2)
     .map((t) => `<span class="chip ${t.tier_index != null ? "active" : ""}">${esc(t.name)} ${t.count}${t.tier_index != null ? " · 已激活" : ""}</span>`).join("");
 

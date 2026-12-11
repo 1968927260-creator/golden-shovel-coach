@@ -911,27 +911,6 @@ main { grid-template-columns: 252px minmax(0, 1fr) 366px; align-items: start; }
 .hex.selected .inner { background: #35204d; }
 .hex.selected { background: var(--accent); }
 
-/* 优先装备 */
-.priority-row {
-  display: flex; align-items: center; gap: 12px;
-  margin: 10px 4px 2px; padding: 8px 12px;
-  border-radius: 12px; border: 1px solid var(--line);
-  background: rgba(26,14,44,.72);
-}
-.pr-label { font-size: 12px; color: var(--gold); flex: none; letter-spacing: 1px; }
-.pr-slots { display: flex; align-items: center; gap: 14px; }
-.pr-slot {
-  position: relative; width: 36px; height: 36px; border-radius: 9px;
-  display: grid; place-items: center;
-  background: rgba(126,84,190,.28); border: 1px solid rgba(206,168,255,.36);
-}
-.pr-slot img { width: 28px; height: 28px; object-fit: contain; }
-.pr-slot:not(:last-child)::after {
-  content: "›"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
-  font-size: 12px; color: rgba(206,168,255,.6);
-}
-.pr-slot.empty { border-style: dashed; color: var(--muted); font-size: 15px; }
-
 /* 响应式：三栏 → 两栏 → 单栏 */
 @media (max-width: 1240px) {
   main { grid-template-columns: 224px minmax(0, 1fr); }
@@ -955,7 +934,6 @@ main { grid-template-columns: 252px minmax(0, 1fr) 366px; align-items: start; }
   .hex-row.odd { margin-left: 26px; }
   .hex .stars { font-size: 10px; }
   .bench { gap: 4px; }
-  .pr-slot { width: 32px; height: 32px; }
 }
 
 /* 榜单宽表在窄屏横向滚动，不撑破页面 */
@@ -1053,8 +1031,6 @@ body.dragging * { cursor: grabbing; }
   .hex-row.odd { margin-left: 22px; }
   .hex .stars { font-size: 9px; }
   .hex-board { gap: 0; }
-  .pr-label { font-size: 11px; }
-  .pr-slot { width: 34px; height: 34px; }
 
   .bench { grid-template-columns: repeat(9, 1fr); gap: 4px; }
   .rail-pane { max-height: none; border: 0; background: transparent; padding: 0; }
@@ -1359,9 +1335,6 @@ body.no-anim .rail, body.no-anim .side-col { transition: none !important; }
 /* ---------- V9 装备合成 ---------- */
 .chip.craftable { border-color: rgba(255, 214, 120, .55); box-shadow: inset 0 0 0 1px rgba(255, 214, 120, .14); }
 .chip.craftable:hover { border-color: #ffd678; }
-.craft-hint { margin: 2px 0 6px; font-size: 11px; line-height: 1.5; color: var(--muted); }
-.craft-hint b { color: var(--gold); font-weight: 600; }
-.craft-hint div { display: block; }
 .td-cands { margin-top: 10px; }
 .td-cands p { margin: 0 0 6px; font-size: 12px; opacity: .7; }
 .td-cands > div { display: flex; flex-wrap: wrap; gap: 6px; }
