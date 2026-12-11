@@ -1,0 +1,3326 @@
+{
+ "label": "S18 赛季",
+ "units": [
+  {
+   "api_name": "DA_Gromp18_AP",
+   "name": "魔沼蛙",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "峡谷野怪",
+    "魔战士"
+   ]
+  },
+  {
+   "api_name": "DA_Murkwolf18",
+   "name": "暗影狼",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "峡谷野怪",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Sentry",
+   "name": "苍蓝哨戒",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "峡谷野怪",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "DA_Cinderling18",
+   "name": "绯红树怪",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "峡谷野怪",
+    "猎人"
+   ]
+  },
+  {
+   "api_name": "DA_Scuttlecrab18",
+   "name": "峡谷迅捷蟹",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "峡谷野怪",
+    "主宰"
+   ]
+  },
+  {
+   "api_name": "DA_Krug18",
+   "name": "远古石甲虫",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "峡谷野怪",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_Sentinel18",
+   "name": "苍蓝雕纹魔像",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "峡谷野怪",
+    "重装战士",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "DA_Brambleback18",
+   "name": "绯红印记树怪",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "峡谷野怪",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Xayah",
+   "name": "霞",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "永恒之森",
+    "花仙子",
+    "迅捷射手"
+   ]
+  },
+  {
+   "api_name": "DA_18_Ornn",
+   "name": "奥恩",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "永恒之森",
+    "护卫"
+   ]
+  },
+  {
+   "api_name": "DA_Nidalee18_AP",
+   "name": "奈德丽",
+   "cost": 4,
+   "role": "Support",
+   "traits": [
+    "野兽之灵",
+    "魔战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Hecarim",
+   "name": "赫卡里姆",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "永恒之森",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Ezreal",
+   "name": "伊泽瑞尔",
+   "cost": 4,
+   "role": "Support",
+   "traits": [
+    "永恒之森",
+    "裁决使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Azir",
+   "name": "阿兹尔",
+   "cost": 3,
+   "role": "Support",
+   "traits": [
+    "黑荆棘",
+    "裁决使",
+    "召唤师"
+   ]
+  },
+  {
+   "api_name": "DA_18_RekSai",
+   "name": "雷克塞",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "黑荆棘",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Veigar",
+   "name": "维迦",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "黑荆棘",
+    "约德尔人和朋友",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Maokai",
+   "name": "茂凯",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "远古树精",
+    "主宰"
+   ]
+  },
+  {
+   "api_name": "DA_18_Malphite",
+   "name": "墨菲特",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "黑荆棘",
+    "魔岩巨兽"
+   ]
+  },
+  {
+   "api_name": "DA_18_Yorick",
+   "name": "约里克",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "灵魂莲华",
+    "主宰",
+    "召唤师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Yunara",
+   "name": "芸阿娜",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "灵魂莲华",
+    "裁决使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Sett",
+   "name": "瑟提",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "灵魂莲华",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Ahri",
+   "name": "阿狸",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "灵魂莲华",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Ashe",
+   "name": "艾希",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "灵魂莲华",
+    "猎人"
+   ]
+  },
+  {
+   "api_name": "DA_18_Elise",
+   "name": "伊莉丝",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "魔女",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Caitlyn",
+   "name": "凯特琳",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "魔女",
+    "猎人"
+   ]
+  },
+  {
+   "api_name": "DA_18_Cassiopeia",
+   "name": "卡西奥佩娅",
+   "cost": 3,
+   "role": "Support",
+   "traits": [
+    "魔女",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Morgana",
+   "name": "莫甘娜",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "魔女",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "DA_18_Rakan",
+   "name": "洛",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "花仙子",
+    "主宰",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lillia",
+   "name": "莉莉娅",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "花仙子",
+    "护卫"
+   ]
+  },
+  {
+   "api_name": "DA_18_Kobuko",
+   "name": "可酷伯",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "约德尔人和朋友",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Teemo",
+   "name": "提莫",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "约德尔人和朋友",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "DA_18_Rammus",
+   "name": "拉莫斯",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "约德尔人和朋友",
+    "护卫"
+   ]
+  },
+  {
+   "api_name": "DA_18_GnarSmall",
+   "name": "纳尔",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "永恒之森",
+    "约德尔人和朋友",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Tristana",
+   "name": "崔丝塔娜",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "花仙子",
+    "约德尔人和朋友",
+    "猎人"
+   ]
+  },
+  {
+   "api_name": "DA_18_Sivir",
+   "name": "希维尔",
+   "cost": 4,
+   "role": "Support",
+   "traits": [
+    "野兽之灵",
+    "猎人"
+   ]
+  },
+  {
+   "api_name": "DA_Vi18",
+   "name": "蔚",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "野兽之灵",
+    "主宰"
+   ]
+  },
+  {
+   "api_name": "DA_18_Akali_AD",
+   "name": "阿卡丽",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "地狱火",
+    "魔战士",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Varus",
+   "name": "韦鲁斯",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "地狱火",
+    "迅捷射手"
+   ]
+  },
+  {
+   "api_name": "DA_Amumu18",
+   "name": "阿木木",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "地狱火",
+    "主宰"
+   ]
+  },
+  {
+   "api_name": "DA_18_Kennen",
+   "name": "凯南",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "地狱火",
+    "裁决使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Aphelios",
+   "name": "厄斐琉斯",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "月蚀骑士",
+    "迅捷射手"
+   ]
+  },
+  {
+   "api_name": "DA_18_Diana",
+   "name": "黛安娜",
+   "cost": 3,
+   "role": "Support",
+   "traits": [
+    "月蚀骑士",
+    "狂战士",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Alune",
+   "name": "拉露恩",
+   "cost": 5,
+   "role": "APCaster",
+   "traits": [
+    "月华神女",
+    "月蚀骑士",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Leona",
+   "name": "蕾欧娜",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "日蚀骑士",
+    "护卫"
+   ]
+  },
+  {
+   "api_name": "DA_18_Kayle",
+   "name": "凯尔",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "日蚀骑士",
+    "迅捷射手"
+   ]
+  },
+  {
+   "api_name": "DA_18_Sejuani",
+   "name": "瑟庄妮",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "日蚀骑士",
+    "主宰"
+   ]
+  },
+  {
+   "api_name": "DA_18_KhaZix",
+   "name": "卡兹克",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "宿敌"
+   ]
+  },
+  {
+   "api_name": "DA_18_Rengar",
+   "name": "雷恩加尔",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "宿敌"
+   ]
+  },
+  {
+   "api_name": "DA_KogMaw18_AD",
+   "name": "克格莫",
+   "cost": 3,
+   "role": "Support",
+   "traits": [
+    "帝王斑蝶",
+    "魔战士",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "DA_18_Zyra",
+   "name": "婕拉",
+   "cost": 4,
+   "role": "Support",
+   "traits": [
+    "荆棘之兴",
+    "召唤师"
+   ]
+  },
+  {
+   "api_name": "DA_Fiddlesticks18",
+   "name": "费德提克",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "绝命花妖",
+    "护卫",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_Soraka",
+   "name": "索拉卡",
+   "cost": 4,
+   "role": "Support",
+   "traits": [
+    "绝命花妖",
+    "裁决使"
+   ]
+  },
+  {
+   "api_name": "DA_Taric18",
+   "name": "塔里克",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "宝石骑士",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Ivern",
+   "name": "艾翁",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "翠神"
+   ]
+  },
+  {
+   "api_name": "DA_Lux18_Base",
+   "name": "拉克丝",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Alistar",
+   "name": "阿利斯塔",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "永恒之森",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "DA_Draven18",
+   "name": "德莱文",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "赏金猎人"
+   ]
+  },
+  {
+   "api_name": "DA_18_ElderDragon",
+   "name": "远古巨龙",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "顶级掠食者",
+    "峡谷野怪"
+   ]
+  },
+  {
+   "api_name": "DA_Karma18",
+   "name": "卡尔玛",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "灵魂莲华",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_LeBlanc",
+   "name": "乐芙兰",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "永恒之森",
+    "法师"
+   ]
+  },
+  {
+   "api_name": "DA_18_MasterYi_AD",
+   "name": "易",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "灵魂莲华",
+    "魔战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Shen",
+   "name": "慎",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "地狱火",
+    "护卫"
+   ]
+  },
+  {
+   "api_name": "DA_18_Warwick",
+   "name": "沃里克",
+   "cost": 2,
+   "role": "Support",
+   "traits": [
+    "黑荆棘",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "DA_18_Camille",
+   "name": "卡蜜尔",
+   "cost": 1,
+   "role": "Support",
+   "traits": [
+    "魔女",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "DA_Lux18_Blackthorn",
+   "name": "拉克丝 (黑荆棘)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "黑荆棘",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_Lux18_Blossom",
+   "name": "拉克丝 (灵魂莲华)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "灵魂莲华",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Coven",
+   "name": "拉克丝 (魔女)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "魔女",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Elderwood",
+   "name": "拉克丝 (永恒之森)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "永恒之森",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Fae",
+   "name": "拉克丝 (花仙子)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "花仙子",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Inferno",
+   "name": "拉克丝 (地狱火)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "地狱火",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Moonbeam",
+   "name": "拉克丝 (月蚀骑士)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "月蚀骑士",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Primal",
+   "name": "拉克丝 (野兽之灵)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "野兽之灵",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_18_Lux_Sunbeam",
+   "name": "拉克丝 (日蚀骑士)",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "日蚀骑士",
+    "自然之力！大元素使"
+   ]
+  },
+  {
+   "api_name": "DA_CrimsonRaptor18",
+   "name": "深红锋喙鸟",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "峡谷野怪",
+    "召唤师",
+    "迅捷射手"
+   ]
+  }
+ ],
+ "traits": [
+  {
+   "api_name": "DA_18_Elderwood",
+   "name": "永恒之森",
+   "thresholds": [
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "desc": "获得可放置的【永恒之森】植物。 <row>(@MinUnits@)一棵【石皮树】和一株【生命花】。</row> <row>(@MinUnits@)第二棵【石皮树】，并且【石皮树】获得@StonebarkTreeBonusHealth@生命值</row> <row>(@MinUnits@)以及【深林守卫】</row> <row>(@MinUnits@)植物升至2星</row> <row>(@MinUnits@)自然之力！！！植物升至3星，森林拥有了它自己的生命</row>"
+  },
+  {
+   "api_name": "DA_18_LuxUniqueTrait",
+   "name": "自然之力！大元素使",
+   "thresholds": [
+    1
+   ],
+   "desc": "在备战席或棋盘上拥有1个【自然之力！！！大元素使】时，会将你商店中所有其他【自然之力！！！大元素使】转换为和这个【自然之力！！！大元素使】相同的羁绊。  【自然之力！！！大元素使】为选定的羁绊提供+2计数。"
+  },
+  {
+   "api_name": "DA_18_Slayer",
+   "name": "狂战士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "【狂战士】们获得@Omnivamp*100@%全能吸血。此外，【狂战士】们造成额外伤害，对低于@EnemyHealthThreshold*100@%生命值的单位们翻倍。 <row>(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害</row> <row>(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害</row> <row>(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害</row>"
+  },
+  {
+   "api_name": "DA_DravenUniqueTrait18",
+   "name": "赏金猎人",
+   "thresholds": [
+    1
+   ],
+   "desc": "选择1个【悬赏令】。你最强大的那个【德莱文】可以推进【悬赏令】进度以获取其奖励。在完成1个【悬赏令】后，能够选择另一个。"
+  },
+  {
+   "api_name": "DA_18_Solar",
+   "name": "日蚀骑士",
+   "thresholds": [
+    3
+   ],
+   "desc": "<row>(@MinUnits@)你的弈子们获得@ShieldRatio*100@%最大生命值护盾，并造成@BonusMagicDamage*100@%额外魔法伤害。每有1个不同的3星弈子，获得额外加成：  1：每有1个3星弈子，提升@PercentIncreasePer3Star*100@%护盾值和魔法伤害。 @NumThreeStarThreshold1@：@Threshold1AttackSpeed*100@% %i:scaleAS%和@Threshold1ArmorMagicResist@ %i:scaleArmor%%i:scaleMR% @NumThreeStarThreshold2@：将@Threshold2TrueDamageConversion*100@%额外魔法伤害转换为真实伤害。 @NumThreeStarThreshold3@：在战斗期间内每过@Threshold3"
+  },
+  {
+   "api_name": "DA_18_Sprykin",
+   "name": "约德尔人和朋友",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "获得【毛茸茸大朋友】。将1个【约德尔人和朋友】放置在【毛茸茸大朋友】身上以选择其【骑乘者】。 <row>(@MinUnits@) 【骑乘者】获得 @HealthIncrease*100@% %i:scaleHealth%和@AttackSpeedIncrease*100@% %i:scaleAS%</row> <row>(@MinUnits@) @HealthIncrease*100@% %i:scaleHealth% @AttackSpeedIncrease*100@% %i:scaleAS%，【毛茸茸大朋友】@TeamwideRatio*100@%的技能加成作用于你的【约德尔人…】弈子们</row> <row>(@MinUnits@) @HealthIncrease*100@% %i:scaleHealth% @AttackSpeedIncrease*100@% %i:scaleAS%"
+  },
+  {
+   "api_name": "DA_18_Adaptor",
+   "name": "魔战士",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "固有能力：【魔战士】的技能将根据其物理加成和法术加成中较高的属性转换形态。  【魔战士】们获得法术加成或物理加成，取决于两种加成中哪一者更高。 <row>(@MinUnits@) @ADAPGain*100@%或</row> <row>(@MinUnits@) @ADAPGain*100@%或</row> <row>(@MinUnits@) @ADAPGain*100@%或</row>"
+  },
+  {
+   "api_name": "DA_18_Coven",
+   "name": "魔女",
+   "thresholds": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "desc": "通过击杀弈子们收集【魔女精粹】，输掉玩家对战回合时还会增加更多。  初始值为@EssenceForRitualTooltip@【魔女精粹】，选择将【魔女精粹】兑换为奖励或是继续收集【魔女精粹】。每项奖励所需的【魔女精粹】数量都会进一步增加。 <row>(@MinUnits@)每次击杀+@EssencePerDeath@【魔女精粹】，每次失败+@EssencePerLoss@【魔女精粹】</row> <row>(@MinUnits@)每次击杀+@EssencePerDeath@【魔女精粹】，每次失败+@EssencePerLoss@【魔女精粹】</row> <row>(@MinUnits@)每次击杀+@EssencePerDeath@【魔女精粹】，每次失败+@EssencePerLoss@【魔女精粹】</row> <row>(@MinUnits@)每次击杀+@EssencePerDeath@"
+  },
+  {
+   "api_name": "DA_18_Hunter",
+   "name": "猎人",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "【猎人】获得物理加成。如果1个【猎人】在@HunterDuration@秒内没有切换过目标，其获得@DamageAmp*100@%伤害增幅。 <row>(@MinUnits@) @HunterAD*100@% %i:scaleAD%</row> <row>(@MinUnits@) @HunterAD*100@% %i:scaleAD%</row> <row>(@MinUnits@) @HunterAD*100@% %i:scaleAD%</row> <row>(@MinUnits@) @HunterAD*100@% %i:scaleAD%</row>"
+  },
+  {
+   "api_name": "DA_18_Maokai_UniqueTrait",
+   "name": "远古树精",
+   "thresholds": [
+    1
+   ],
+   "desc": "每当@UniqueTraitHexRange@格内的1名敌人阵亡时，你最强大的那个【远古树精】弈子获得@UniqueTraitHealthPerStack@永久最大生命值。  当前：0"
+  },
+  {
+   "api_name": "DA_18_Battlemage",
+   "name": "魔岩巨兽",
+   "thresholds": [
+    1
+   ],
+   "desc": "每成为1名敌人的目标，【魔岩巨兽】获得@Resists@护甲和魔法抗性。"
+  },
+  {
+   "api_name": "DA_Primal18",
+   "name": "野兽之灵",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "在四种【兽灵赐福】中选择一项获取。 <row>(@MinUnits@)</row> <row>(@MinUnits@)</row>"
+  },
+  {
+   "api_name": "DA_18_Greenfather",
+   "name": "翠神",
+   "thresholds": [
+    1
+   ],
+   "desc": "你最强大的那个【艾翁】在施放技能时获得@SeedsPerCast@颗种子，且每场对战额外获得@CombatStartSeeds@颗。【艾翁】可消耗@SeedsToGrowHex@颗种子在你的棋盘上培育1个格子，为格内的住民提供加成。  种子数：0/@SeedsToGrowHex@  当前生物群落："
+  },
+  {
+   "api_name": "DA_18_Invoker",
+   "name": "神谕",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "你的队伍获得法力回复，【神谕】获得更多。 <row>(@MinUnits@) @TeamManaRegen@ %i:scaleManaRegen% | @InvokerManaBonus@ %i:scaleManaRegen%</row> <row>(@MinUnits@) @TeamManaRegen@ %i:scaleManaRegen% | @InvokerManaBonus@ %i:scaleManaRegen%</row> <row>(@MinUnits@) @TeamManaRegen@ %i:scaleManaRegen% | @InvokerManaBonus@ %i:scaleManaRegen%</row> <row>(@MinUnits@) @TeamManaRegen@ %i:scaleManaRegen% | @InvokerManaBonus@ %i:scale"
+  },
+  {
+   "api_name": "DA_18_Rapidfire",
+   "name": "迅捷射手",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "你的队伍获得@TeamAS*100@%攻击速度。【迅捷射手】弈子们每次攻击还会获得额外攻击速度，至多叠加@MaxStacks@层。 <row>(@MinUnits@)每次攻击+@ASPerAttack*100@% %i:scaleAS%</row> <row>(@MinUnits@)每次攻击+@ASPerAttack*100@% %i:scaleAS%</row> <row>(@MinUnits@)每次攻击+@ASPerAttack*100@% %i:scaleAS%</row> <row>(@MinUnits@)每次攻击+@ASPerAttack*100@% %i:scaleAS%</row>"
+  },
+  {
+   "api_name": "DA_Juggernaut18",
+   "name": "主宰",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得伤害减免。【主宰】们获得更多。 <row>(@MinUnits@) @TeamDurability*100@% %i:scaleDR%或@JuggernautDurability*100@% %i:scaleDR%</row> <row>(@MinUnits@) @TeamDurability*100@% %i:scaleDR%或@JuggernautDurability*100@% %i:scaleDR%</row> <row>(@MinUnits@) @TeamDurability*100@% %i:scaleDR%或@JuggernautDurability*100@% %i:scaleDR%</row>"
+  },
+  {
+   "api_name": "DA_18_Inferno",
+   "name": "地狱火",
+   "thresholds": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "desc": "【地狱火】的伤害会对敌人施加持续@Duration@秒的<TFTKeyword>灼烧</TFTKeyword>和<TFTKeyword>重伤</TFTKeyword>效果。【地狱火】的灼烧效果可以和其它灼烧效果叠加。 <row>(@MinUnits@) @HPBurnPerSecond@%灼烧效果，@WoundPercent@%重伤</row>效果 <row>(@MinUnits@)在对战后，你的@LuckySlotCount@个不包含【地狱火】弈子的商店栏位会被引燃，刷新出高一阶的弈子。</row> <row>(@MinUnits@)引燃@LuckySlotCount@个商店栏位，施加@HPBurnPerSecond@%灼烧效果</row> <row>(@MinUnits@)引燃@LuckySlotCount@个商店栏位，施加@HPBurnPerSecond@%灼烧效果</row>"
+  },
+  {
+   "api_name": "DA_AluneUniqueTrait18",
+   "name": "月华神女",
+   "thresholds": [
+    1
+   ],
+   "desc": "你最强大的那个【拉露恩】在每一次施放技能后，推进一次【月相】。当【月相】在弦月或以下时，你的队伍获得@Durability*100@%伤害减免。在弦月之上时，你的队伍获得@DamageAmp*100@%伤害增幅。"
+  },
+  {
+   "api_name": "DA_18_Rival",
+   "name": "宿敌",
+   "thresholds": [
+    1,
+    2
+   ],
+   "desc": "<row>(@MinUnits@)仅在登场了1个【宿敌】时激活。  【宿敌】收集参与击杀数，如果参与了对另一名【宿敌】的击杀，获得+3参与击杀数。</row> <row>(@MinUnits@)【宿敌】收集参与击杀数，如果参与了对另一名【宿敌】的击杀，获得+3参与击杀数。  参与击杀会使【卡兹克】进化，永久为他提供你从【裁决使】、【迅捷射手】、【狂战士】或【法师】中选择的一项羁绊。  每参与@RengarStackReq@次击杀，【雷恩加尔】提供@RengarGold@/@RengarGold_2@/@RengarGold_3@金币。在参与@RengarADStackReq@次击杀后，你的队伍获得@RengarThresholdAD*100@％物理加成，此后每次参与击杀再提升@RengarADPerStack*100@% %i:scaleAD%。  【卡兹克】参与击杀数：0 / 0 【雷恩"
+  },
+  {
+   "api_name": "DA_18_Vanguard",
+   "name": "重装战士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "战斗开始时及降至@HealthThreshold*100@%生命值时，【重装战士】们获得持续@ShieldDuration@秒的最大生命值护盾。 <row>(@MinUnits@) @MaxHealthShield*100@%最大生命值</row> <row>(@MinUnits@) @MaxHealthShield*100@%最大生命值</row> <row>(@MinUnits@) @MaxHealthShield*100@%最大生命值。在拥有护盾时获得@DurabilityIncrease*100@%伤害减免。</row>"
+  },
+  {
+   "api_name": "DA_18_Brawler",
+   "name": "斗士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@BrawlerTeamHealth@最大生命值。【斗士】们获得更多。 <row>(@MinUnits@) @BrawlerHealthPercent*100@% %i:scaleHealth%</row> <row>(@MinUnits@) @BrawlerHealthPercent*100@% %i:scaleHealth%</row> <row>(@MinUnits@) @BrawlerHealthPercent*100@% %i:scaleHealth%</row>"
+  },
+  {
+   "api_name": "DA_18_Blackthorn",
+   "name": "黑荆棘",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "战斗开始前，位于【黑荆棘格】内的友军被献祭，为你的弈子们提供生命值。  【黑荆棘】弈子们基于【祭品】的定位、星级和费用，获得额外属性， <row>(@MinUnits@) @Health@ %i:scaleHealth%</row> <row>(@MinUnits@) @Health@ %i:scaleHealth%；额外加成提升@StatMultiplier*100@%</row> <row>(@MinUnits@) @Health@ %i:scaleHealth%；额外加成提升@StatMultiplier*100@%</row>"
+  },
+  {
+   "api_name": "DA_18_Executioner",
+   "name": "裁决使",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "<row>(@MinUnits@)【裁决使】们获得<TFTKeyword>【技能暴击】</TFTKeyword>和@CritChance*100@%暴击几率。</row> <row>(@MinUnits@)此外，敌人会被施加流血效果，在@BleedDuration@秒内持续受到@BonusBleedPercent*100@%额外真实伤害。</row> <row>(@MinUnits@)流血效果造成的伤害提升@BonusBleedPercent*100@%。</row>"
+  },
+  {
+   "api_name": "DA_18_ApexPredator",
+   "name": "顶级掠食者",
+   "thresholds": [
+    1
+   ],
+   "desc": "【远古巨龙】占用2个弈子栏位，并提供+2【峡谷野怪】羁绊。"
+  },
+  {
+   "api_name": "DA_Riftbeast18",
+   "name": "峡谷野怪",
+   "thresholds": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "desc": "<row>(@MinUnits@)使用【阿尔法印记】为1个【峡谷野怪】提供独特的增益</row> <row>(@MinUnits@)每@OverrunCombats@场对战后，你的下一次商店会被【峡谷野怪】们占领。</row> <row>(@MinUnits@)战斗开始时及之后每5秒，【峡谷野怪】们成长并获得 @CapstoneAD*100@% %i:scaleAD% @CapstoneAP*100@% %i:scaleAP% @CapstoneAspd*100@% %i:scaleAS% +@CapstoneArmor@ %i:scaleArmor% +@CapstoneMR@ %i:scaleMR%  +@CapstoneHealth@ %i:scaleHealth% +@CapstoneManaRegen@ %i:scaleManaRegen%</row> <row>(@MinUni"
+  },
+  {
+   "api_name": "DA_18_Caustic",
+   "name": "帝王斑蝶",
+   "thresholds": [
+    1
+   ],
+   "desc": "【帝王斑蝶】的伤害会对敌人施加持续@ShredDuration@秒的@ShredPercent@%魔抗击碎与护甲击碎。  <rules>魔抗击碎：降低魔抗值</rules> <rules>护甲击碎：降低护甲值。</rules>"
+  },
+  {
+   "api_name": "DA_18_Fae",
+   "name": "花仙子",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "你的队伍的伤害、治疗强度和护盾强度会吸引【皮克斯仙灵】。  每个【皮克斯仙灵】为【花仙子】弈子们提供物理加成和法术加成，在其生命值降至@HealThreshold*100@%时，他们基于【皮克斯仙灵】数量治疗生命值。 <row>(@MinUnits@) @ADAP@%和@Heal@%治疗强度。</row> <row>(@MinUnits@) @ADAP@%和@Heal@%治疗强度。在吸引了7个【皮克斯仙灵】后，转而开始吸引可提供金币的【黄金皮克斯仙灵】。</row>"
+  },
+  {
+   "api_name": "DA_18_Lunar",
+   "name": "月蚀骑士",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "【月蚀骑士】弈子们及其邻格友军获得攻击速度和法术加成。【月蚀骑士】弈子们额外获得@LunarMultiplier*100@%。 <row>(@MinUnits@) @AttackSpeed*100@% %i:scaleAS%，@AbilityPower*100@% %i:scaleAP%</row> <row>(@MinUnits@) @AttackSpeed*100@% %i:scaleAS%，@AbilityPower*100@% %i:scaleAP%</row> <row>(@MinUnits@) @AttackSpeed*100@% %i:scaleAS%，@AbilityPower*100@% %i:scaleAP%</row> <row>(@MinUnits@) @AttackSpeed*100@% %i:scaleAS%，@AbilityPower*100@% %i:sca"
+  },
+  {
+   "api_name": "DA_18_Defender",
+   "name": "护卫",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@NonDefenderDefenseGain@护甲和魔法抗性。【护卫】获得更多。 <row>(@MinUnits@) @DefenderDefenseGain@ </row> <row>(@MinUnits@) @DefenderDefenseGain@ </row> <row>(@MinUnits@) @DefenderDefenseGain@ </row>"
+  },
+  {
+   "api_name": "DA_18_Spellweaver",
+   "name": "法师",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@TeamwideAP*100@%法术加成。【法师】们获得更多，每当1个【法师】施放技能时还会额外提升法术加成。 <row>(@MinUnits@) @SpellweaverAP*100@% %i:scaleAP%，每次施放技能+@APPerCast*100@% %i:scaleAP%</row> <row>(@MinUnits@) @SpellweaverAP*100@% %i:scaleAP%，每次施放技能+@APPerCast*100@% %i:scaleAP%</row> <row>(@MinUnits@) @SpellweaverAP*100@% %i:scaleAP%，每次施放技能+@APPerCast*100@% %i:scaleAP%</row>"
+  },
+  {
+   "api_name": "DA_18_ZyraUniqueTrait",
+   "name": "荆棘之兴",
+   "thresholds": [
+    1
+   ],
+   "desc": "你的队伍获得@BaseDurability*100@%伤害减免，在@PlantNumThreshold@或以上株【婕拉】的植物存活时，该数值提升至@IncreasedDurability*100@%。"
+  },
+  {
+   "api_name": "DA_FloraFatalis18",
+   "name": "绝命花妖",
+   "thresholds": [
+    1,
+    2
+   ],
+   "desc": "【绝命花妖】弈子们在参与击杀时收割敌人，获得： <row>(@MinUnits@) @Mana@法力值</row> <row>(@MinUnits@)并为最低生命值的的友军治疗@PercentHeal*100@%最大生命值。</row>"
+  },
+  {
+   "api_name": "DA_18_Summoner",
+   "name": "召唤师",
+   "thresholds": [
+    2,
+    3
+   ],
+   "desc": "【召唤师】们会以不同的方式强化其召唤物。  【约里克】：+@HealthMult*100@%生命值 【阿兹尔】：+@AzirDamageMult*100@%伤害 【锋喙鸟】：+@DamageMult*100@%伤害 【婕拉】：+@NumExtraAttacks@植物攻击次数 <row>(@MinUnits@)强化召唤物</row> <row>(@MinUnits@)每种效果加成提升50%</row>"
+  },
+  {
+   "api_name": "DA_18_Blossom",
+   "name": "灵魂莲华",
+   "thresholds": [
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "desc": "在对战后，你的【自然仙灵】将得到强化。  【灵魂莲华】弈子们获得物理加成、法术加成和@BonusHealth*100@%最大生命值。 <row>(@MinUnits@)【自然仙灵】得到升级，@ADAP*100@% %i:scaleAD%%i:scaleAP%</row> <row>(@MinUnits@)商店每次都会刷新出【自然仙灵】，@ADAP*100@% %i:scaleAD%%i:scaleAP%</row> <row>(@MinUnits@)在购买1个【自然仙灵】后，获得@GoldPerCharmPurchased@ 金币，@ADAP*100@% %i:scaleAD%%i:scaleAP%</row> <row>(@MinUnits@)每回合你可以购买2个【自然仙灵】，@ADAP*100@% %i:scaleAD%%i:scaleAP%</row> <row>(@MinUnits"
+  },
+  {
+   "api_name": "DA_Emerald18",
+   "name": "宝石骑士",
+   "thresholds": [
+    1
+   ],
+   "desc": "将1名友军拖至你最强大的那个【塔里克】身上即可将他们进行配对，通过【塔里克】的技能为友军提供强大的加成。"
+  }
+ ],
+ "items": [
+  {
+   "id": "TFT_Item_BFSword",
+   "name": "暴风之剑",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RecurveBow",
+   "name": "反曲之弓",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NeedlesslyLargeRod",
+   "name": "无用大棒",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_TearOfTheGoddess",
+   "name": "女神之泪",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ChainVest",
+   "name": "锁子甲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NegatronCloak",
+   "name": "负极斗篷",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GiantsBelt",
+   "name": "巨人腰带",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SparringGloves",
+   "name": "拳套",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Spatula",
+   "name": "金铲铲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_FryingPan",
+   "name": "金锅锅",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RabadonsDeathcap",
+   "name": "灭世者的死亡之帽",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_InfinityEdge",
+   "name": "无尽之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_FrozenHeart",
+   "name": "圣盾使的誓约",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Redemption",
+   "name": "振奋盔甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ThiefsGloves",
+   "name": "窃贼手套",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_SparringGloves",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GuinsoosRageblade",
+   "name": "鬼索的狂暴之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_IonicSpark",
+   "name": "离子火花",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SteraksGage",
+   "name": "斯特拉克的挑战护手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_DragonsClaw",
+   "name": "巨龙之爪",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_PowerGauntlet",
+   "name": "强袭者的链枷",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_GiantsBelt",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GargoyleStoneplate",
+   "name": "石像鬼石板甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_BrambleVest",
+   "name": "棘刺背心",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_MadredsBloodrazor",
+   "name": "巨人杀手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RedBuff",
+   "name": "日炎斗篷",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_UnstableConcoction",
+   "name": "正义之手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GuardianAngel",
+   "name": "夜之锋刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_TitansResolve",
+   "name": "泰坦的坚决",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RunaansHurricane",
+   "name": "海妖之怒",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Bloodthirster",
+   "name": "饮血剑",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ArchangelsStaff",
+   "name": "大天使之杖",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SpearOfShojin",
+   "name": "朔极之矛",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SpectralGauntlet",
+   "name": "薄暮法袍",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Leviathan",
+   "name": "纳什之牙",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Morellonomicon",
+   "name": "莫雷洛秘典",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RapidFireCannon",
+   "name": "红霸符",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Crownguard",
+   "name": "冕卫",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_AdaptiveHelm",
+   "name": "适应性头盔",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_BlueBuff",
+   "name": "蓝霸符",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_LastWhisper",
+   "name": "最后的轻语",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_JeweledGauntlet",
+   "name": "珠光护手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NightHarvester",
+   "name": "坚定之心",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Quicksilver",
+   "name": "水银",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_SparringGloves",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Deathblade",
+   "name": "死亡之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_BFSword"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_WarmogsArmor",
+   "name": "狂徒铠甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_GiantsBelt",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_StatikkShiv",
+   "name": "虚空之杖",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_HextechGunblade",
+   "name": "海克斯科技枪刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemVanguard",
+   "name": "重装战士纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_ChainVest"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemBlackthorn",
+   "name": "黑荆棘纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_GiantsBelt"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemHunter",
+   "name": "猎人纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_BFSword"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemPrimal",
+   "name": "野兽之灵纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_SparringGloves"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemSlayer",
+   "name": "狂战士纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_NegatronCloak"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemFae",
+   "name": "花仙子纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_BFSword"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemSprykin",
+   "name": "约德尔人和朋友纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_NegatronCloak"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemInvoker",
+   "name": "神谕纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_TearOfTheGoddess"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemBrawler",
+   "name": "斗士纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_GiantsBelt"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemExecutioner",
+   "name": "裁决使纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_SparringGloves"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemLunar",
+   "name": "月蚀骑士纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_TearOfTheGoddess"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemRapidfire",
+   "name": "迅捷射手纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_RecurveBow"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemElderwood",
+   "name": "永恒之森纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_ChainVest"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemSpellweaver",
+   "name": "法师纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_FryingPan",
+    "DA_Component_NeedlesslyLargeRod"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemBlossom",
+   "name": "灵魂莲华纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_NeedlesslyLargeRod"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "DA_18_EmblemInferno",
+   "name": "地狱火纹章",
+   "type": "emblem",
+   "composition": [
+    "DA_Component_Spatula",
+    "DA_Component_RecurveBow"
+   ],
+   "season_id": "S18",
+   "unique": true,
+   "desc": ""
+  }
+ ],
+ "augments": [
+  {
+   "id": "DA_FocusedFire",
+   "name": "集中火力",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Kingslayer",
+   "name": "弑君突刺",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_RiftbeastTraitAugment",
+   "name": "欧米茄之怪",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Min_Max",
+   "name": "可大可小",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BoosterPack",
+   "name": "扩展包",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MakeshiftArmorI",
+   "name": "应急护甲 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PartialAscension",
+   "name": "部分飞升",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Coronation",
+   "name": "加冕礼",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ShoppingSpree",
+   "name": "大买特买",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_ElderwoodTraitAugment",
+   "name": "自然庇护所",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HoldTheLine",
+   "name": "坚守防线",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GroupHugI",
+   "name": "拥抱 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TradeSector",
+   "name": "DD街区",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_WovenMagic",
+   "name": "纺织魔法",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MagicRoll",
+   "name": "魔法投掷",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HedgeFund",
+   "name": "对冲基金",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SpeedyDoubleKill",
+   "name": "一波带走俩",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BuildABud",
+   "name": "来个好伙计！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_EarlyLearnings",
+   "name": "宝宝学院",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_CaretakersAlly",
+   "name": "游神的盟友",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_WeStickTogether",
+   "name": "水乳交融",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Ascension",
+   "name": "飞升",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LevelUp",
+   "name": "升级咯！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_SolarTraitAugment",
+   "name": "太阳的抉择",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ChampDeliveryPlusPlus",
+   "name": "弈子配送++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoingLong",
+   "name": "遥遥领先",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldDestinyPlus",
+   "name": "黄金命运+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ComponentBuffet",
+   "name": "基础装备自助餐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BuriedTreasuresIII",
+   "name": "珍藏财宝 III",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CyberneticUplink_Gold",
+   "name": "源计划上行链路",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SalvageBin",
+   "name": "打捞桶",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ConstructACompanion",
+   "name": "挑个好伙计！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SpreadingRootsPlus",
+   "name": "蔓延之根+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BoosterPackPlus",
+   "name": "扩展包+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Retribution",
+   "name": "正义报复",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BonusGiftPlus",
+   "name": "意外之礼+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_LunarTraitAugmentPlus",
+   "name": "日月同辉＋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SwordOverflow",
+   "name": "大剑溢流",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_AdvancedLoanPlus",
+   "name": "高级贷款+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BronzeForLifeII",
+   "name": "终身黄铜 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BranchingOut",
+   "name": "节外生枝",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_InvestmentStrategy",
+   "name": "投资策略 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BeltOverflow",
+   "name": "腰带溢流",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LuckyGloves",
+   "name": "幸运手套",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TimeSkip",
+   "name": "时间跳跃",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_EpicRolldown",
+   "name": "8级D干的传说",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_UrfsGrabBag",
+   "name": "阿福的百宝袋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_WispRebatePlus",
+   "name": "仙灵报恩",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TeamBuilding",
+   "name": "团队建设",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_KnowYourEnemy",
+   "name": "了解你的敌人",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GlassCannon_Gold",
+   "name": "玻璃大炮 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_InvestedPlus",
+   "name": "投资+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CapitalGainsII",
+   "name": "资本利得 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_UpwardMobility",
+   "name": "上进心",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Corrosion",
+   "name": "腐蚀",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LoadedDice",
+   "name": "灌铅骰子",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BonusGift",
+   "name": "意外之礼",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SoloPlate",
+   "name": "单身板甲",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Swordsmith",
+   "name": "剑之工匠",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BlackthornTraitAugment",
+   "name": "装备提炼",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Pilfer",
+   "name": "挖角",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_FOURcing",
+   "name": "四之力",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MissedConnections",
+   "name": "别再错过",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PrismaticTicket",
+   "name": "棱彩门票",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_PrimalAugment_Sivir",
+   "name": "兽性本能",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_VerticalityI",
+   "name": "纵深 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_WorththeWaitII",
+   "name": "值得等待 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_RollingForDays",
+   "name": "D个痛快！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BoxingLessons",
+   "name": "拳击课程",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ElectrochargeI",
+   "name": "电火花 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasItemsIIPlusPlus",
+   "name": "潘朵拉的装备 II++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TheTraitTreePlus",
+   "name": "羁绊树+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CalculatedLoss",
+   "name": "存心失利",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SoloLeveling",
+   "name": "独自升级",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LatentForge",
+   "name": "休眠锻炉",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SlightlyMagicRoll",
+   "name": "轻量魔法投掷",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ClearMind",
+   "name": "清晰头脑",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Slammin",
+   "name": "物尽其用",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LivingForge",
+   "name": "活体锻炉",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CognitiveOverload",
+   "name": "认知过载",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TheTraitTree",
+   "name": "羁绊树",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_FloraFatalisAugment",
+   "name": "致命丽花",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldenGamblePlus",
+   "name": "黄金赌约+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MaliciousMonetization",
+   "name": "恶意货币化",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_CovenTraitAugment",
+   "name": "女巫使魔",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HeroicGrabBagPlus",
+   "name": "英勇福袋+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ClutteredMind",
+   "name": "纷乱头脑",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_PrimalAugment_Nidalee",
+   "name": "兽性本能",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_JeweledLotus_I",
+   "name": "珠光莲花 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_LunarTraitAugment",
+   "name": "日月同辉",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ForgeAFriend",
+   "name": "锻造挚友",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SweetTreats",
+   "name": "甜点",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PatientStudy",
+   "name": "耐心学习",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_RivalsAugment",
+   "name": "世纪和解",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HeroicGrabBag",
+   "name": "英勇福袋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CognitiveTaxPlus",
+   "name": "认知税+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ExpectedUnexpectedness",
+   "name": "意料之中的意外",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BandOfThieves",
+   "name": "窃贼帮派",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ExtraBuckles",
+   "name": "战时补给：巨人腰带",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TonsOfStatsI",
+   "name": "成吨的属性",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ExplosiveGrowthPlus",
+   "name": "爆炸式增长+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LateGameScaling",
+   "name": "后期收益",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_PrimalAugmentPlus_Nidalee",
+   "name": "兽性本能+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PlotArmor",
+   "name": "应急护盾",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoodForSomethingI",
+   "name": "有用之材 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ShimmerscaleEssence",
+   "name": "金鳞精萃",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HealingOrbsI",
+   "name": "治疗法球 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_DuoQueue",
+   "name": "双排",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PortableForge",
+   "name": "便携锻炉",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CallToChaos",
+   "name": "混沌召唤",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TraitLadder",
+   "name": "羁绊天梯",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LateGameSpecialist",
+   "name": "后期专家",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ChallengersGrace",
+   "name": "挑战者的优雅",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_OneTwoFive",
+   "name": "一，二，五！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_FaeTraitAugment",
+   "name": "巨化术",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ChampDelivery",
+   "name": "弈子配送",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BandOfThievesII",
+   "name": "窃贼帮派 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_VerticalityII",
+   "name": "纵深 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Epoch",
+   "name": "新纪元",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CapitalGainsI",
+   "name": "资本利得 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Replication",
+   "name": "反响",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_FeelingLucky",
+   "name": "手气不错",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Hustler",
+   "name": "花到上头",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CryMeARiver",
+   "name": "泪流成河",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_AugmentedPower",
+   "name": "强化之能量",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CyberneticImplants_Gold",
+   "name": "源计划植入",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ItsMeBaby",
+   "name": "是我，宝贝！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_QuickStreaks",
+   "name": "连败连胜才能连鸡",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_NestingAnvils",
+   "name": "锻造器套娃",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BigGrabBag",
+   "name": "大百宝袋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GainGold",
+   "name": "获得21金币",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Recombobulator",
+   "name": "变形重组器",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TonsOfStatsII",
+   "name": "成吨的属性！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_OnesTwosThree",
+   "name": "一一二三",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MaxBuild",
+   "name": "顶尖构筑",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SlamminPlus",
+   "name": "物尽其用+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SilverSpoon",
+   "name": "银汤匙",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TacticiansKitchen",
+   "name": "锅铲厨房",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_DeadlierCaps",
+   "name": "更要命的帽子",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MoneyHungryPlus",
+   "name": "贪财+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Dummify",
+   "name": "假人化",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_NestingAnvilsPlus",
+   "name": "锻造器套娃+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasItemsI",
+   "name": "潘朵拉的装备 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldenGamble",
+   "name": "黄金赌约",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_YoungAndWildAndFree",
+   "name": "不拘一格",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MoneyMonsoon",
+   "name": "摇钱树",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BacklineBlueprint",
+   "name": "后排蓝图",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BirthdayReunion",
+   "name": "生日聚会",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_LuxAugmentII",
+   "name": "创世神",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Warpath",
+   "name": "征战之路",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldDestiny",
+   "name": "黄金命运",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LegionOfThrees",
+   "name": "三幻神",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MakeshiftArmorII",
+   "name": "应急护甲 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SilverDestinyPlus",
+   "name": "白银命运+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PatienceIsAVirtue",
+   "name": "耐心是一种美德",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HardCommit",
+   "name": "硬性承诺",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_StandUnited",
+   "name": "联合作战",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TheGoldenDragon",
+   "name": "金霖龙",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_IronAssets",
+   "name": "黑铁资产",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GildedSteel",
+   "name": "镀金钢铁",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_InvestmentStrategyI",
+   "name": "投资策略 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_RadiantRelic",
+   "name": "光明圣物",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_EpochPlus",
+   "name": "新纪元+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_URF",
+   "name": "厨神阿福",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LuxurySubscription",
+   "name": "奢侈品订购",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PromisedProtection",
+   "name": "承诺之护",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_JeweledLotus_II",
+   "name": "珠光莲花 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TwinGuardians",
+   "name": "双子守护神",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ExplosiveGrowth",
+   "name": "爆炸式增长",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ForgedInStrength",
+   "name": "神力天铸",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_AdvancedLoan",
+   "name": "高级贷款",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ElectrochargeII",
+   "name": "电火花 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_LuckyGlovesPlus",
+   "name": "幸运手套+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TradeSectorPlus",
+   "name": "DD街区+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ArcaneViktory",
+   "name": "双城赢家",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GlassCannon_Silver",
+   "name": "玻璃大炮 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BackupBows",
+   "name": "战时补给：反曲之弓",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_VerticalityIII",
+   "name": "纵深 III",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_CovenTraitAugment_LootToAP",
+   "name": "黑暗仪式",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CraftedCrafting",
+   "name": "精心打造",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ChampDeliveryPlus",
+   "name": "弈子配送+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SpreadingRoots",
+   "name": "蔓延之根",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SliceOfLife",
+   "name": "人生切片",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SilverDestiny",
+   "name": "白银命运",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ClockworkAccelerator",
+   "name": "发条增速器",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SmallGrabBag",
+   "name": "小小福袋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BandOfThievesIIPlusPlus",
+   "name": "窃贼帮派 II++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_BlossomTraitAugment",
+   "name": "绽灵花的约定",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_FrontlineFoundation",
+   "name": "前线地基",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_WandOverflow",
+   "name": "法杖溢流",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SoulAwakening",
+   "name": "灵魂唤醒",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BranchingOutPlus",
+   "name": "节外生枝+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Expedition",
+   "name": "远征",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_PrimalAugmentPlus_Sivir",
+   "name": "兽性本能+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_InfernoTraitAugment",
+   "name": "烧起来",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ComponentQuest",
+   "name": "基础装备大冒险",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasItemsIII",
+   "name": "潘朵拉的装备 III",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_MoneyHungry_NotBroken",
+   "name": "贪财",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_KickStart",
+   "name": "博弈开启",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CaretakersFavor",
+   "name": "游神的眷顾",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_WispRebatePlusPlus",
+   "name": "仙灵报恩+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SeraphimsStaff",
+   "name": "炽天使之拥",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Staffsmith",
+   "name": "杖之工匠",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasItemsIIMinus",
+   "name": "潘朵拉的装备 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_ResidualMagic",
+   "name": "残留魔力",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CelestialBlessingII",
+   "name": "星界赐福 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_RadiantRascal",
+   "name": "光明无赖",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CelestialBlessingIII",
+   "name": "星界赐福 III",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ExclusiveCustomization",
+   "name": "专属定制",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_DeadlierBlades",
+   "name": "更要命的战刃",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_ResidualMagicPlus",
+   "name": "残留魔力+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_Flexible",
+   "name": "灵活摇摆",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_FlowingTears",
+   "name": "战时补给：女神之泪",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BodyguardTraining",
+   "name": "利落保镖",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CelestialBlessingI",
+   "name": "星界赐福 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HeartOfSteel",
+   "name": "心之钢",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SalvageBinPlus",
+   "name": "打捞桶+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldenEgg",
+   "name": "金蛋",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ComebackStory",
+   "name": "绝境反击",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_InvestedPlusPlus",
+   "name": "投资++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PrismaticDestiny",
+   "name": "棱彩命运",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CookingPot",
+   "name": "金色炊具",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasBench",
+   "name": "潘朵拉的备战席",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HeroicGrabBagPlusPlus",
+   "name": "英勇福袋++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_WeightTheWorth",
+   "name": "等待得值",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BoosterPackPlusPlus",
+   "name": "扩展包++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CommerceCore",
+   "name": "贸易中心",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CarveAPath",
+   "name": "战时补给：暴风大剑",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CognitiveTax",
+   "name": "认知税",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GroupHugII",
+   "name": "拥抱 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_InfinityProtection",
+   "name": "三相庇护",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SilverDestinyPlusPlus",
+   "name": "白银命运++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_OneBuffTwoBuff",
+   "name": "1个霸符，2个霸符",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_CalledShot",
+   "name": "进攻宣告",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BandOfThievesIIPlus",
+   "name": "窃贼帮派 II+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_TheTower",
+   "name": "高塔",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BirthdayPresent",
+   "name": "生日礼物",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_FindYourCenter",
+   "name": "C位的觉悟",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_SprykinAugment",
+   "name": "毛茸茸小朋友",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HealingOrbsII",
+   "name": "治疗法球 II",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_NoScoutNoPivot",
+   "name": "不侦察，不变阵",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GoldenGamblePlusPlus",
+   "name": "黄金赌约++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_HardBargain",
+   "name": "砍价高手",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PandorasItemsIIPlus",
+   "name": "潘朵拉的装备 II+",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BronzeForLifeI",
+   "name": "终身黄铜 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_GiantAndMighty",
+   "name": "大而有力",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_18_ResidualMagicPlusPlus",
+   "name": "残留魔力++",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_ItemGrabBag",
+   "name": "装备百宝袋 I",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_FutureFocused",
+   "name": "高瞻远瞩",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_BaronsLair",
+   "name": "男爵幻域",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_SpiritOfRedemption",
+   "name": "救赎盔甲",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_WorththeWait",
+   "name": "值得等待",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "DA_PrismaticDestinyPlus",
+   "name": "棱彩命运+",
+   "tier": "unknown",
+   "desc": ""
+  }
+ ]
+}

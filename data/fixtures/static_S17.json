@@ -1,0 +1,2008 @@
+{
+ "label": "S17 赛季",
+ "units": [
+  {
+   "api_name": "TFT17_Briar",
+   "name": "贝蕾亚",
+   "cost": 1,
+   "role": "ADFighter",
+   "traits": [
+    "幻灵战队",
+    "海魔人",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Belveth",
+   "name": "卑尔维斯",
+   "cost": 2,
+   "role": "ADFighter",
+   "traits": [
+    "海魔人",
+    "挑战者",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_MissFortune",
+   "name": "厄运小姐",
+   "cost": 3,
+   "role": "APCarry",
+   "traits": [
+    "武装战姬",
+    "选择羁绊"
+   ]
+  },
+  {
+   "api_name": "TFT17_Akali",
+   "name": "阿卡丽",
+   "cost": 2,
+   "role": "ADFighter",
+   "traits": [
+    "新星特攻队",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Bard",
+   "name": "巴德",
+   "cost": 5,
+   "role": "APCaster",
+   "traits": [
+    "木灵族",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "TFT17_Jinx",
+   "name": "金克丝",
+   "cost": 2,
+   "role": "ADCarry",
+   "traits": [
+    "幻灵战队",
+    "挑战者"
+   ]
+  },
+  {
+   "api_name": "TFT17_Illaoi",
+   "name": "俄洛伊",
+   "cost": 3,
+   "role": "APTank",
+   "traits": [
+    "幻灵战队",
+    "重装战士",
+    "牧羊人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Aurora",
+   "name": "阿萝拉",
+   "cost": 3,
+   "role": "APCaster",
+   "traits": [
+    "幻灵战队",
+    "旅人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Fiora",
+   "name": "菲奥娜",
+   "cost": 5,
+   "role": "ADFighter",
+   "traits": [
+    "斗神",
+    "幻灵战队",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Gnar",
+   "name": "纳尔",
+   "cost": 2,
+   "role": "ADSpecialist",
+   "traits": [
+    "木灵族",
+    "斗士",
+    "狙神"
+   ]
+  },
+  {
+   "api_name": "TFT17_Fizz",
+   "name": "菲兹",
+   "cost": 3,
+   "role": "APReaper",
+   "traits": [
+    "木灵族",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Rammus",
+   "name": "拉莫斯",
+   "cost": 4,
+   "role": "APTank",
+   "traits": [
+    "木灵族",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Poppy",
+   "name": "波比",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "木灵族",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Corki",
+   "name": "库奇",
+   "cost": 4,
+   "role": "ADCaster",
+   "traits": [
+    "木灵族",
+    "织命人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Veigar",
+   "name": "维迦",
+   "cost": 1,
+   "role": "APCaster",
+   "traits": [
+    "木灵族",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Aatrox",
+   "name": "亚托克斯",
+   "cost": 1,
+   "role": "ADTank",
+   "traits": [
+    "新星特攻队",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Caitlyn",
+   "name": "凯特琳",
+   "cost": 1,
+   "role": "ADSpecialist",
+   "traits": [
+    "新星特攻队",
+    "织命人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Maokai",
+   "name": "茂凯",
+   "cost": 3,
+   "role": "APTank",
+   "traits": [
+    "新星特攻队",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Kindred",
+   "name": "千珏",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "新星特攻队",
+    "挑战者"
+   ]
+  },
+  {
+   "api_name": "TFT17_Kaisa",
+   "name": "卡莎",
+   "cost": 3,
+   "role": "ADCaster",
+   "traits": [
+    "暗星",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Karma",
+   "name": "卡尔玛",
+   "cost": 4,
+   "role": "APCaster",
+   "traits": [
+    "暗星",
+    "旅人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Jhin",
+   "name": "烬",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "暗星",
+    "灭星尊",
+    "狙神"
+   ]
+  },
+  {
+   "api_name": "TFT17_Urgot",
+   "name": "厄加特",
+   "cost": 3,
+   "role": "ADFighter",
+   "traits": [
+    "霸天机甲",
+    "斗士",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_AurelionSol",
+   "name": "奥瑞利安·索尔",
+   "cost": 4,
+   "role": "APCaster",
+   "traits": [
+    "霸天机甲",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "TFT17_Galio",
+   "name": "超级机甲",
+   "cost": 4,
+   "role": "ADTank",
+   "traits": [
+    "霸天机甲",
+    "旅人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Viktor",
+   "name": "维克托",
+   "cost": 3,
+   "role": "APCaster",
+   "traits": [
+    "灵能特工",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "TFT17_Pyke",
+   "name": "派克",
+   "cost": 2,
+   "role": "ADReaper",
+   "traits": [
+    "灵能特工",
+    "旅人"
+   ]
+  },
+  {
+   "api_name": "TFT17_MasterYi",
+   "name": "易",
+   "cost": 4,
+   "role": "ADFighter",
+   "traits": [
+    "灵能特工",
+    "狂战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Gragas",
+   "name": "古拉加斯",
+   "cost": 2,
+   "role": "APTank",
+   "traits": [
+    "灵能特工",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Teemo",
+   "name": "提莫",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "太空律动",
+    "牧羊人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Nasus",
+   "name": "内瑟斯",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "太空律动",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Gwen",
+   "name": "格温",
+   "cost": 2,
+   "role": "APReaper",
+   "traits": [
+    "太空律动",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Samira",
+   "name": "莎弥拉",
+   "cost": 3,
+   "role": "ADCaster",
+   "traits": [
+    "太空律动",
+    "狙神"
+   ]
+  },
+  {
+   "api_name": "TFT17_Ornn",
+   "name": "奥恩",
+   "cost": 3,
+   "role": "APTank",
+   "traits": [
+    "太空律动",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Nami",
+   "name": "娜美",
+   "cost": 4,
+   "role": "APCaster",
+   "traits": [
+    "太空律动",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Blitzcrank",
+   "name": "布里茨",
+   "cost": 5,
+   "role": "APFighter",
+   "traits": [
+    "汪星机器人",
+    "太空律动",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Sona",
+   "name": "娑娜",
+   "cost": 5,
+   "role": "APCaster",
+   "traits": [
+    "最高指挥官",
+    "灵能特工",
+    "牧羊人"
+   ]
+  },
+  {
+   "api_name": "TFT17_TwistedFate",
+   "name": "崔斯特",
+   "cost": 1,
+   "role": "APCaster",
+   "traits": [
+    "观星者",
+    "织命人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Talon",
+   "name": "泰隆",
+   "cost": 1,
+   "role": "ADReaper",
+   "traits": [
+    "观星者",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Jax",
+   "name": "贾克斯",
+   "cost": 2,
+   "role": "APTank",
+   "traits": [
+    "观星者",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Lulu",
+   "name": "璐璐",
+   "cost": 3,
+   "role": "APCaster",
+   "traits": [
+    "观星者",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Nunu",
+   "name": "努努和威朗普",
+   "cost": 4,
+   "role": "APTank",
+   "traits": [
+    "观星者",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Vex",
+   "name": "薇古丝",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "末日使者",
+    "观星者"
+   ]
+  },
+  {
+   "api_name": "TFT17_Riven",
+   "name": "锐雯",
+   "cost": 4,
+   "role": "HFighter",
+   "traits": [
+    "未来战士",
+    "游侠"
+   ]
+  },
+  {
+   "api_name": "TFT17_Shen",
+   "name": "慎",
+   "cost": 5,
+   "role": "APFighter",
+   "traits": [
+    "暮光铁壁",
+    "未来战士",
+    "堡垒卫士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Milio",
+   "name": "米利欧",
+   "cost": 2,
+   "role": "APCaster",
+   "traits": [
+    "未来战士",
+    "织命人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Ezreal",
+   "name": "伊泽瑞尔",
+   "cost": 1,
+   "role": "ADCaster",
+   "traits": [
+    "未来战士",
+    "狙神"
+   ]
+  },
+  {
+   "api_name": "TFT17_Leona",
+   "name": "蕾欧娜",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "法官",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Zoe",
+   "name": "佐伊",
+   "cost": 2,
+   "role": "APCaster",
+   "traits": [
+    "法官",
+    "神谕"
+   ]
+  },
+  {
+   "api_name": "TFT17_Diana",
+   "name": "黛安娜",
+   "cost": 3,
+   "role": "APFighter",
+   "traits": [
+    "法官",
+    "挑战者"
+   ]
+  },
+  {
+   "api_name": "TFT17_Leblanc",
+   "name": "乐芙兰",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "法官",
+    "牧羊人"
+   ]
+  },
+  {
+   "api_name": "TFT17_Chogath",
+   "name": "科加斯",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "暗星",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Lissandra",
+   "name": "丽桑卓",
+   "cost": 1,
+   "role": "APCaster",
+   "traits": [
+    "暗星",
+    "牧羊人",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Zed",
+   "name": "劫",
+   "cost": 5,
+   "role": "ADFighter",
+   "traits": [
+    "天煞"
+   ]
+  },
+  {
+   "api_name": "TFT17_IvernMinion",
+   "name": "小木灵",
+   "cost": 2,
+   "role": "APFighter",
+   "traits": [
+    "木灵族",
+    "牧羊人",
+    "旅人"
+   ]
+  },
+  {
+   "api_name": "TFT17_MissFortune_TraitClone",
+   "name": "厄运小姐",
+   "cost": 3,
+   "role": "ADCaster",
+   "traits": [
+    "神谕",
+    "挑战者",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Mordekaiser",
+   "name": "莫德凯撒",
+   "cost": 2,
+   "role": "APTank",
+   "traits": [
+    "暗星",
+    "神谕",
+    "重装战士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Xayah",
+   "name": "霞",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "观星者",
+    "狙神"
+   ]
+  },
+  {
+   "api_name": "TFT17_Graves",
+   "name": "格雷福斯",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "军工1号"
+   ]
+  },
+  {
+   "api_name": "TFT17_TahmKench",
+   "name": "塔姆",
+   "cost": 4,
+   "role": "APTank",
+   "traits": [
+    "命运祭司",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Rhaast",
+   "name": "拉亚斯特",
+   "cost": 3,
+   "role": "ADTank",
+   "traits": [
+    "救世主"
+   ]
+  },
+  {
+   "api_name": "TFT17_RekSai",
+   "name": "雷克塞",
+   "cost": 1,
+   "role": "APTank",
+   "traits": [
+    "海魔人",
+    "斗士"
+   ]
+  },
+  {
+   "api_name": "TFT17_Pantheon",
+   "name": "潘森",
+   "cost": 2,
+   "role": "ADTank",
+   "traits": [
+    "未来战士",
+    "斗士",
+    "魔术师"
+   ]
+  },
+  {
+   "api_name": "TFT17_Morgana",
+   "name": "莫甘娜",
+   "cost": 4,
+   "role": "APTank",
+   "traits": [
+    "黑暗魔女",
+    "神谕"
+   ]
+  }
+ ],
+ "traits": [
+  {
+   "api_name": "TFT17_VexUniqueTrait",
+   "name": "末日使者",
+   "thresholds": [
+    1
+   ],
+   "desc": "对战开始时：将所有敌人刻印上【末日】标记。  每场对战敌人首次受到伤害时，他们的【末日】标记将被消耗，你最强大的【薇古丝】会从他们身上窃取@ADAP1@%物理加成和法术加成。"
+  },
+  {
+   "api_name": "TFT17_ASTrait",
+   "name": "挑战者",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "你的队伍获得@TeamwideAS*100@%攻击速度。【挑战者】获得额外攻击速度。当其目标阵亡时，【挑战者】会冲刺向一个新的目标，并提高他们的攻击速度@BurstPercent*100@%，持续@BurstDuration@秒。  <row>(@MinUnits@) @AttackSpeedPercent*100@%&nbsp;%i:scaleAS%</row> <row>(@MinUnits@) @AttackSpeedPercent*100@%&nbsp;%i:scaleAS%</row> <row>(@MinUnits@) @AttackSpeedPercent*100@%&nbsp;%i:scaleAS%</row> <row>(@MinUnits@) @AttackSpeedPercent*100@%&nbsp;%i:scaleAS%</row>"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Wolf",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>野猪</TFTStargazer>。  赢下玩家对战时获得金币。强化格中的友军获得@Wolf_Health_Teamwide*100@%生命值、物理加成和法术加成。【观星者】获得更多。  (已获得的金币数：@TFTUnitProperty.trait:TFT17_Stargazer_Wolf_TotalGold@)  <expandRow>(@MinUnits@) @Wolf_Gold@金币，@Wolf_Health*100@% %i:scaleHealth%，@Wolf_ADAP@% %i:scaleAD%%i:scaleAP%</expandRow>  <rules>玩家等级每提升1级，就会有更多格子显露出来</rules>"
+  },
+  {
+   "api_name": "TFT17_APTrait",
+   "name": "魔术师",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "【魔术师】施放技能时，会以削减过的效能触发第二次。  <expandRow>(@MinUnits@) @Effectiveness*100@%效能</expandRow>"
+  },
+  {
+   "api_name": "TFT17_ShieldTank",
+   "name": "重装战士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "【重装战士】在拥有护盾时获得@DamageReductionPct*100@%伤害减免。  对战开始时以及@HealthThreshold*100@%&nbsp;生命值时：获得一个最大生命值护盾，持续@ShieldDuration@秒。  <row>(@MinUnits@) @ShieldPercentAmount*100@%最大生命值</row> <row>(@MinUnits@) @ShieldPercentAmount*100@%最大生命值</row> <row>(@MinUnits@) @ShieldPercentAmount*100@%最大生命值； 拥有护盾时：@EnhancedDurability*100@%&nbsp;%i:scaleDR%</row>"
+  },
+  {
+   "api_name": "TFT17_PsyOps",
+   "name": "灵能特工",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "获得【灵能特工装备】，任何友军都可以携带。  <row>(@MinUnits@) 获得【@TFTUnitProperty.trait:TFT17_PsyOps_Item1@】</row> <row>(@MinUnits@) 获得【@TFTUnitProperty.trait:TFT17_PsyOps_Item2@】，【灵能特工】携带【灵能特工装备】时获得额外效果</row>   "
+  },
+  {
+   "api_name": "TFT17_JhinUniqueTrait",
+   "name": "灭星尊",
+   "thresholds": [
+    1
+   ],
+   "desc": "敌人的护甲和魔抗降低@PctResists*100@%。"
+  },
+  {
+   "api_name": "TFT17_Timebreaker",
+   "name": "未来战士",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "<row>(@MinUnits@) 友军获得@AttackSpeed*100@%攻击速度。</row> <row>(@MinUnits@) 并且当你输掉对战时，获得免费刷新次数。当你赢下对战时，将经验值储存至【时空核心】中(随阶段提升)。</row> <row>(@MinUnits@) 并且【未来战士】们额外获得@TimebreakerAdditionalAS*100@%攻击速度</row>  <rules>从失败中获得的刷新次数：@TFTUnitProperty.:TFT17_Timebreaker_NumRerollsTooltip@ 从胜利中获得的经验值：@TFTUnitProperty.:TFT17_Timebreaker_NumXPTooltip@</rules>"
+  },
+  {
+   "api_name": "TFT17_MeleeTrait",
+   "name": "狂战士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@TeamwideBonus*100@%全能吸血。【狂战士】获得额外全能吸血、物理加成，并且其全能吸血的过量治疗将转化为护盾(至多至@MaxPercentHealthShield*100@%最大生命值)  <row>(@MinUnits@) @Omnivamp*100@% %i:scaleSV%, @AD*100@% %i:scaleAD%</row> <row>(@MinUnits@) @Omnivamp*100@% %i:scaleSV%, @AD*100@% %i:scaleAD%</row> <row>(@MinUnits@) @Omnivamp*100@% %i:scaleSV%, @AD*100@% %i:scaleAD%</row>"
+  },
+  {
+   "api_name": "TFT17_MissFortuneUniqueTrait",
+   "name": "武装战姬",
+   "thresholds": [
+    1
+   ],
+   "desc": "当你登场【厄运小姐】时，需要在【神谕模式】、【挑战者模式】、以及【魔术师模式】中选择一种。【厄运小姐】的每个模式都会为其提供1个独特的技能，同时她获得对应的羁绊。"
+  },
+  {
+   "api_name": "TFT17_AnimaSquad",
+   "name": "幻灵战队",
+   "thresholds": [
+    3,
+    5
+   ],
+   "desc": "在输掉1场玩家对战后，获得@TechPerCombat@【科技点】，并且会额外增加相当于你连败回合数@TechPerLoss@倍的【科技点】。此外，每个【幻灵战队】参与击杀时都会获得@TechPerKill@【科技点】。  每当【幻灵战队】们获得@TechBreakpoint@【科技点】，他们就会制造新的幻灵武器原型。你可以选择立刻拿走这些装备，或者保留你的【科技点】直到下一次获取更加强力的武器。  <row>(@MinUnits@) 研发启动！</row> <row>(@MinUnits@) 在每场玩家对战之后，获得战利品！</row>  <ShowIf.TFT17_AnimaSquad_IsDoubleUp><rules>在双人作战中，如果你输掉一场对战而你的搭档获胜，那么你会获得@PairsPartnerWinMultiplier*100@%【科技点】。</rules></ShowI"
+  },
+  {
+   "api_name": "TFT17_Fateweaver",
+   "name": "织命人",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "固有能力：【织命人】拥有<TFTKeyword>技能暴击</TFTKeyword>。  <row>(@MinUnits@) 技能中几率触发的效果拥有<TFTKeyword>幸运</TFTKeyword>。</row> <row>(@MinUnits@) 获得@CritChance*100@%暴击几率和@CritDamage@%&nbsp;暴击伤害。暴击也会拥有<TFTKeyword>幸运</TFTKeyword>。</row>  {{TFT_Keyword_Precision}} <rules>幸运：触发时进行两次判定，取最优结果输出。</rules>"
+  },
+  {
+   "api_name": "TFT17_ZedUniqueTrait",
+   "name": "天煞",
+   "thresholds": [
+    1
+   ],
+   "desc": "【劫】仅可通过强化符文【天煞灭影：劫】获得。  当至少有1个影分身存活时，【劫】额外获得@BonusAD*100@%物理加成。"
+  },
+  {
+   "api_name": "TFT17_ShenUniqueTrait",
+   "name": "暮光铁壁",
+   "thresholds": [
+    1
+   ],
+   "desc": "召唤一个可放置的【圣物】。对战开始时，【圣物】可为邻格友军提供一个@PercentHealthShield*100@%最大生命值的护盾和@AttackSpeed*100@%攻击速度。"
+  },
+  {
+   "api_name": "TFT17_SonaUniqueTrait",
+   "name": "最高指挥官",
+   "thresholds": [
+    1
+   ],
+   "desc": "(@MinUnits@) 每@RoundsPerMod@回合，娑娜都会提供一个随机【指令模块】，它可允许你变更一个友军在战斗期间的行为方式。【指令模块】持续@RoundsPerMod@个玩家战斗回合，不论是否被装备。"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Medallion",
+   "name": "观星者",
+   "thresholds": [
+    3
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>勋章</TFTStargazer>。  <row>(@MinUnits@)强化格内的友军获得@Medallion_DA@%伤害增幅，每个3星友军弈子都会使该加成提高@Medallion_IncreasePer3Star@%。</row>  (当前&nbsp;加成：&nbsp;@TFTUnitProperty.trait:TFT17_Stargazer_Medallion_Increase@% %i:scaleDA%)  <rules>玩家每提升1级，就会有更多格子显露出来</rules>"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Huntress",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>女猎手</TFTStargazer>。  对战开始时：标记最高生命值的敌人。  强化格内的友军获得@Huntress_AS_Teamwide*100@%攻击速度。【观星者】获得更多，并且当1名被标记的敌人阵亡时，治疗他们@Huntress_Heal*100@%最大生命值。  <row>(@MinUnits@) @Huntress_AS*100@% %i:scaleAS%，@NumMarks@个标记</row> <row>(@MinUnits@) @Huntress_AS*100@% %i:scaleAS%，@NumMarks@个标记</row> <row>(@MinUnits@) @Huntress_AS*100@% %i:scaleAS%，@NumMarks@个标记</row>  <rules>玩家每提升1级"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Serpent",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>蝰蛇</TFTStargazer>。  强化格内的友军获得@Serpent_DR_Teamwide*100@%伤害减免。强化格内的【观星者】获得更多此加成，并且会使敌人中毒，在@Serpent_Duration@秒内重复造成相当于一部分造成伤害的魔法伤害。  <expandRow>(@MinUnits@) @Serpent_DR*100@% %i:scaleDR%，@Serpent_Poison*100@%中毒伤害</expandRow>  <rules>玩家每提升1级，就会有更多格子显露出来</rules>"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Shield",
+   "name": "观星者",
+   "thresholds": [
+    3
+   ],
+   "desc": "【观星者】每局游戏都会观测到一个不同的星座。这局游戏：<TFTStargazer>圣坛</TFTStargazer>。  <row>(@MinUnits@) *任意*弈子阵亡时，将其献祭到圣坛。强化格中的友军获得@Shield_Health_Teamwide@%生命值和@Shield_AS_Teamwide@%攻击速度。  献祭@Shield_NumDeaths@次后，强化格中的【观星者】获得额外@Shield_CashoutHP@% %i:scaleHealth%和@Shield_CashoutAS@% %i:scaleAS%  献祭次数：(@TFTUnitProperty.trait:TFT17_Stargazer_Shield_Deaths@ / @Shield_NumDeaths@)</row>  <rules>玩家等级每提升1级，就会有更多格子显露出来</rules>"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Fountain",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    5
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>泉水</TFTStargazer>。  强化格内的友军每@Fountain_Interval@秒治疗@Fountain_HealthRegen_Teamwide*100@%最大生命值。强化格内的【观星者】额外治疗@Fountain_HealthRegen*100@%并且每@Fountain_Interval@秒获得可叠加的物理加成和法术加成。  <row>(@MinUnits@) @Fountain_StackingADAP@% %i:scaleAD% %i:scaleAP%</row> <row>(@MinUnits@) @Fountain_StackingADAP@% %i:scaleAD% %i:scaleAP%</row>  <rules>玩家每提升1级，就会有更多的格子显露出来</rules>"
+  },
+  {
+   "api_name": "TFT17_AssassinTrait",
+   "name": "游侠",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "【游侠】们获得物理加成和法术加成。当其生命值首次降至@HealthThreshold*100@%时，他们会遁入暗影。原本以其为目标的敌人将会选取1名附近的敌人作为新的目标(坦克优先)。  <row>(@MinUnits@) @AP@% %i:scaleAD% %i:scaleAP%</row> <row>(@MinUnits@) @AP@% %i:scaleAD% %i:scaleAP%</row> <row>(@MinUnits@) @AP@% %i:scaleAD% %i:scaleAP%</row> <row>(@MinUnits@) @AP@% %i:scaleAD% %i:scaleAP%</row>"
+  },
+  {
+   "api_name": "TFT17_DarkStar",
+   "name": "暗星",
+   "thresholds": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "desc": "<row>(@MinUnits@) 【暗星】创造【黑洞】，【黑洞】会吞噬最大生命值低于<ShowIf.TFT17_DarkStar_HasNeutronStar><TFTBonus>@TFTUnitProperty.trait:TFT17_Augment_DarkStar_NeutronStar_BonusExecutePercent*100@%</TFTBonus></ShowIf.TFT17_DarkStar_HasNeutronStar><ShowIfNot.TFT17_DarkStar_HasNeutronStar>@ExecuteHPPercent*100@%</ShowIfNot.TFT17_DarkStar_HasNeutronStar>的敌人。</row> <row>(@MinUnits@) 并且他们获得@ADAP@% %i:scaleAD%%i:scaleAP%。</ro"
+  },
+  {
+   "api_name": "TFT17_Primordian",
+   "name": "海魔人",
+   "thresholds": [
+    2,
+    3
+   ],
+   "desc": "<row>(@MinUnits@) 造成伤害时会基于独特【海魔人】的星级召唤【狂潮虫】。</row> <row>(@MinUnits@) 召唤额外的@PercentMoreSwarmlings@%【狂潮虫】！在每场玩家对战后，获得1个随机的1费或2费弈子。</row>  <rules>@DamageTakenPercentModifier*100@%承受伤害会被计算至召唤【狂潮虫】的所需伤害。</rules>"
+  },
+  {
+   "api_name": "TFT17_SpaceGroove",
+   "name": "太空律动",
+   "thresholds": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "desc": "<row>(@MinUnits@) 【太空律动】舞者们能够进入{{TFT17_SpaceGroove_TheGroove}}。当进入这种状态时，他们获得攻击速度和最大生命值回复，你的队伍每有1名【太空律动】舞者还会进一步提升该加成。</row> <row>(@MinUnits@) 所有【太空律动】舞者在对战开始时进入{{TFT17_SpaceGroove_TheGroove}}，持续@StartOfCombatDuration@秒。</row> <row>(@MinUnits@) 在{{TFT17_SpaceGroove_TheGroove}}状态中每秒会获得@ADAPPerSecond@%可叠加的物理加成和法术加成。</row> <row>(@MinUnits@) 提升这些加成@EffectBonus@%!</row> <row>(@MinUnits@) {{TFT17_SpaceGro"
+  },
+  {
+   "api_name": "TFT17_ADMIN",
+   "name": "法官",
+   "thresholds": [
+    2,
+    3
+   ],
+   "desc": "制订一份独特的神圣律法，可使你选择一个成因，以及该成因达成时施加至【法官】们的一个效果。  <row>(@MinUnits@) 为你的律法选择1个成因和效果</row> <row>(@MinUnits@) 效果变得更强。</row>"
+  },
+  {
+   "api_name": "TFT17_Stargazer_Mountain",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。本局游戏：<TFTStargazer>秀山</TFTStargazer>  每经过@Mountain_RoundsPerEmblem@个玩家对战回合，获得1个【观星者纹章】。强化格内的【观星者】获得多种加成。  (剩余战斗次数：@TFTUnitProperty.trait:TFT17_Stargazer_Mountain_CombatsRemaining@)  <row>(@MinUnits@) 获得@Mountain_Health*100@%生命值</row> <row>(@MinUnits@) 以及@Mountain_ADAP*100@%物理加成和法术加成</row> <row>(@MinUnits@) 以及@Mountain_Resists@护甲和魔抗</row> <row>(@MinUnits@) 以及@Mountain_AS*100@%攻"
+  },
+  {
+   "api_name": "TFT17_SummonTrait",
+   "name": "牧羊人",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "【牧羊人】召唤【群星誓约】并辅助其战斗。  <row>(@MinUnits@) 召唤【羊咩咩】</row> <row>(@MinUnits@) 召唤【咩咩羊】</row> <row>(@MinUnits@) 【羊咩咩】和【咩咩羊】的誓约更加深厚</row>  <rules> 【羊咩咩】和【咩咩羊】的强度会随所有【牧羊人】的星级总数而提升</rules>"
+  },
+  {
+   "api_name": "TFT17_RhaastUniqueTrait",
+   "name": "救世主",
+   "thresholds": [
+    1
+   ],
+   "desc": "<row>(@MinUnits@) 每激活一个非单人羁绊，你的队伍获得@BonusOffensiveStat1*100@%攻击速度，以及@BonusDefensiveStat1@护甲和魔抗。</row>  队伍获得的攻击速度：@TFTUnitProperty.trait:TFT17_RhaastUnique_OffensiveStatToGain@% %i:scaleAS% 队伍获得的双抗：@TFTUnitProperty.trait:TFT17_RhaastUnique_DefensiveStatToGain@ %i:scaleArmor%%i:scaleMR%"
+  },
+  {
+   "api_name": "TFT17_HPTank",
+   "name": "斗士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@TeamwideBonus*100@%生命值。【斗士】获得更多。  <expandRow>(@MinUnits@) +@HealthBonus*100@%最大生命值</expandRow>"
+  },
+  {
+   "api_name": "TFT17_ResistTank",
+   "name": "堡垒卫士",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得@TeamwideResists@护甲和魔抗。  【堡垒卫士】们获得更多，并且该加成在对战的最初@Duration@秒内翻倍。  <row>(@MinUnits@) @BonusArmor@ %i:scaleArmor%%i:scaleMR%</row> <row>(@MinUnits@) @BonusArmor@ %i:scaleArmor%%i:scaleMR%</row> <row>(@MinUnits@) @BonusArmor@ %i:scaleArmor%%i:scaleMR%；非【堡垒卫士】单位额外获得@EnhancedTeamwideArmor@ %i:scaleArmor%%i:scaleMR%</row>"
+  },
+  {
+   "api_name": "TFT17_Astronaut",
+   "name": "木灵族",
+   "thresholds": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "desc": "【木灵族】吸引木灵，木灵会以木灵的方式强化【木灵族】的技能。他们还会获得额外生命值。  <row>(@MinUnits@) @Meeps@ %i:set14AmpIcon%，@BonusHealth@ %i:scaleHealth%</row> <row>(@MinUnits@) @Meeps@ %i:set14AmpIcon%，@BonusHealth@ %i:scaleHealth%</row> <row>(@MinUnits@) @Meeps@ %i:set14AmpIcon%，@BonusHealth@ %i:scaleHealth%。在你的备战席上生成一个克隆栏位。在克隆完成时，获得放置在该栏位的弈子的一个1星版本以及金币。</row> <row>(@MinUnits@) @Meeps@ %i:set14AmpIcon%，@BonusHealth@ %i:scaleHealth%"
+  },
+  {
+   "api_name": "TFT17_ManaTrait",
+   "name": "神谕",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "固有能力：【神谕】们从所有来源中获得额外@InnateManaGain*100@%法力值。  你的队伍获得法力回复，【神谕】们获得更多。  <expandRow>(@MinUnits@) @TeamManaRegen@ %i:TFTManaRegen% | @ChannelerManaRegen@ %i:TFTManaRegen%</expandRow>  "
+  },
+  {
+   "api_name": "TFT17_Mecha",
+   "name": "霸天机甲",
+   "thresholds": [
+    3,
+    4,
+    6
+   ],
+   "desc": "固有能力：【霸天机甲】单位们可以变形为其【究极形态】，升级其技能并获得@TransformedPercentHealth*100@%生命值。【已变形的霸天机甲】占用2个弈子栏位，并为【霸天机甲】羁绊提供双倍羁绊计数。  <row>(@MinUnits@) 能量电芯：【霸天机甲】们获得@AP@%&nbsp;%i:scaleAD%%i:scaleAP%。</row> <row>(@MinUnits@) 超频电容：提升至@AP@%&nbsp;%i:scaleAD%%i:scaleAP%。</row> <row>(@MinUnits@) 精密工学：+@TeamSize@最大队伍规模</row>  <rules>使用【霸天机甲变形器】道具来给你的【霸天机甲】们切换形态</rules>"
+  },
+  {
+   "api_name": "TFT17_GravesTrait",
+   "name": "军工1号",
+   "thresholds": [
+    1
+   ],
+   "desc": "参与对战后，打开一个武器库为你最强大的【格雷福斯】购买*永久*【升级】。  每有@NumberOfUpgradesBeforeRoundCostIncrease@个【升级】，后续【升级】都将多需要1回合。  <rules>下一个【升级】@TFTUnitProperty.trait:TFT17_GravesTrait_RoundsUntilUpgrade@回合。</rules>"
+  },
+  {
+   "api_name": "TFT17_Stargazer",
+   "name": "观星者",
+   "thresholds": [
+    3,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "desc": "【观星者】每局游戏会观测到一个不同的星座。  【观星者】处于强化格内可获得多种加成，最初为(@MinUnits@)个单位。  <rules>玩家每提升1级，就会有更多的格子显露出来。</rules>"
+  },
+  {
+   "api_name": "TFT17_FlexTrait",
+   "name": "旅人",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "desc": "战斗开始时：你的坦克们获得持续@ShieldDuration@秒的护盾。你的其他友军获得伤害增幅。 【旅人】获得两倍此加成。  <expandRow>(@MinUnits@) @ShieldHP@护盾；@BonusDA*100@% %i:scaleDA%</expandRow> "
+  },
+  {
+   "api_name": "TFT17_BlitzcrankUniqueTrait",
+   "name": "汪星机器人",
+   "thresholds": [
+    1
+   ],
+   "desc": "每场战斗仅一次，在生命值降至@HealthThreshold*100@%后，变得不可被选取并且每秒回复@PercentHealthHeal*100@%最大生命值。生命值回满或没有其他友军存活时，返回战斗。如果生命值已回满，【布里茨】进入{{TFT17_SpaceGroove_TheGroove}}状态，并且【派对破坏王】的被动会以四倍速召唤雷电，持续至战斗结束。"
+  },
+  {
+   "api_name": "TFT17_DRX",
+   "name": "新星特攻队",
+   "thresholds": [
+    2,
+    5
+   ],
+   "desc": "<row>(@MinUnits@) 对战开始@TeamAttackDelay@秒后，【新星特攻队】基于弈子效果，为友军提供一阵【能量激增】。</row> <row>(@MinUnits@) 获得1个【特攻队员选择器】。被选择的【新星特攻队】弈子会在【能量激增】期间激活其特攻技能。</row>  <ShowIf.TFT17_DRX_HasAatrox><status>【亚托克斯】：</status>友军的伤害对敌人会施加@ShredAndSunder*100@%<TFTKeyword>魔抗击碎</TFTKeyword>和<TFTKeyword>护甲击碎</TFTKeyword></ShowIf.TFT17_DRX_HasAatrox><ShowIfNot.TFT17_DRX_HasAatrox><TFTGuildInactive>【亚托克斯】：对敌人施加魔抗击碎和护甲击碎</TFTGuild"
+  },
+  {
+   "api_name": "TFT17_TahmKenchUniqueTrait",
+   "name": "命运祭司",
+   "thresholds": [
+    1
+   ],
+   "desc": "每@Rounds@回合，【塔姆】都会提供一个奖励！  剩余回合：@TFTUnitProperty.trait:TFT17_TahmKench_RoundsRemaining@ 最后一次的奖励：@TFTUnitProperty.trait:TFT17_TahmKench_LastReward@"
+  },
+  {
+   "api_name": "TFT17_RangedTrait",
+   "name": "狙神",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "【狙神】获得伤害增幅，这个加成会在对抗更远目标时获得提升。  <row>(@MinUnits@) @PercentDamageIncrease@%&nbsp;%i:scaleDA%；+@PerHexIncrease@%&nbsp;%i:scaleDA%每格</row> <row>(@MinUnits@) @PercentDamageIncrease@%&nbsp;%i:scaleDA%；+@PerHexIncrease@%&nbsp;%i:scaleDA%每格</row> <row>(@MinUnits@) @PercentDamageIncrease@%&nbsp;%i:scaleDA%；+@PerHexIncrease@%&nbsp;%i:scaleDA%每格</row>"
+  },
+  {
+   "api_name": "TFT17_FioraUniqueTrait",
+   "name": "斗神",
+   "thresholds": [
+    1
+   ],
+   "desc": "你的小小英雄在获胜时回复相当于@PlayerOmnivamp*100@%造成小小英雄伤害的生命值。  【菲奥娜】总会在一对一的对决中胜出。"
+  },
+  {
+   "api_name": "TFT17_MorganaUniqueTrait",
+   "name": "黑暗魔女",
+   "thresholds": [
+    1
+   ],
+   "desc": "你的队伍获得@Durability*100@%伤害减免，在【莫甘娜】处于她的【黑暗形态】之中时，该数值提升至@TransformedDurability*100@%。"
+  }
+ ],
+ "items": [
+  {
+   "id": "TFT_Item_BFSword",
+   "name": "暴风之剑",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RecurveBow",
+   "name": "反曲之弓",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NeedlesslyLargeRod",
+   "name": "无用大棒",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_TearOfTheGoddess",
+   "name": "女神之泪",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ChainVest",
+   "name": "锁子甲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NegatronCloak",
+   "name": "负极斗篷",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GiantsBelt",
+   "name": "巨人腰带",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SparringGloves",
+   "name": "拳套",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Spatula",
+   "name": "金铲铲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_FryingPan",
+   "name": "金锅锅",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RabadonsDeathcap",
+   "name": "灭世者的死亡之帽",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_InfinityEdge",
+   "name": "无尽之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_FrozenHeart",
+   "name": "圣盾使的誓约",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Redemption",
+   "name": "振奋盔甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ThiefsGloves",
+   "name": "窃贼手套",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_SparringGloves",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GuinsoosRageblade",
+   "name": "鬼索的狂暴之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_IonicSpark",
+   "name": "离子火花",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SteraksGage",
+   "name": "斯特拉克的挑战护手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_DragonsClaw",
+   "name": "巨龙之爪",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_PowerGauntlet",
+   "name": "强袭者的链枷",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_GiantsBelt",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GargoyleStoneplate",
+   "name": "石像鬼石板甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_BrambleVest",
+   "name": "棘刺背心",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_MadredsBloodrazor",
+   "name": "巨人杀手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RedBuff",
+   "name": "日炎斗篷",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_UnstableConcoction",
+   "name": "正义之手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_GuardianAngel",
+   "name": "夜之锋刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_TitansResolve",
+   "name": "泰坦的坚决",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RunaansHurricane",
+   "name": "海妖之怒",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Bloodthirster",
+   "name": "饮血剑",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_ArchangelsStaff",
+   "name": "大天使之杖",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SpearOfShojin",
+   "name": "朔极之矛",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_SpectralGauntlet",
+   "name": "薄暮法袍",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Leviathan",
+   "name": "纳什之牙",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Morellonomicon",
+   "name": "莫雷洛秘典",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_RapidFireCannon",
+   "name": "红霸符",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Crownguard",
+   "name": "冕卫",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_AdaptiveHelm",
+   "name": "适应性头盔",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NegatronCloak",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_BlueBuff",
+   "name": "蓝霸符",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_TearOfTheGoddess",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_LastWhisper",
+   "name": "最后的轻语",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_JeweledGauntlet",
+   "name": "珠光护手",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_NeedlesslyLargeRod",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_NightHarvester",
+   "name": "坚定之心",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_ChainVest",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Quicksilver",
+   "name": "水银",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_SparringGloves",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_Deathblade",
+   "name": "死亡之刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_BFSword"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_WarmogsArmor",
+   "name": "狂徒铠甲",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_GiantsBelt",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_StatikkShiv",
+   "name": "虚空之杖",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_RecurveBow",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT_Item_HextechGunblade",
+   "name": "海克斯科技枪刃",
+   "type": "completed",
+   "composition": [
+    "TFT_Item_BFSword",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_FavoredEmblemItem",
+   "name": "法官纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_ShieldTankEmblemItem",
+   "name": "重装战士纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_NegatronCloak"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_PulsefireEmblemItem",
+   "name": "未来战士纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_DRXEmblemItem",
+   "name": "新星特攻队纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_AstronautEmblemItem",
+   "name": "木灵族纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_SummonTraitEmblemItem",
+   "name": "牧羊人纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_HPTankEmblemItem",
+   "name": "斗士纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_AssassinTraitEmblemItem",
+   "name": "游侠纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_SparringGloves"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_ASTraitEmblemItem",
+   "name": "挑战者纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_RecurveBow"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_DarkStarEmblemItem",
+   "name": "暗星纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_BFSword"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_StargazerEmblemItem",
+   "name": "观星者纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_MeleeTraitEmblemItem",
+   "name": "狂战士纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_BFSword"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_SpaceGrooveEmblemItem",
+   "name": "太空律动纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_TearOfTheGoddess"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_ResistTankEmblemItem",
+   "name": "堡垒卫士纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_ChainVest"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_FlexTraitEmblemItem",
+   "name": "旅人纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_FryingPan",
+    "TFT_Item_NeedlesslyLargeRod"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Item_PrimordianEmblemItem",
+   "name": "海魔人纹章",
+   "type": "emblem",
+   "composition": [
+    "TFT_Item_Spatula",
+    "TFT_Item_GiantsBelt"
+   ],
+   "season_id": "S17",
+   "unique": true,
+   "desc": ""
+  }
+ ],
+ "augments": [
+  {
+   "id": "TFT17_Augment_EkkoGodAugment",
+   "name": "艾克的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_SorakaGodAugment",
+   "name": "索拉卡的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_AnimaSquad_Commander",
+   "name": "幻灵指挥官",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_LeonaCarry",
+   "name": "盾女",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_Concentration",
+   "name": "聚精会神",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_AurelionSolGodAugment",
+   "name": "奥瑞利安·索尔的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_MordekaiserCarry",
+   "name": "热寂",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_InvaderZed",
+   "name": "天煞灭影：劫",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_AhriGodAugment",
+   "name": "阿狸的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_Timebreaker_Timestream",
+   "name": "时间流",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_AurelionSolGodAugment_BoonOfResurrection",
+   "name": "复活恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_Arbiter_DivineAmendment",
+   "name": "神律新令",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_AatroxCarry",
+   "name": "星界连招",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_YasuoGodAugment_MoreHexes",
+   "name": "亚索的共享聚光灯",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_PoppyCarry",
+   "name": "飙速木灵",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_IvernMinionCarry",
+   "name": "宇宙大爆炸",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_PykeCarry",
+   "name": "职业杀手",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_YasuoGodAugment_GoldenHex",
+   "name": "亚索的黄金格",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_ThreshGodAugment",
+   "name": "锤石的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_JaxCarry",
+   "name": "摘星之志",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_SnipersNest",
+   "name": "狙神之巢",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_ApotheoticForge",
+   "name": "神赐锻炉",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_ShepherdAugment",
+   "name": "牧羊人之歌",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_EvelynnGodAugment",
+   "name": "伊芙琳的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_TourOfTheGalaxy",
+   "name": "银河巡旅",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_Astronaut_KingMeep",
+   "name": "木灵之王",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_NasusCarry",
+   "name": "邦！",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_KayleGodAugment",
+   "name": "凯尔的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_YasuoGodAugment_PaintedPower",
+   "name": "亚索的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_KayleGodAugment_Scrapper",
+   "name": "斗神的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_GragasCarry",
+   "name": "自我毁灭",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_DarkStar_NeutronStar",
+   "name": "中子星",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_ShieldTank_DivinePaladins",
+   "name": "神圣帕拉丁",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_VarusGodAugment_BoonOfStars",
+   "name": "韦鲁斯的恩赐",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_EvelynnGodAugment_BloodPrice",
+   "name": "猩红报偿",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_Weightlifting",
+   "name": "宇宙举重比赛",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_DarkStar_WhiteHole",
+   "name": "战利品奇点",
+   "tier": "unknown",
+   "desc": ""
+  },
+  {
+   "id": "TFT17_Augment_PrimordianPrismaticAugment",
+   "name": "狂潮之心",
+   "tier": "unknown",
+   "desc": ""
+  }
+ ]
+}

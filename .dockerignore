@@ -1,0 +1,10 @@
+# 编译进镜像的只有代码与固化数据
+data/cache/
+screenshots/
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+tests/
+*.log

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金铲铲阵容教练 · 摆阵容</title>
+<link rel="stylesheet" href="/static/style.css?v=20261211zv">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>金铲铲阵容教练</h1>
+    <div class="brand-sub">拖棋子摆阵容 · 规则全部确定性计算</div>
+  </div>
+  <div class="controls">
+    <div id="data-badges" class="badges"></div>
+    <label class="select-wrap">
+      <span class="hint">赛季 / 模式</span>
+      <select id="mode-select"></select>
+    </label>
+    <button id="refresh-btn" class="ghost">刷新数据</button>
+  </div>
+</header>
+
+<main>
+  <!-- 左栏：英雄 / 装备 竖标签 -->
+  <aside class="rail">
+    <div class="rail-tabs">
+      <button class="rail-tab on" data-rail="units">英雄</button>
+      <button class="rail-tab" data-rail="items">装备</button>
+    </div>
+
+    <div class="rail-pane" id="rail-units">
+      <div id="cost-filter" class="cost-filter"></div>
+      <select id="trait-filter" class="rail-select"></select>
+      <input id="pool-search" class="mini-input" type="search" placeholder="搜索弈子名 / 羁绊">
+      <div class="rail-meta"><span class="hint" id="pool-count"></span><span class="hint">拖到棋盘</span></div>
+      <div id="pool" class="pool rail-grid"></div>
+    </div>
+
+    <div class="rail-pane hidden" id="rail-items">
+      <div class="sub-label">手里的散件<span class="tip">点一下加一件</span></div>
+      <div id="component-pool" class="chips"></div>
+      <div class="sub-label">能做的成装<span class="tip">点一下就合成</span></div>
+      <div id="craft-box" class="chips"></div>
+      <p class="hint craft-hint" id="craft-hint" hidden></p>
+      <div class="sub-label">手里的成装<span class="tip">点选标记拥有</span></div>
+      <input id="item-search" class="mini-input" type="search" placeholder="搜成装名">
+      <div id="item-results" class="chips scroll-chips"></div>
+      <div class="rail-tip">拖住装备扔到棋盘上的棋子就装上；同一直棋子上两个散件自动合成成装。</div>
+    </div>
+  </aside>
+
+  <!-- 中栏：棋盘 -->
+  <div class="stage-col">
+    <section class="panel board-panel">
+      <div class="phase-bar">
+        <button class="phase-tab" data-stage="2-7">前期</button>
+        <button class="phase-tab" data-stage="4-1">中期</button>
+        <button class="phase-tab on" data-stage="5-2">后期</button>
+        <span class="phase-tip">阶段决定运营建议</span>
+      </div>
+
+      <div class="board-top">
+        <div class="stat"><span>等级</span><input id="f-level" type="number" min="1" max="10" value="7"></div>
+        <div class="stat"><span>金币</span><input id="f-gold" type="number" min="0" max="200" value="20"></div>
+        <div class="stat"><span>阶段</span><input id="f-stage" type="text" value="3-2" size="3"></div>
+        <div class="stat"><span>血量</span><input id="f-hp" type="number" min="0" max="100" value="60"></div>
+        <div class="pop-badge">场上 <b id="pop-count">0 / 7</b></div>
+        <div class="board-actions">
+          <label class="file-label" for="file-input" title="截图导入">截图导入</label>
+          <input id="file-input" type="file" accept="image/*" hidden>
+          <button id="clear-btn" class="ghost">清空</button>
+        </div>
+      </div>
+
+      <div class="board-stage">
+        <div id="hex-board" class="hex-board"></div>
+        <div class="priority-row">
+          <span class="pr-label">优先装备</span>
+          <div id="priority-items" class="pr-slots"></div>
+        </div>
+        <div id="rec-status" class="rec-status"></div>
+      </div>
+
+      <div class="bench-bar">
+        <div class="bench-label">备战席</div>
+        <div id="bench" class="bench"></div>
+      </div>
+
+      <div id="star-pop" class="star-pop" hidden></div>
+    </section>
+  </div>
+
+  <!-- 右栏：羁绊 / 选中 / 海克斯 / 推荐 -->
+  <aside class="side-col">
+    <section class="panel">
+      <div class="panel-head"><h2>羁绊</h2><span class="hint" id="trait-hint"></span></div>
+      <div id="trait-list" class="trait-list"></div>
+    </section>
+
+    <section class="panel" id="loadout-panel">
+      <div class="panel-head"><h2>海克斯</h2><span class="hint" id="owned-count"></span></div>
+      <div id="augment-slots" class="chips"></div>
+      <p class="hint aug-hint" id="augment-hint">点空槽挑海克斯，按经济 / 战力 / 装备 / 羁绊分类浏览。</p>
+    </section>
+
+    <section class="panel" id="rec-panel">
+      <div class="panel-head"><h2>推荐结果</h2><span class="hint">引擎 deterministic-v1</span></div>
+      <button id="recommend-btn" class="primary" style="width:100%;margin-bottom:10px">生成推荐</button>
+      <div id="rec-body" class="muted">摆好阵容后点「生成推荐」。</div>
+    </section>
+  </aside>
+</main>
+
+<button class="drawer-grip" type="button">展开 英雄 面板 ▴</button>
+<nav class="mobile-tabbar">
+  <button class="mobile-tab on" data-pane="units">英雄</button>
+  <button class="mobile-tab" data-pane="items">装备</button>
+  <button class="mobile-tab" data-pane="rec">推荐</button>
+</nav>
+
+<section class="panel rank-panel">
+  <div class="panel-head">
+    <h2>阵容强度榜</h2>
+    <span class="hint" id="rank-meta"></span>
+  </div>
+  <div id="rank-notice"></div>
+  <div id="rank-table-wrap"></div>
+  <div class="hint" style="padding:8px 2px 0">
+    评级与指标来自版本测评原文；原文没给出的字段显示「—」，不做估算填补。
+  </div>
+</section>
+
+<div id="drag-ghost" class="drag-ghost" hidden></div>
+<script src="/static/app.js?v=20261211zv"></script>
+
+<div id="aug-picker" class="modal" hidden>
+  <div class="modal-mask" data-aug-close></div>
+  <section class="modal-card" role="dialog" aria-label="选海克斯">
+    <header class="modal-head">
+      <h3>选海克斯</h3>
+      <span class="hint" id="aug-picker-hint"></span>
+      <button class="modal-x" type="button" data-aug-close aria-label="关闭">×</button>
+    </header>
+    <div id="aug-cats" class="aug-cats"></div>
+    <div id="aug-tiers" class="aug-tiers"></div>
+    <div id="aug-grid" class="aug-grid"></div>
+  </section>
+</div>
+<div id="trait-detail" class="modal" hidden>
+  <div class="modal-mask" data-trait-close></div>
+  <section class="modal-card trait-card" role="dialog" aria-label="羁绊详情">
+    <header class="modal-head">
+      <h3>羁绊详情</h3>
+      <span class="hint">各档位效果</span>
+      <button class="modal-x" type="button" data-trait-close aria-label="关闭">×</button>
+    </header>
+    <div id="trait-detail-body" class="td-body"></div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,4914 @@
+{
+ "label": "S19 · 棱彩音乐盛典",
+ "season": "S19",
+ "units": [
+  {
+   "api_name": "DA_19_Ahri",
+   "name": "阿狸",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "K/DA",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_19_ahri.png",
+   "key": "DA_19_Ahri"
+  },
+  {
+   "api_name": "DA_AkaliKDA19",
+   "name": "阿卡丽（K/DA）",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "K/DA"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_akalikda19.png",
+   "key": "DA_AkaliKDA19"
+  },
+  {
+   "api_name": "DA_Akali_TrueDamage19",
+   "name": "阿卡丽（真实伤害）",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "真实伤害",
+    "说唱女王"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_akali_truedamage19.png",
+   "key": "DA_Akali_TrueDamage19"
+  },
+  {
+   "api_name": "DA_Alistar19",
+   "name": "阿利斯塔",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "乡村音乐"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_alistar19.png",
+   "key": "DA_Alistar19"
+  },
+  {
+   "api_name": "DA_Alune19",
+   "name": "拉露恩",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "心之钢",
+    "经纪人",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_alune19.png",
+   "key": "DA_Alune19"
+  },
+  {
+   "api_name": "DA_Amumu19",
+   "name": "阿木木",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "EMO"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_amumu19.png",
+   "key": "DA_Amumu19"
+  },
+  {
+   "api_name": "DA_Annie19",
+   "name": "安妮",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "离子火花",
+    "法师",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_annie19.png",
+   "key": "DA_Annie19"
+  },
+  {
+   "api_name": "DA_Aphelios19",
+   "name": "厄斐琉斯",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "心之钢"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_aphelios19.png",
+   "key": "DA_Aphelios19"
+  },
+  {
+   "api_name": "DA_Ashe19",
+   "name": "艾希",
+   "cost": 2,
+   "role": "ADCarry",
+   "traits": [
+    "海之歌",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_ashe19.png",
+   "key": "DA_Ashe19"
+  },
+  {
+   "api_name": "DA_Aurora19",
+   "name": "阿萝拉",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "离子火花",
+    "非主流"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_aurora19.png",
+   "key": "DA_Aurora19"
+  },
+  {
+   "api_name": "DA_Bard19",
+   "name": "巴德",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "爵士乐",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_bard19.png",
+   "key": "DA_Bard19"
+  },
+  {
+   "api_name": "DA_BaronNashor19",
+   "name": "纳什男爵",
+   "cost": 7,
+   "role": "ADCarry",
+   "traits": [
+    "一只怪乐团"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_baronnashor19.png",
+   "key": "DA_BaronNashor19"
+  },
+  {
+   "api_name": "DA_Braum19",
+   "name": "布隆",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "大触打击乐",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_braum19.png",
+   "key": "DA_Braum19"
+  },
+  {
+   "api_name": "DA_Briar19",
+   "name": "贝蕾亚",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "离子火花",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_briar19.png",
+   "key": "DA_Briar19"
+  },
+  {
+   "api_name": "DA_Camille19",
+   "name": "卡蜜尔",
+   "cost": 2,
+   "role": "ADCarry",
+   "traits": [
+    "摇滚恶魔",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_camille19.png",
+   "key": "DA_Camille19"
+  },
+  {
+   "api_name": "DA_Draven19",
+   "name": "德莱文",
+   "cost": 3,
+   "role": "APCarry",
+   "traits": [
+    "大触打击乐",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_draven19.png",
+   "key": "DA_Draven19"
+  },
+  {
+   "api_name": "DA_DrMundo19",
+   "name": "蒙多医生",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "唱片大亨",
+    "经纪人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_drmundo19.png",
+   "key": "DA_DrMundo19"
+  },
+  {
+   "api_name": "DA_Ekko19",
+   "name": "艾克",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "真实伤害",
+    "主宰",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_ekko19.png",
+   "key": "DA_Ekko19"
+  },
+  {
+   "api_name": "DA_Elise19",
+   "name": "伊莉丝",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "离子火花",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_elise19.png",
+   "key": "DA_Elise19"
+  },
+  {
+   "api_name": "DA_Evelynn19",
+   "name": "伊芙琳",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "K/DA",
+    "非主流"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_evelynn19.png",
+   "key": "DA_Evelynn19"
+  },
+  {
+   "api_name": "DA_Ezreal19",
+   "name": "伊泽瑞尔",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "心之钢",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_ezreal19.png",
+   "key": "DA_Ezreal19"
+  },
+  {
+   "api_name": "DA_Galio19",
+   "name": "加里奥",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "爵士乐",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_galio19.png",
+   "key": "DA_Galio19"
+  },
+  {
+   "api_name": "DA_Garen19",
+   "name": "盖伦",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "合成器浪潮",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_garen19.png",
+   "key": "DA_Garen19"
+  },
+  {
+   "api_name": "DA_Gnar19",
+   "name": "纳尔",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "五杀乐队",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_gnar19.png",
+   "key": "DA_Gnar19"
+  },
+  {
+   "api_name": "DA_Gragas19",
+   "name": "古拉加斯",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_gragas19.png",
+   "key": "DA_Gragas19"
+  },
+  {
+   "api_name": "DA_Graves19",
+   "name": "格雷福斯",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "海之歌",
+    "非主流"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_graves19.png",
+   "key": "DA_Graves19"
+  },
+  {
+   "api_name": "DA_Gwen19",
+   "name": "格温",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "离子火花",
+    "灵罗吉他"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_gwen19.png",
+   "key": "DA_Gwen19"
+  },
+  {
+   "api_name": "DA_Illaoi19",
+   "name": "俄洛伊",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "大触打击乐",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_illaoi19.png",
+   "key": "DA_Illaoi19"
+  },
+  {
+   "api_name": "DA_Janna19",
+   "name": "迦娜",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "乐风仙子",
+    "国风",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_janna19.png",
+   "key": "DA_Janna19"
+  },
+  {
+   "api_name": "DA_Jax19",
+   "name": "贾克斯",
+   "cost": 2,
+   "role": "ADCarry",
+   "traits": [
+    "电子舞曲",
+    "护卫",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_jax19.png",
+   "key": "DA_Jax19"
+  },
+  {
+   "api_name": "DA_Jhin19",
+   "name": "烬",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "古典乐",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_jhin19.png",
+   "key": "DA_Jhin19"
+  },
+  {
+   "api_name": "DA_Jinx19",
+   "name": "金克丝",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "离子火花",
+    "音乐制作人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_jinx19.png",
+   "key": "DA_Jinx19"
+  },
+  {
+   "api_name": "DA_Kaisa19",
+   "name": "卡莎",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "K/DA",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_kaisa19.png",
+   "key": "DA_Kaisa19"
+  },
+  {
+   "api_name": "DA_Karthus19",
+   "name": "卡尔萨斯",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "五杀乐队",
+    "法师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_karthus19.png",
+   "key": "DA_Karthus19"
+  },
+  {
+   "api_name": "DA_Katarina19",
+   "name": "卡特琳娜",
+   "cost": 1,
+   "role": "ADCarry",
+   "traits": [
+    "古典乐",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_katarina19.png",
+   "key": "DA_Katarina19"
+  },
+  {
+   "api_name": "DA_Kayle19",
+   "name": "凯尔",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "五杀乐队",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_kayle19.png",
+   "key": "DA_Kayle19"
+  },
+  {
+   "api_name": "DA_Kayn19",
+   "name": "凯隐",
+   "cost": 1,
+   "role": "ADCarry",
+   "traits": [
+    "心之钢",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_kayn19.png",
+   "key": "DA_Kayn19"
+  },
+  {
+   "api_name": "DA_Kennen19",
+   "name": "凯南",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "真实伤害",
+    "护卫"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_kennen19.png",
+   "key": "DA_Kennen19"
+  },
+  {
+   "api_name": "DA_Kobuko19",
+   "name": "可酷伯",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "高能流行",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_kobuko19.png",
+   "key": "DA_Kobuko19"
+  },
+  {
+   "api_name": "DA_KSante19",
+   "name": "奎桑提",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "心之钢",
+    "护卫"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_ksante19.png",
+   "key": "DA_KSante19"
+  },
+  {
+   "api_name": "DA_LeeSin19",
+   "name": "李青",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "国风"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_leesin19.png",
+   "key": "DA_LeeSin19"
+  },
+  {
+   "api_name": "DA_Leona19",
+   "name": "蕾欧娜",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "护卫",
+    "经纪人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_leona19.png",
+   "key": "DA_Leona19"
+  },
+  {
+   "api_name": "DA_Lillia19",
+   "name": "莉莉娅",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "护卫"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_lillia19.png",
+   "key": "DA_Lillia19"
+  },
+  {
+   "api_name": "DA_Locke19",
+   "name": "洛克",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "摇滚恶魔",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_locke19.png",
+   "key": "DA_Locke19"
+  },
+  {
+   "api_name": "DA_Lucian19",
+   "name": "卢锡安",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "爵士乐",
+    "音乐制作人",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_lucian19.png",
+   "key": "DA_Lucian19"
+  },
+  {
+   "api_name": "DA_Lulu19",
+   "name": "璐璐",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "高能流行",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_lulu19.png",
+   "key": "DA_Lulu19"
+  },
+  {
+   "api_name": "DA_Lux19",
+   "name": "拉克丝",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "离子火花",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_lux19.png",
+   "key": "DA_Lux19"
+  },
+  {
+   "api_name": "DA_Malzahar19",
+   "name": "玛尔扎哈",
+   "cost": 3,
+   "role": "APCarry",
+   "traits": [
+    "作曲家",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_malzahar19.png",
+   "key": "DA_Malzahar19"
+  },
+  {
+   "api_name": "DA_Mel19",
+   "name": "梅尔",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "R&B",
+    "法师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_mel19.png",
+   "key": "DA_Mel19"
+  },
+  {
+   "api_name": "DA_MissFortune19",
+   "name": "厄运小姐",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "8比特音乐",
+    "音乐制作人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_missfortune19.png",
+   "key": "DA_MissFortune19"
+  },
+  {
+   "api_name": "DA_Mordekaiser19",
+   "name": "莫德凯撒",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "五杀乐队"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_mordekaiser19.png",
+   "key": "DA_Mordekaiser19"
+  },
+  {
+   "api_name": "DA_Nasus19",
+   "name": "内瑟斯",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "古典乐",
+    "护卫"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_nasus19.png",
+   "key": "DA_Nasus19"
+  },
+  {
+   "api_name": "DA_Neeko19",
+   "name": "妮蔻",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "K/DA",
+    "安可",
+    "天才"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_neeko19.png",
+   "key": "DA_Neeko19"
+  },
+  {
+   "api_name": "DA_Nidalee19",
+   "name": "奈德丽",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "马里亚奇",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_nidalee19.png",
+   "key": "DA_Nidalee19"
+  },
+  {
+   "api_name": "DA_Nunu19",
+   "name": "努努和威朗普",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "迪斯科",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_nunu19.png",
+   "key": "DA_Nunu19"
+  },
+  {
+   "api_name": "DA_Olaf19",
+   "name": "奥拉夫",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "五杀乐队",
+    "摇滚恶魔",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_olaf19.png",
+   "key": "DA_Olaf19"
+  },
+  {
+   "api_name": "DA_Pyke19",
+   "name": "派克",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "摇滚恶魔",
+    "非主流"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_pyke19.png",
+   "key": "DA_Pyke19"
+  },
+  {
+   "api_name": "DA_Qiyana19",
+   "name": "奇亚娜",
+   "cost": 2,
+   "role": "ADCarry",
+   "traits": [
+    "真实伤害",
+    "非主流"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_qiyana19.png",
+   "key": "DA_Qiyana19"
+  },
+  {
+   "api_name": "DA_Rakan19",
+   "name": "洛",
+   "cost": 7,
+   "role": "ADCarry",
+   "traits": [
+    "幻翎BOYS",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_rakan19.png",
+   "key": "DA_Rakan19"
+  },
+  {
+   "api_name": "DA_Rell19",
+   "name": "芮尔",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "R&B",
+    "节奏大师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_rell19.png",
+   "key": "DA_Rell19"
+  },
+  {
+   "api_name": "DA_RenataGlasc19",
+   "name": "烈娜塔·戈拉斯克",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "古典乐",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_renataglasc19.png",
+   "key": "DA_RenataGlasc19"
+  },
+  {
+   "api_name": "DA_Renekton19",
+   "name": "雷克顿",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "海之歌",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_renekton19.png",
+   "key": "DA_Renekton19"
+  },
+  {
+   "api_name": "DA_Samira19",
+   "name": "莎弥拉",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "古典乐",
+    "非主流",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_samira19.png",
+   "key": "DA_Samira19"
+  },
+  {
+   "api_name": "DA_Senna19",
+   "name": "赛娜",
+   "cost": 3,
+   "role": "APCarry",
+   "traits": [
+    "真实伤害",
+    "音乐制作人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_senna19.png",
+   "key": "DA_Senna19"
+  },
+  {
+   "api_name": "DA_Seraphine19_Indie",
+   "name": "萨勒芬妮",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "独立音乐人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_seraphine19_indie.png",
+   "key": "DA_Seraphine19_Indie"
+  },
+  {
+   "api_name": "DA_Sett19",
+   "name": "瑟提",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "心之钢",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_sett19.png",
+   "key": "DA_Sett19"
+  },
+  {
+   "api_name": "DA_Shyvana19",
+   "name": "希瓦娜",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "离子火花",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_shyvana19.png",
+   "key": "DA_Shyvana19"
+  },
+  {
+   "api_name": "DA_Smeech19",
+   "name": "史密奇",
+   "cost": 7,
+   "role": "ADCarry",
+   "traits": [
+    "爵士乐",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_smeech19.png",
+   "key": "DA_Smeech19"
+  },
+  {
+   "api_name": "DA_Sona19",
+   "name": "娑娜",
+   "cost": 7,
+   "role": "APCarry",
+   "traits": [
+    "音乐总监",
+    "合奏"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_sona19.png",
+   "key": "DA_Sona19"
+  },
+  {
+   "api_name": "DA_Swain19",
+   "name": "斯维因",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "摇滚恶魔",
+    "法师",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_swain19.png",
+   "key": "DA_Swain19"
+  },
+  {
+   "api_name": "DA_Syndra19",
+   "name": "辛德拉",
+   "cost": 3,
+   "role": "APCarry",
+   "traits": [
+    "海之歌",
+    "编舞师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_syndra19.png",
+   "key": "DA_Syndra19"
+  },
+  {
+   "api_name": "DA_Taliyah19",
+   "name": "塔莉垭",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "海之歌",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_taliyah19.png",
+   "key": "DA_Taliyah19"
+  },
+  {
+   "api_name": "DA_Taric19",
+   "name": "塔里克",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "海之歌",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_taric19.png",
+   "key": "DA_Taric19"
+  },
+  {
+   "api_name": "DA_Teemo19",
+   "name": "提莫",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "高能流行",
+    "气氛大王"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_teemo19.png",
+   "key": "DA_Teemo19"
+  },
+  {
+   "api_name": "DA_Thresh19",
+   "name": "锤石",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "古典乐",
+    "主唱"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_thresh19.png",
+   "key": "DA_Thresh19"
+  },
+  {
+   "api_name": "DA_Tibbers19",
+   "name": "提伯斯",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "离子火花",
+    "护卫"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_tibbers19.png",
+   "key": "DA_Tibbers19"
+  },
+  {
+   "api_name": "DA_Tristana19",
+   "name": "崔丝塔娜",
+   "cost": 2,
+   "role": "APCarry",
+   "traits": [
+    "高能流行",
+    "音乐制作人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_tristana19.png",
+   "key": "DA_Tristana19"
+  },
+  {
+   "api_name": "DA_TwistedFate19",
+   "name": "崔斯特",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "探戈",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_twistedfate19.png",
+   "key": "DA_TwistedFate19"
+  },
+  {
+   "api_name": "DA_Varus19",
+   "name": "韦鲁斯",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "摇滚恶魔",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_varus19.png",
+   "key": "DA_Varus19"
+  },
+  {
+   "api_name": "DA_Vayne19",
+   "name": "薇恩",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "摇滚恶魔",
+    "花式射手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_vayne19.png",
+   "key": "DA_Vayne19"
+  },
+  {
+   "api_name": "DA_Vi19",
+   "name": "蔚",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "电子舞曲",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_vi19.png",
+   "key": "DA_Vi19"
+  },
+  {
+   "api_name": "DA_Viego19",
+   "name": "佛耶戈",
+   "cost": 3,
+   "role": "ADCarry",
+   "traits": [
+    "五杀乐队",
+    "编舞师",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_viego19.png",
+   "key": "DA_Viego19"
+  },
+  {
+   "api_name": "DA_Vladimir19",
+   "name": "弗拉基米尔",
+   "cost": 5,
+   "role": "ADCarry",
+   "traits": [
+    "古典乐",
+    "法师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_vladimir19.png",
+   "key": "DA_Vladimir19"
+  },
+  {
+   "api_name": "DA_Wukong19",
+   "name": "孙悟空",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "国风"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_wukong19.png",
+   "key": "DA_Wukong19"
+  },
+  {
+   "api_name": "DA_Xayah19",
+   "name": "霞",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "国风",
+    "音乐制作人"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_xayah19.png",
+   "key": "DA_Xayah19"
+  },
+  {
+   "api_name": "DA_Yasuo19",
+   "name": "亚索",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "真实伤害",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_yasuo19.png",
+   "key": "DA_Yasuo19"
+  },
+  {
+   "api_name": "DA_Yone19",
+   "name": "永恩",
+   "cost": 4,
+   "role": "ADCarry",
+   "traits": [
+    "心之钢",
+    "舞者"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_yone19.png",
+   "key": "DA_Yone19"
+  },
+  {
+   "api_name": "DA_Yorick19",
+   "name": "约里克",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "五杀乐队",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_yorick19.png",
+   "key": "DA_Yorick19"
+  },
+  {
+   "api_name": "DA_Yunara19",
+   "name": "芸阿娜",
+   "cost": 1,
+   "role": "ADCarry",
+   "traits": [
+    "离子火花",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_yunara19.png",
+   "key": "DA_Yunara19"
+  },
+  {
+   "api_name": "DA_Yuumi19",
+   "name": "悠米",
+   "cost": 4,
+   "role": "APCarry",
+   "traits": [
+    "大触打击乐",
+    "安可"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_yuumi19.png",
+   "key": "DA_Yuumi19"
+  },
+  {
+   "api_name": "DA_Zac19",
+   "name": "扎克",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "海之歌",
+    "主宰"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_zac19.png",
+   "key": "DA_Zac19"
+  },
+  {
+   "api_name": "DA_Zeri19",
+   "name": "泽丽",
+   "cost": 5,
+   "role": "APCarry",
+   "traits": [
+    "哥特",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_zeri19.png",
+   "key": "DA_Zeri19"
+  },
+  {
+   "api_name": "DA_Ziggs19",
+   "name": "吉格斯",
+   "cost": 1,
+   "role": "ADCarry",
+   "traits": [
+    "高能流行",
+    "法师",
+    "迅击鼓手"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_ziggs19.png",
+   "key": "DA_Ziggs19"
+  },
+  {
+   "api_name": "DA_Zoe19",
+   "name": "佐伊",
+   "cost": 1,
+   "role": "APCarry",
+   "traits": [
+    "海之歌",
+    "法师"
+   ],
+   "icon": "https://game.gtimg.cn/images/lol/act/img/tft/champions/da_zoe19.png",
+   "key": "DA_Zoe19"
+  }
+ ],
+ "traits": [
+  {
+   "api_name": "DA_Akali_TrueDamage19_UniqueTrait",
+   "name": "说唱女王",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "【阿卡丽】在【真实伤害】唱片的每一面都会获得不同的被动技能。A面会产出金币。B面会回复玩家生命值。  根据【真实伤害】唱片设定的盘面不同，阿卡丽可获得不同的被动效果。A面提供玩家生命值，B面提供金币。"
+  },
+  {
+   "api_name": "DA_Alistar19_UniqueTrait",
+   "name": "乡村音乐",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "(1) 阿利斯塔每受到相当于其最大生命值的伤害时，便会获得毅力。获得层毅力后，他将在此次战斗环节的剩余时间里获得伤害减免。"
+  },
+  {
+   "api_name": "DA_Amumu19_UniqueTrait",
+   "name": "EMO",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "EMO，即情绪摇滚，一种摇滚乐风格。战斗开始时，如果【阿木木】周围格内没有友军，他就会获得25/40/55护甲和魔法抗性。  (1) 战斗开始时，如果阿木木周围1格内没有友军，则获得55/55/55护甲和魔抗。"
+  },
+  {
+   "api_name": "DA_BaronNashor19_UniqueTrait",
+   "name": "一只怪乐团",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "【纳什男爵】占用2个弈子栏位，且为不可阻挡状态。  【纳什男爵】首次施法后，他会用歌声笼罩全场，从而从所有敌人身上偷取5%物理加成、法术加成、攻击速度和暴击几率。  (1) 纳什男爵占用2个弈子栏位，且为不可阻挡状态。  秒后，棋盘将被他的歌声笼罩，从所有敌人身上偷取5%攻击力、法术强度、攻击速度和暴击几率。"
+  },
+  {
+   "api_name": "DA_DemonVision19",
+   "name": "摇滚恶魔",
+   "kind": "race",
+   "thresholds": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "desc": "<row>(6) 他登场时为【摇滚恶魔】弈子提供攻击速度，并为偶像治疗相当于这些弈子所造成伤害的生命值。</row>"
+  },
+  {
+   "api_name": "DA_DrMundo19_UniqueTrait",
+   "name": "唱片大亨",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "获得一份唱片合约，使你能选择一位赛季之星。赛季之星获得5%伤害增幅，并且他们参与击杀会为蒙多医生永久提升25生命值。  参与次击杀后，赛季之星晋升为白金阶，额外获得一份唱片合约。"
+  },
+  {
+   "api_name": "DA_EDM19",
+   "name": "电子舞曲",
+   "kind": "race",
+   "thresholds": [
+    2
+   ],
+   "desc": ""
+  },
+  {
+   "api_name": "DA_Garen19_UniqueTrait",
+   "name": "合成器浪潮",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续6秒的护盾，数额相当于本场战斗中获得的50%治疗和护盾效果。  (1) 受到治疗后，盖伦会将其中的治疗效果复制给附近的一名友军。"
+  },
+  {
+   "api_name": "DA_GlitterBomb19",
+   "name": "高能流行",
+   "kind": "race",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时：每个【高能流行】弈子基于其星级生成3/6/12/40【热度】，以及每次参与击杀+1【热度】。  你每次到达1个新的【热度】等级，就会获得特殊的奖励！羁绊层级越高，获得【热度】越多！  玩家对战结束后，【高能流行】成员会根据其星级获得//热力值，每击杀一个敌人还能额外获得1点。  【高能流行】弈子获得最大生命值和攻击速度。你每次达到新的热力等级时获得特殊奖励，并使加成增加0%。"
+  },
+  {
+   "api_name": "DA_Gwen19_UniqueTrait",
+   "name": "灵罗吉他",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。友军在雾霭中时获得10%伤害减免。  在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。位于雾霭中的友军获得10%伤害减免。"
+  },
+  {
+   "api_name": "DA_Heartsteel19",
+   "name": "心之钢",
+   "kind": "race",
+   "thresholds": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "desc": "【瑟提】：75%i:scaleHealth% 【凯隐】：7%%i:scaleAD% 【伊泽瑞尔】：10%%i:scaleCrit% 【奎桑提】：8%i:scaleArmor%%i:scaleMR% 【拉露恩】：7%%i:scaleAP% 【永恩】：5%%i:scaleSV% 【厄斐琉斯】：6%%i:scaleAS% 【纹章】：3%%i:scaleDR% 【娑娜】：提升5%治疗量/护盾值"
+  },
+  {
+   "api_name": "DA_Heavenscale19",
+   "name": "国风",
+   "kind": "race",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "【国风】弈子获得各种属性，且会基于你的玩家等级提升。  随着你飞升天界，你的队伍将变得越发强大，并获得基于玩家等级不断增长的加成。"
+  },
+  {
+   "api_name": "DA_Illbeats19",
+   "name": "大触打击乐",
+   "kind": "race",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "打开【大触打击乐混音台】以分配分贝。【大触打击乐】弈子会基于你的混音获得不同属性。你的队伍获得50%混音加成。  打开【大触打击乐】混音器，调整己方队伍获得的属性。你可以在4个不同的频道之间分配音量。  【大触打击乐】单位会获得的此类增益效果。"
+  },
+  {
+   "api_name": "DA_IonicSpark19",
+   "name": "离子火花",
+   "kind": "race",
+   "thresholds": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "desc": "粉丝们为【离子火花】成员热情应援，每过4秒会送上【礼物】。【离子火花】成员获得生命值。  粉丝们每隔 4 秒就会为离子火花成员送上礼物助威。【离子火花】成员获得生命值。"
+  },
+  {
+   "api_name": "DA_Janna19_UniqueTrait",
+   "name": "乐风仙子",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "战斗开始时：你最强大的那个【迦娜】释放一道龙卷风向前推进，将它路径上的敌人击飞1.25/1.75/99秒。  (1) 每当你最强的迦娜召唤天风时，她将使你获得经验值。如果你拥有【国风】的野兽卷轴，则你每剩余点弈士生命值，就可获得1点额外经验值。"
+  },
+  {
+   "api_name": "DA_Jazz19",
+   "name": "爵士乐",
+   "kind": "race",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "每拥有1个处于激活状态的羁绊(唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。  每拥有一个处于激活状态的羁绊 (唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。"
+  },
+  {
+   "api_name": "DA_KDA19",
+   "name": "K/DA",
+   "kind": "race",
+   "thresholds": [
+    3,
+    5,
+    7,
+    10,
+    13,
+    15,
+    21
+   ],
+   "desc": "【K/DA】弈子会基于其总星级发布新歌。在战斗开始时以及8秒后，【K/DA】弈子从每首歌中获得强化。"
+  },
+  {
+   "api_name": "DA_Malzahar19_UniqueTrait",
+   "name": "作曲家",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "【神秘乐器】可能会出现在你的商店中。每种稀有度各有1个。  你每拥有1个，你的队伍就会获得3%法术加成。【玛尔扎哈】获得双倍该加成。  如果他造成了60000伤害，并且你拥有全部5种乐器，那么【玛尔扎哈】将创作出他的杰作，从而解锁【纳什男爵】。  (1) 派玛尔扎哈上场战斗后，你的刷新将拥有魔力，偶尔会刷出神秘乐器。每个费用都对应一件神秘乐器。  如果玛尔扎哈已造成60000伤害，并且你拥有全部5件神秘乐器，则玛尔扎哈就会谱写杰作，解锁纳什男爵。"
+  },
+  {
+   "api_name": "DA_MissFortune19_UniqueTrait",
+   "name": "8比特音乐",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "(1) 己方队伍每轮造成的伤害将不断累计，且厄运小姐造成的伤害按三倍计算。每当打破高分纪录，即可获得愈发丰厚的奖励。"
+  },
+  {
+   "api_name": "DA_Nidalee19_UniqueTrait",
+   "name": "马里亚奇",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "马里亚奇，一种传统的墨西哥音乐。当【奈德丽】在生命值高于75%时施放技能，她会变身为美洲狮形态并施放【猛扑派对】。否则，她将施放【生命之舞】。  每当她的生命值降至50%以下时，她会跳开并变回人类形态。  (1) 如果【奈德丽】施放技能时生命值高于75%，则变身为美洲狮形态并施放【猛扑派对】。否则将施放【生命之舞】。每当她的生命值降至50%以下时，她会跳开并变回人类形态。  你最强的【奈德丽】会为己方队伍提供增益效果。处于人类形态时，友军获得0%伤害减免。处于美洲狮形态时，友军获得0%伤害增幅。"
+  },
+  {
+   "api_name": "DA_Nunu19_UniqueTrait",
+   "name": "迪斯科",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "你的队伍每秒治疗0.8%最大生命值。  在施放6次之后，进入【迪斯科狂热】，从而为你的队伍提供125%攻击速度。  己方队伍每秒回复1%最大生命值。  努努首次参与次击杀时会触发迪斯科狂热，为己方队伍提供125%攻击速度，持续到战斗结束。"
+  },
+  {
+   "api_name": "DA_OceanSong19",
+   "name": "海之歌",
+   "kind": "race",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "获得可放置的乐器，能够强化邻格的友军。被强化的友军每3秒回复2%生命值。  被强化的【海之歌】弈子每3秒获得攻击速度和回复法力值。  获得可放置的乐器，每件乐器在战斗开始时会为相邻的弈子提供加成。每种乐器提供的增益不同。【海之歌】弈子获得的乐器增益加倍。"
+  },
+  {
+   "api_name": "DA_Pentakill19",
+   "name": "五杀乐队",
+   "kind": "race",
+   "thresholds": [
+    3,
+    5,
+    7
+   ],
+   "desc": "【五杀乐队】成员获得物理加成和法术加成。  生命值最先低于10%的少量敌人会被处决，并在原地召唤1个己方【恶鬼】。  获得可由任意队友装备的残暴武器。由【五杀乐队】弈子装备时，残暴武器会在每场战斗的第1个和第5个敌人阵亡后嘶吼，获得强力加成。  每装配一件装备，就会为【五杀乐队】弈子提供生命值。"
+  },
+  {
+   "api_name": "DA_Rakan19_UniqueTrait",
+   "name": "幻翎BOYS",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "【洛】将与2个可放置的复制体一同登场，复制体拥有他50%的最大生命值，造成30%伤害，并复制他携带的成装、光明武器和纹章。  【洛】将与个可放置的克隆体一同登场，克隆体拥有他的最大生命值，造成的伤害，并复制他携带的装备。"
+  },
+  {
+   "api_name": "DA_Rell19_UniqueTrait",
+   "name": "节奏大师",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "在50%生命值时，【芮尔】会骑乘坐骑，并在1.5秒内持续治疗自身至满生命值。  骑乘状态下，她的最大法力值降低45，且每进行第3次攻击时，会对一条直线上的敌人造成0.7/0.7/0.7/1.05/1.05/1.05/500%她总护甲和魔法抗性的魔法伤害。  (1) 芮尔的最大生命值首次降到50%以下时，她会在2秒内回满生命值，最大法力值降低40并骑乘坐骑。  处于骑乘状态时，每3次攻击对直线范围造成相当于其//500%总护甲和魔法抗性的魔法伤害。"
+  },
+  {
+   "api_name": "DA_RnB19",
+   "name": "R&B",
+   "kind": "race",
+   "thresholds": [
+    1,
+    2
+   ],
+   "desc": ""
+  },
+  {
+   "api_name": "DA_Seraphine19_IndieTrait",
+   "name": "独立音乐人",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供一名随机弈子。 当你将一名弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。  在将4个弈子升到3星后，她会成为“超级巨星”！  (1) 每个回合开始时，萨勒芬妮会吸引新的追随者，给予你一个随机弈子。  每当你花费20金币刷新时，她会改为送你一份特别订阅奖励！"
+  },
+  {
+   "api_name": "DA_Seraphine19_RisingStarTrait",
+   "name": "明日新星",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供一名随机弈子。 当你将一名弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。  在将4个弈子升到3星后，她会成为“超级巨星”！  (1) 每个回合开始时，萨勒芬妮会吸引新的追随者，给予你一个随机弈子。  每当你花费20金币刷新时，她会改为送你一份特别订阅奖励！"
+  },
+  {
+   "api_name": "DA_Seraphine19_SuperstarTrait",
+   "name": "超级巨星",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供一名随机弈子。 当你将一名弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。  在将4个弈子升到3星后，她会成为“超级巨星”！  (1) 每个回合开始时，萨勒芬妮会吸引新的追随者，给予你一个随机弈子。  每当你花费20金币刷新时，她会改为送你一份特别订阅奖励！"
+  },
+  {
+   "api_name": "DA_Sona19_UniqueTrait",
+   "name": "音乐总监",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "在【娑娜】登场时，选择一支要客串的乐队，从而获得该乐队的羁绊。  【娑娜】会将所有额外物理加成和攻击速度转化为法术加成。  娑娜不占用队伍栏位。娑娜登场时，选择一支主打乐队，获得该乐队的羁绊，并根据主打乐队强化技能。  娑娜会将所有额外攻击力和攻击速度转化为法术强度。"
+  },
+  {
+   "api_name": "DA_Teemo19_UniqueTrait",
+   "name": "气氛大王",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "<row>每当【高能流行】弈子造成伤害或受到伤害时，都会为【高能流行】热力条额外积攒一点。  <rules>已积攒点数：</rules></row>"
+  },
+  {
+   "api_name": "DA_TrueDamage19",
+   "name": "真实伤害",
+   "kind": "race",
+   "thresholds": [
+    3,
+    5
+   ],
+   "desc": "处于A面时，通过赢得玩家对战赚取【珠光贵气】。处于B面时，则通过输掉玩家对战赚取。  每过4个回合，就可以选择是将【珠光贵气】兑换为奖励，还是继续打榜累积。  【真实伤害】会根据处于A面或B面而变换效果。这两面都会提供闪耀值。每经过4个回合，便可进行一次选择：是将闪耀值兑换为奖励，还是继续打榜积累。 <row><rules>当前盘面：A面</rules>  () 真实伤害弈子造成额外真实伤害。击杀敌人时获得闪耀值，战斗获胜则额外获得。</row>"
+  },
+  {
+   "api_name": "DA_TwistedFate19_UniqueTrait",
+   "name": "探戈",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。  崔斯特将距离最近的友军标记为探戈舞伴。他们燃起激情，获得15%攻击速度。他们在造成伤害时，会对敌人施加1%<keyword>灼烧</keyword>和33%<keyword>重伤</keyword>效果。"
+  },
+  {
+   "api_name": "DA_Virtuosos19",
+   "name": "古典乐",
+   "kind": "race",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "【古典乐】弈子会用独特的方式使敌人陷入迷醉。他们会因此获得伤害增幅，每有一名敌人陷入迷醉，则每6秒增幅提高1%。  【古典乐】弈子会用独特的方式使敌人陷入<keyword>迷醉</keyword>。他们会因此获得伤害增幅，每有一名敌人陷入迷醉，则每6秒增幅提高1%。"
+  },
+  {
+   "api_name": "DA_Zeri19_UniqueTrait",
+   "name": "哥特",
+   "kind": "race",
+   "thresholds": [
+    1
+   ],
+   "desc": "哥特，即哥特摇滚，自1970年代晚期开始出现的一种摇滚乐类型。每场战斗中，你最强大的那个【泽丽】首次对敌人造成伤害时，吸血蝙蝠会从敌人身上偷取8%物理加成，并带回给她。  每回合战斗中，你最强的祖安花火首次对敌人造成伤害时，吸血蝙蝠会从敌人身上偷取 8% 攻击力，并带回给她。"
+  },
+  {
+   "api_name": "DA_Arcanist19",
+   "name": "法师",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得法术加成，【法师】获得更多。  己方队伍获得法术强度，【法师】获得更多。"
+  },
+  {
+   "api_name": "DA_Bodyguard19",
+   "name": "护卫",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "当至少有1个【护卫】还存活时，你的队伍获得15护甲和魔法抗性。【护卫】获得更多。  【护卫】们获得护甲与魔抗。在至少有一个【护卫】还存活时，非【护卫】弈子们获得15护甲和魔抗。"
+  },
+  {
+   "api_name": "DA_Choreographer19",
+   "name": "编舞师",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。  战斗开始时，前2排的友军获得护盾。其他友军获得伤害增幅。【编舞师】们获得双倍加成。"
+  },
+  {
+   "api_name": "DA_Collab19",
+   "name": "合奏",
+   "kind": "job",
+   "thresholds": [
+    3,
+    5
+   ],
+   "desc": "【合奏】弈子携手过往羁绊，打造专属演出！"
+  },
+  {
+   "api_name": "DA_Encore19",
+   "name": "安可",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "安可，演出结束后应观众要求返场再唱的表演形式。当【安可】弈子通过其技能发射飞弹时，他们还会以削弱后的效能，再额外发射1枚飞弹。  【安可】弈子施放技能时，会以较低效果重复施放该技能。"
+  },
+  {
+   "api_name": "DA_Frontman19",
+   "name": "主唱",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "你的队伍获得100生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。  己方队伍获得100最大生命值。主唱可获得更高的加成，并在其首次施放技能后进一步提升。"
+  },
+  {
+   "api_name": "DA_Hitmaker19",
+   "name": "音乐制作人",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4
+   ],
+   "desc": "【音乐制作人】都是杰出的C位。【音乐制作人】获得12%物理加成。携带最多装备的【音乐制作人】会变为【金曲制作人】，获得更多物理加成。  【音乐制作人】获得12%攻击力。在上一回合造成最多伤害的【音乐制作人】会成为【大腕枪手】，获得额外20%攻击力。"
+  },
+  {
+   "api_name": "DA_Juggernaut19",
+   "name": "主宰",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "重装战士会获得韧性，且随着其已损失生命值的增加而提升。  己方获得0%伤害减免。  【主宰】获得更高的伤害减免，数值会根据已损失生命值提升。"
+  },
+  {
+   "api_name": "DA_Manager19",
+   "name": "经纪人",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "获得1个【聚光灯格】。位于该格内的友军，在战斗开始时以及每过5秒会获得加成。  获得一个聚光灯格。战斗开始时，位于该格内的弈子获得法力回复和额外最大生命值。"
+  },
+  {
+   "api_name": "DA_Mosher19",
+   "name": "舞者",
+   "kind": "job",
+   "thresholds": [
+    2,
+    4,
+    6
+   ],
+   "desc": "【舞者】获得攻击速度和全能吸血，这些加成基于其已损失生命值，至多提升至100%。  【舞者】们获得攻击速度和全能吸血，这些加成基于其已损失生命值获得提升，最多增至100%。"
+  },
+  {
+   "api_name": "DA_Prodigy19",
+   "name": "天才",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "你的队伍获得1法力回复。【天才】获得更多。  你的队伍获得1法力回复。【天才】获得更多。"
+  },
+  {
+   "api_name": "DA_Renegade19",
+   "name": "非主流",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "【非主流】获得技能暴击、暴击几率和暴击伤害。  【非主流】获得暴击几率和暴击伤害。"
+  },
+  {
+   "api_name": "DA_Swiftstriker19",
+   "name": "迅击鼓手",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "desc": "你的队伍获得10%攻击速度。  【迅击鼓手】每2秒还会再获得1层攻击速度，至多获得5层。  己方队伍获得10%攻击速度。  迅击鼓手每2秒获得更多攻击速度，最多可叠加5层。"
+  },
+  {
+   "api_name": "DA_Trickshot19",
+   "name": "花式射手",
+   "kind": "job",
+   "thresholds": [
+    2,
+    3,
+    4
+   ],
+   "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。  【花式射手】的技能会进行弹射。每次弹射将造成上一次弹射伤害的一定百分比伤害。"
+  }
+ ],
+ "items": [
+  {
+   "id": "DA_Component_BFSword",
+   "name": "暴风大剑",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_ChainVest",
+   "name": "锁子甲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_FryingPan",
+   "name": "金锅锅",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_GiantsBelt",
+   "name": "巨人腰带",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_NeedlesslyLargeRod",
+   "name": "无用大棒",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_NegatronCloak",
+   "name": "负极斗篷",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_RecurveBow",
+   "name": "反曲之弓",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_SparringGloves",
+   "name": "拳套",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_Spatula",
+   "name": "金铲铲",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_Component_TearOfTheGoddess",
+   "name": "女神之泪",
+   "type": "component",
+   "composition": [],
+   "season_id": null,
+   "unique": false,
+   "desc": ""
+  },
+  {
+   "id": "DA_AdaptiveHelm",
+   "name": "适应性头盔",
+   "type": "completed",
+   "composition": [
+    "女神之泪",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：<br><br>坦克和战士：获得80护甲和魔法抗性。<br><br>其它角色定位：获得10%物理加成和法术加成。"
+  },
+  {
+   "id": "DA_ArchangelsStaff",
+   "name": "大天使之杖",
+   "type": "completed",
+   "composition": [
+    "无用大棒",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "在战斗期间，每5秒获得20%法术加成。"
+  },
+  {
+   "id": "DA_Bloodthirster",
+   "name": "饮血剑",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能吸血，持续至战斗结束。"
+  },
+  {
+   "id": "DA_BlueBuff",
+   "name": "蓝霸符",
+   "type": "completed",
+   "composition": [
+    "女神之泪",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "战斗开始时：获得10法力值。"
+  },
+  {
+   "id": "DA_BrambleVest",
+   "name": "棘刺背心",
+   "type": "completed",
+   "composition": [
+    "锁子甲",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得6%最大生命值。<br><br>减免来自攻击的5%伤害。在被任一攻击命中时，对邻格所有敌人造成100魔法伤害。<br><br>冷却时间：2秒"
+  },
+  {
+   "id": "DA_Crownguard",
+   "name": "冕卫",
+   "type": "completed",
+   "composition": [
+    "无用大棒",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。<br><br>携带者获得的所有治疗量和护盾值提升25%。"
+  },
+  {
+   "id": "DA_Deathblade",
+   "name": "死亡之刃",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "暴风大剑"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "从所有来源中获得15%额外物理加成。"
+  },
+  {
+   "id": "DA_DragonsClaw",
+   "name": "巨龙之爪",
+   "type": "completed",
+   "composition": [
+    "负极斗篷",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得6%最大生命值。每2秒，回复2.5%最大生命值。"
+  },
+  {
+   "id": "DA_EdgeOfNight",
+   "name": "夜之锋刃",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并回复15%已损失生命值。"
+  },
+  {
+   "id": "DA_Evenshroud",
+   "name": "薄暮法袍",
+   "type": "completed",
+   "composition": [
+    "负极斗篷",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。<br><br>护甲击碎：降低护甲值"
+  },
+  {
+   "id": "DA_GargoyleStoneplate",
+   "name": "石像鬼石板甲",
+   "type": "completed",
+   "composition": [
+    "锁子甲",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每有一个敌人以携带者为目标，携带者就会获得10护甲和10魔抗。"
+  },
+  {
+   "id": "DA_GiantSlayer",
+   "name": "巨人杀手",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "暴风大剑"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "对抗坦克时获得15%额外伤害增幅。"
+  },
+  {
+   "id": "DA_GuinsoosRageblade",
+   "name": "鬼索的狂暴之刃",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每秒获得7%可叠加的攻击速度。"
+  },
+  {
+   "id": "DA_HandOfJustice",
+   "name": "正义之手",
+   "type": "completed",
+   "composition": [
+    "女神之泪",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得2个效果： • 18%物理加成和18%法术加成。 • 12%全能吸血。<br><br>生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。"
+  },
+  {
+   "id": "DA_HextechGunblade",
+   "name": "海克斯科技枪刃",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "为生命值百分比最低的友军提供相当于造成伤害值20%的治疗。"
+  },
+  {
+   "id": "DA_InfinityEdge",
+   "name": "无尽之刃",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得技能暴击。<br><br>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+  },
+  {
+   "id": "DA_IonicSpark",
+   "name": "离子火花",
+   "type": "completed",
+   "composition": [
+    "无用大棒",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其150%法力值消耗的魔法伤害。<br><br>魔抗击碎：降低魔法抗性"
+  },
+  {
+   "id": "DA_JeweledGauntlet",
+   "name": "珠光护手",
+   "type": "completed",
+   "composition": [
+    "拳套",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得技能暴击。<br><br>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+  },
+  {
+   "id": "DA_KrakensFury",
+   "name": "海妖之怒",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每次攻击提供3.5%可叠加物理加成，最多叠加15次。攻击15次后，获得15%攻击速度。"
+  },
+  {
+   "id": "DA_LastWhisper",
+   "name": "最后的轻语",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "普攻和技能伤害都会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。<br><br>护甲击碎：降低护甲值"
+  },
+  {
+   "id": "DA_Morellonomicon",
+   "name": "莫雷洛秘典",
+   "type": "completed",
+   "composition": [
+    "巨人腰带",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。<br><br>灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果"
+  },
+  {
+   "id": "DA_NashorsTooth",
+   "name": "纳什之牙",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每次普攻提供2额外法力值，如果暴击则提升至4/4/4额外法力值。"
+  },
+  {
+   "id": "DA_ProtectorsVow",
+   "name": "圣盾使的誓约",
+   "type": "completed",
+   "composition": [
+    "锁子甲",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "战斗开始时：获得20法力值。<br><br>生命值达到40%时，获得15法力值和相当于20%最大生命值的护盾值。"
+  },
+  {
+   "id": "DA_Quicksilver",
+   "name": "水银",
+   "type": "completed",
+   "composition": [
+    "负极斗篷",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "在战斗的最初18秒内获得不可阻挡效果。<br><br>每秒获得3%可叠加的攻击速度。"
+  },
+  {
+   "id": "DA_RabadonsDeathcap",
+   "name": "灭世者的死亡之帽",
+   "type": "completed",
+   "composition": [
+    "无用大棒",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "从所有来源中获得15%额外法术加成。"
+  },
+  {
+   "id": "DA_RedBuff",
+   "name": "红霸符",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "反曲之弓"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。<br><br>灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果"
+  },
+  {
+   "id": "DA_SpearOfShojin",
+   "name": "朔极之矛",
+   "type": "completed",
+   "composition": [
+    "女神之泪",
+    "暴风大剑"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每次普攻提供5额外法力值。"
+  },
+  {
+   "id": "DA_SpiritVisage",
+   "name": "振奋盔甲",
+   "type": "completed",
+   "composition": [
+    "巨人腰带",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每秒回复2%已损失生命值。"
+  },
+  {
+   "id": "DA_SteadfastHeart",
+   "name": "坚定之心",
+   "type": "completed",
+   "composition": [
+    "锁子甲",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。"
+  },
+  {
+   "id": "DA_SteraksGage",
+   "name": "斯特拉克的挑战护手",
+   "type": "completed",
+   "composition": [
+    "暴风大剑",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。"
+  },
+  {
+   "id": "DA_StrikersFlail",
+   "name": "强袭者的链枷",
+   "type": "completed",
+   "composition": [
+    "巨人腰带",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。"
+  },
+  {
+   "id": "DA_SunfireCape",
+   "name": "日炎斗篷",
+   "type": "completed",
+   "composition": [
+    "锁子甲",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得8%最大生命值。<br><br>每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。<br><br>灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果。"
+  },
+  {
+   "id": "DA_TacticiansCape",
+   "name": "金锅铲冠冕",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "金锅锅"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "你的队伍获得最大队伍规模+1。<br><br>在战斗10秒后，有10%几率掉落1金币。<br><br>……外加几分运气。"
+  },
+  {
+   "id": "DA_TacticiansCrown",
+   "name": "金铲铲冠冕",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "金铲铲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "你的队伍获得+1最大队伍规模。 在你赢下战斗时，有10%几率掉落1金币。<br><br>“……英雄的心……”"
+  },
+  {
+   "id": "DA_TacticiansShield",
+   "name": "金锅锅冠冕",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "金锅锅"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "你的队伍获得+1最大队伍规模。<br><br>在携带者阵亡时，有10%几率掉落1金币。<br><br>充满了某位哲学家的智慧……"
+  },
+  {
+   "id": "DA_ThiefsGloves",
+   "name": "窃贼手套",
+   "type": "completed",
+   "composition": [
+    "拳套",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "每回合：装备2件随机装备<br><br>[需要用掉3个装备格。]"
+  },
+  {
+   "id": "DA_TitansResolve",
+   "name": "泰坦的坚决",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。<br><br>在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。"
+  },
+  {
+   "id": "DA_VoidStaff",
+   "name": "虚空之杖",
+   "type": "completed",
+   "composition": [
+    "反曲之弓",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。<br><br>魔抗击碎：降低魔法抗性"
+  },
+  {
+   "id": "DA_WarmogsArmor",
+   "name": "狂徒铠甲",
+   "type": "completed",
+   "composition": [
+    "巨人腰带",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "获得18%最大生命值。"
+  },
+  {
+   "id": "DA_Arcanist19_Emblem",
+   "name": "法师纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【法师】羁绊。<br><br>在击杀时获得10法力值。"
+  },
+  {
+   "id": "DA_Bodyguard19_Emblem",
+   "name": "护卫纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【护卫】羁绊。<br><br>获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。"
+  },
+  {
+   "id": "DA_DemonVision19_Emblem",
+   "name": "摇滚恶魔纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【摇滚恶魔】羁绊。"
+  },
+  {
+   "id": "DA_Frontman19_Emblem",
+   "name": "主唱纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【主唱】羁绊。<br><br>攻击造成携带者12%最大生命值的魔法伤害。"
+  },
+  {
+   "id": "DA_Heartsteel19_Emblem",
+   "name": "心之钢纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "锁子甲"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【心之钢】羁绊。<br><br>【本命】效果：获得每种【心之钢】加成的125%。"
+  },
+  {
+   "id": "DA_Hitmaker19_Emblem",
+   "name": "音乐制作人纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "暴风大剑"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【音乐制作人】羁绊。<br><br>变为1个额外的【金曲制作人】。"
+  },
+  {
+   "id": "DA_IllBeats19_Emblem",
+   "name": "大触打击乐纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "巨人腰带"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【大触打击乐】羁绊。"
+  },
+  {
+   "id": "DA_IonicSpark19_Emblem",
+   "name": "离子火花纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【离子火花】羁绊。"
+  },
+  {
+   "id": "DA_KDA19_Emblem",
+   "name": "K/DA纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "无用大棒"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【K/DA】羁绊。"
+  },
+  {
+   "id": "DA_Mosher19_Emblem",
+   "name": "舞者纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "负极斗篷"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【舞者】羁绊。<br><br>基于敌人的已损失生命值，对其造成至多40%额外伤害。"
+  },
+  {
+   "id": "DA_Oceansong19_Emblem",
+   "name": "海之歌纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【海之歌】羁绊。"
+  },
+  {
+   "id": "DA_Pentakill19_Emblem",
+   "name": "五杀乐队纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "暴风大剑"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【五杀乐队】羁绊。"
+  },
+  {
+   "id": "DA_Prodigy19_Emblem",
+   "name": "天才纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "女神之泪"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【天才】羁绊。<br><br>施放技能时，每消耗10法力值，就会获得1%最大生命值。"
+  },
+  {
+   "id": "DA_Renegade19_Emblem",
+   "name": "非主流纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "拳套"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【非主流】羁绊。<br><br>暴击有50%几率造成40%额外暴击伤害。"
+  },
+  {
+   "id": "DA_Swiftstriker19_Emblem",
+   "name": "迅击鼓手纹章",
+   "type": "completed",
+   "composition": [
+    "金锅锅",
+    "反曲之弓"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【迅击鼓手】羁绊。<br>攻击造成12/22/33/42/50额外真实伤害。<br>伤害基于阶段数提升。"
+  },
+  {
+   "id": "DA_Virtuosos19_Emblem",
+   "name": "古典乐纹章",
+   "type": "completed",
+   "composition": [
+    "金铲铲",
+    "反曲之弓"
+   ],
+   "season_id": null,
+   "unique": false,
+   "desc": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入沉醉3秒。<br><br>陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+  },
+  {
+   "id": "S19:DA_Choreographer19_Emblem",
+   "name": "编舞师纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。<br><br>前排：提升25%治疗量和护盾值。<br><br>后排：20%攻击速度和额外移动速度。<br><br>难以捉摸 - 无法被打造。"
+  },
+  {
+   "id": "S19:DA_GlitterBomb19_Emblem",
+   "name": "高能流行纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【高能流行】羁绊。<br><br>难以捉摸 - 无法被打造。"
+  },
+  {
+   "id": "S19:DA_Jazz19_Emblem",
+   "name": "爵士乐纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【爵士乐】羁绊。<br><br>难以捉摸 - 无法被打造。"
+  },
+  {
+   "id": "S19:DA_Juggernaut19_Emblem",
+   "name": "主宰纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【主宰】羁绊，以及不可阻挡效果。<br><br>携带者每拥有1000最大生命值，就会获得5%伤害增幅。<br><br>难以捉摸 - 无法被打造。"
+  },
+  {
+   "id": "S19:DA_Manager19_Emblem",
+   "name": "经纪人纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【经纪人】羁绊。<br><br>在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。<br><br>难以捉摸 - 无法被打造。"
+  },
+  {
+   "id": "S19:DA_TrueDamage19_Emblem",
+   "name": "真实伤害纹章",
+   "type": "emblem",
+   "composition": [],
+   "season_id": "S19",
+   "unique": true,
+   "desc": "携带者获得【真实伤害】羁绊。<br><br>难以捉摸 - 无法被打造。"
+  }
+ ],
+ "augments": [
+  {
+   "id": "S19:95914",
+   "name": "8级D干的传说",
+   "tier": "gold",
+   "desc": "在你到达8级时，获得20次商店刷新。 2023【符文大陆传说】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96012",
+   "name": "DD街区",
+   "tier": "gold",
+   "desc": "每回合获得1次商店刷新。获得2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96013",
+   "name": "DD街区+",
+   "tier": "gold",
+   "desc": "每回合获得1次商店刷新。获得8金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96006",
+   "name": "Drop II",
+   "tier": "gold",
+   "desc": "战斗开始12秒后，你的队伍治疗16%最大生命值，并且敌人受到相当于12%最大生命值的真实伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96138",
+   "name": "一枝独秀",
+   "tier": "gold",
+   "desc": "你【心之钢】的【本命】额外获得150%所有已激活的【心之钢】加成。提供1个【瑟提】、1个【凯隐】和1个【伊泽瑞尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96102",
+   "name": "一波带走俩",
+   "tier": "gold",
+   "desc": "获得1个【鬼索的狂暴之刃】。当2名玩家淘汰后，获得40金币。 2021【命运之轮】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96070",
+   "name": "三幻神",
+   "tier": "gold",
+   "desc": "获得1个随机纹章。你的3费弈子们和携带着纹章的友军获得150生命值和12%攻击速度。 2021【光明与黑暗】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96064",
+   "name": "三相庇护",
+   "tier": "gold",
+   "desc": "立刻获得5金币。在阶段3-7时，获得1件【三相之力】。【三相之力】为同一排的己方弈子们提供一个15%生命值护盾。 2023【怪兽来袭】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95964",
+   "name": "不侦察，不变阵",
+   "tier": "gold",
+   "desc": "在玩家对战回合登场参战后，弈子无法再回到备战席或出售。在玩家对战回合后，你的弈子们获得1%生命值、1%物理加成和法术加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96049",
+   "name": "专属定制",
+   "tier": "gold",
+   "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和7金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96181",
+   "name": "丶掷骰犭王人灬",
+   "tier": "gold",
+   "desc": "【非主流】击杀敌人时有几率掉落战利品，且该几率会基于暴击几率提升。战利品的价值也可以触发暴击，从而提供更多的奖励。获得1个【奇亚娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96121",
+   "name": "举高点，提伯斯！我看不到舞台",
+   "tier": "gold",
+   "desc": "获得1个【安妮】并解锁【提伯斯】。你最强大的那个【安妮】成为一个魔法术师，在战斗开始时会跳到你最强大的那个【提伯斯】身上。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95849",
+   "name": "乐队之战",
+   "tier": "gold",
+   "desc": "如果你拥有2及以上的已激活乐队，你的队伍获得18%物理加成和法术加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95887",
+   "name": "作弊代码II",
+   "tier": "gold",
+   "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96087",
+   "name": "便携锻炉",
+   "tier": "gold",
+   "desc": "在4件神器中选择1件。神器是可以提供独特效果的强力装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96021",
+   "name": "值得等待",
+   "tier": "gold",
+   "desc": "获得1个随机1费弈子。每回合开始时都会获得该弈子的又一个1星复制体，持续至本局游戏结束。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95988",
+   "name": "假人祭品",
+   "tier": "gold",
+   "desc": "获得1个拥有60%伤害减免的【训练假人】。在它存活时，你的弈子受到的所有伤害都会转移给该假人。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96001",
+   "name": "兰顿之兆",
+   "tier": "gold",
+   "desc": "获得1个【兰顿之兆】，该装备能提供33护甲和魔法抗性给携带者和1格内的友军。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96003",
+   "name": "兹若特传送门",
+   "tier": "gold",
+   "desc": "获得1个【兹若特传送门】，该装备能召唤1个大型虚灵。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95999",
+   "name": "冲进舞池",
+   "tier": "gold",
+   "desc": "你和你的对手的前2排变为舞池。友军每在舞池中停留1秒，就会获得3%物理加成和法术加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95856",
+   "name": "利落保镖",
+   "tier": "gold",
+   "desc": "己方弈子们获得15护甲和魔抗，该加成会提升2x玩家等级。 2022【双城之战】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96137",
+   "name": "刷新.exe",
+   "tier": "gold",
+   "desc": "每阶段开始时(以及当前阶段)，获得2次免费刷新，你每拥有250来自【高能流行】的【热度】，还会再获得1次。获得1个2星【吉格斯】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95927",
+   "name": "前线地基",
+   "tier": "gold",
+   "desc": "获得1个2星1费坦克弈子，以及一个与其职业相匹配的纹章。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96037",
+   "name": "剑之工匠 II",
+   "tier": "gold",
+   "desc": "立刻获得1件由【暴风大剑】合成的随机成装，并在1个回合后再获得1件。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96184",
+   "name": "千刀万剐",
+   "tier": "gold",
+   "desc": "在【迅击鼓手】攻击250次和1000次后，都会获得1个【成装锻造器】和12金币。获得1个【吉格斯】和1个【芸阿娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96101",
+   "name": "单身板甲",
+   "tier": "gold",
+   "desc": "获得1个【石像鬼石板甲】。如果己方弈子在战斗开始时是所在排的唯一弈子并携带了【石像鬼石板甲】，该弈子获得17%最大生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96115",
+   "name": "厨神阿福",
+   "tier": "gold",
+   "desc": "获得1个【金铲铲】。【金铲铲】和【金锅锅】系装备获得20%攻击速度和3法力回复。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95842",
+   "name": "双城赢家",
+   "tier": "gold",
+   "desc": "在战斗开始8秒后，晕眩所有敌方弈子1.5秒。在战斗18秒后，重复该效果。 2024云顶之弈澳门公开赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95909",
+   "name": "双排",
+   "tier": "gold",
+   "desc": "获得2个随机5费弈子和2件相同的随机基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96092",
+   "name": "反响",
+   "tier": "gold",
+   "desc": "在3件基础装备中选择1件。在接下来的2回合，获得1件该基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96163",
+   "name": "叫嚣着狂乱的极致",
+   "tier": "gold",
+   "desc": "战斗开始时，你最强大的2个且身上的装备件数未达到3的【K/DA】弈子获得1件临时的推荐装备和30生命值。获得1个【妮蔻】和1个【莉莉娅】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96151",
+   "name": "各绽异彩，光芒万丈",
+   "tier": "gold",
+   "desc": "你的【离子火花】弈子获得5%物理加成和法术加成，每收到粉丝们赠送的50份【礼物】，该加成就会永久提升1%。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95848",
+   "name": "后排蓝图",
+   "tier": "gold",
+   "desc": "获得一名3费非坦克弈子，以及一个与其最后列出羁绊相匹配的纹章。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95953",
+   "name": "后期收益",
+   "tier": "gold",
+   "desc": "每个玩家战斗回合开始时，获得2经验值。你的5费弈子获得12%生命值和12%攻击速度。 2025【赛博之城】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95924",
+   "name": "四之力",
+   "tier": "gold",
+   "desc": "获得一个随机4费弈子。该弈子每携带1件装备，你的队伍获得100生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95936",
+   "name": "四喜临门",
+   "tier": "gold",
+   "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96189",
+   "name": "在剧院中永生",
+   "tier": "gold",
+   "desc": "最先阵亡的3名友军会变为雕像。当雕像阵亡时，其会使邻格的敌人陷入【沉醉】4秒。获得1个【卡特琳娜】和1个【烈娜塔·戈拉斯克】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96002",
+   "name": "基克的先驱",
+   "tier": "gold",
+   "desc": "获得1个【基克的先驱】，该装备能提供33%攻击速度给携带者和同一排2格内的友军。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96155",
+   "name": "声浪高涨，心跳合拍",
+   "tier": "gold",
+   "desc": "【离子火花】弈子每合计消耗650法力值，所有【离子火花】弈子就会获得持续6秒的相当于10%最大生命值的护盾值。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96154",
+   "name": "夜空正被点亮",
+   "tier": "gold",
+   "desc": "每3秒，生命值最高的3个敌人会受到相当于5%最大生命值的魔法伤害。你每登场1个【离子火花】弈子，该伤害还会再提升1%。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95996",
+   "name": "奇异二重奏 II",
+   "tier": "gold",
+   "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95908",
+   "name": "好事成双",
+   "tier": "gold",
+   "desc": "如果你恰好登场了相同英雄的2个弈子，那么他们都会获得30%物理加成和法术加成、30护甲和魔法抗性。当你将弈子升至3星时，获得该英雄的1个2星弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95869",
+   "name": "存心失利",
+   "tier": "gold",
+   "desc": "在你输掉战斗之后，获得2金币和1次免费的商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95911",
+   "name": "宝宝学院",
+   "tier": "gold",
+   "desc": "你的队伍获得3%物理加成和法术加成。在每场玩家对战回合结束后，该加成提升1%。1费弈子们获得双倍该加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96135",
+   "name": "寄灭绝于偶像",
+   "tier": "gold",
+   "desc": "【摇滚恶魔】弈子或【地狱偶像】每参与2次击杀，就会为【地狱偶像】永久提供15生命值、2%物理加成和法术加成。获得1个【韦鲁斯】、1个【奥拉夫】和1个【卡蜜尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96143",
+   "name": "小分队",
+   "tier": "gold",
+   "desc": "当你登场3个或更少的【心之钢】弈子时，将其加成提升125%。获得1个【瑟提】和1个【伊泽瑞尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95995",
+   "name": "属性叠属性 II",
+   "tier": "gold",
+   "desc": "立刻以及每过5个回合，获得3个提升属性的消耗品。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96164",
+   "name": "巨星能量",
+   "tier": "gold",
+   "desc": "当你将1个【K/DA】弈子升至2星时，免费获得1个【K/DA】弈子。获得1个【莉莉娅】和1个【妮蔻】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95876",
+   "name": "带之工匠 II",
+   "tier": "gold",
+   "desc": "立刻获得1件由【巨人腰带】合成的随机成装，并在1个回合后再获得1件。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95958",
+   "name": "应急护甲 II",
+   "tier": "gold",
+   "desc": "没有携带任何装备的弈子们获得50护甲和魔法抗性。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95972",
+   "name": "应急护盾",
+   "tier": "gold",
+   "desc": "你的队伍获得10护甲和魔法抗性。在生命值降至0.5以下时，这个加成提升至40，持续至战斗结束。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95885",
+   "name": "弈子空投",
+   "tier": "gold",
+   "desc": "立刻获得3个2费弈子，并在5个回合后再获得3个。每次空投后，下次空投需等待的回合数和提供的弈子数量都会增加1。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96136",
+   "name": "彻夜摇滚",
+   "tier": "gold",
+   "desc": "【摇滚恶魔】弈子获得10%物理加成和法术加成。【地狱偶像】每存活2秒，他们还会再获得1%该加成。获得1个【韦鲁斯】、1个【奥拉夫】和1个【卡蜜尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96118",
+   "name": "征战之路",
+   "tier": "gold",
+   "desc": "获得1个2星2费弈子。在造成80玩家伤害后，获得1个装有高费弈子们和装备的宝箱。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96060",
+   "name": "心之钢",
+   "tier": "gold",
+   "desc": "获得1个【坚定之心】。【坚定之心】的携带者每存活10秒，【坚定之心】就会额外获得18永久最大生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95839",
+   "name": "志存高远",
+   "tier": "gold",
+   "desc": "你接下来2次购买1个独特的可解锁5费弈子时，获得该弈子的1件推荐装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95843",
+   "name": "悬枪济世",
+   "tier": "gold",
+   "desc": "获得1个【海克斯科技枪刃】。你的【海克斯科技枪刃】现在治疗友军时会以75%效能治疗第二个目标。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95857",
+   "name": "意外之礼",
+   "tier": "gold",
+   "desc": "每当你开启1个战利品法球时，你有0.35几率获得1个灰色战利品法球。获得1个灰色战利品法球。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95858",
+   "name": "意外之礼+",
+   "tier": "gold",
+   "desc": "每当你开启1个战利品法球时，你有0.35几率获得1个灰色战利品法球。获得2个灰色战利品法球。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96010",
+   "name": "成吨的属性",
+   "tier": "gold",
+   "desc": "你的队伍获得44生命值、4%物理加成、4%法术加成、4护甲、4魔法抗性、4%攻击速度和4法力值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95920",
+   "name": "战斗机编队 II",
+   "tier": "gold",
+   "desc": "你的战士和刺客移动得更快，并获得18%攻击速度。当生命值低于50%时，这些加成翻倍。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96093",
+   "name": "打捞桶",
+   "tier": "gold",
+   "desc": "立刻获得1件随机成装，并在8个玩家对战回合之后提供1个基础装备。出售弈子会将其携带的成装拆分成基础装备(冠冕系装备和纹章除外)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96094",
+   "name": "打捞桶+",
+   "tier": "gold",
+   "desc": "立刻获得1件随机成装，并在4个玩家对战回合后提供1个基础装备。出售弈子会将其携带的成装拆分成基础装备(冠冕系装备和纹章除外)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95860",
+   "name": "扩展包",
+   "tier": "gold",
+   "desc": "获得价值12金币的随机弈子。（保证至少一个3费弈子！）",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95861",
+   "name": "扩展包+",
+   "tier": "gold",
+   "desc": "获得价值18金币的随机弈子。（保证至少一个4费弈子！）",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95862",
+   "name": "扩展包++",
+   "tier": "gold",
+   "desc": "获得价值26金币的随机弈子。（保证至少一个5费弈子！）",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96088",
+   "name": "承诺之护",
+   "tier": "gold",
+   "desc": "获得1个【圣盾使的誓约】。【圣盾使的誓约】为其携带者提供自所有来源的20%额外法力值和175最大生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95945",
+   "name": "投资策略",
+   "tier": "gold",
+   "desc": "你每获得1利息，你的弈子们获得8永久最大生命值。立刻获得3金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95938",
+   "name": "拥抱 II",
+   "tier": "gold",
+   "desc": "战斗开始时：友军为其他邻格友军提供10护甲和魔法抗性。此效果可叠加。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95894",
+   "name": "挑个好伙计！",
+   "tier": "gold",
+   "desc": "你购买的下个1费弈子变为3星。获得2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96086",
+   "name": "挖角",
+   "tier": "gold",
+   "desc": "每回合，获得你在上场战斗中首先击杀的那个弈子的1个1星复制体。当你通过这种方式获得的弈子总价值达到21金币时，获得1个【窃贼手套】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96126",
+   "name": "救生员值班中",
+   "tier": "gold",
+   "desc": "获得1个【雷克顿】。你最强大的那个【雷克顿】成为一个物理战士。他在战斗开始时会惬意地晒着日光浴，但当1名友军陷入危险时会跳入战场。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96103",
+   "name": "救赎盔甲",
+   "tier": "gold",
+   "desc": "获得1个【振奋盔甲】。每5秒，【振奋盔甲】会为1格内的友军治疗8%已损失生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95897",
+   "name": "数星星",
+   "tier": "gold",
+   "desc": "获得<TFTCurveTable row=\"StartingGold\"/>金币。每当你将1个弈子升至3星时，获得<TFTCurveTable row=\"GoldPer3Star\"/>×你拥有的3星弈子数的金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95915",
+   "name": "新纪元",
+   "tier": "gold",
+   "desc": "立刻以及每阶段开始时，获得4经验值和2次免费刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95916",
+   "name": "新纪元+",
+   "tier": "gold",
+   "desc": "立刻以及每阶段开始时，获得8经验值和2次免费刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96009",
+   "name": "时间跳跃",
+   "tier": "gold",
+   "desc": "在接下来的3个回合中禁用你的商店。然后获得32经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95880",
+   "name": "星界赐福 II",
+   "tier": "gold",
+   "desc": "你的队伍获得18%全能吸血。溢出的治疗量会转化为护盾，最高可达到400护盾值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95947",
+   "name": "是我，宝贝！",
+   "tier": "gold",
+   "desc": "棋盘的右下角出现1个【冠军格】。在其中的弈子获得15%伤害增幅和15%攻击速度，并且其每参与5次击杀就会掉落1金币。 2026【英雄联盟传奇】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96036",
+   "name": "杖之工匠 II",
+   "tier": "gold",
+   "desc": "立刻获得1件由【无用大棒】合成的随机成装，并在1个回合后再获得1件。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95941",
+   "name": "治疗法球 II",
+   "tier": "gold",
+   "desc": "当1名敌人阵亡时，1名附近的友军治疗575生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96043",
+   "name": "泪流成河",
+   "tier": "gold",
+   "desc": "获得1个【女神之泪】。你的队伍获得1法力回复。对战开始12秒后，该数值提升至3。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96158",
+   "name": "洗耳恭听",
+   "tier": "gold",
+   "desc": "你的【爵士乐】弈子从【爵士乐】羁绊中获得的生命值和伤害增幅提升150%。获得1个【卢锡安】和1个【加里奥】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96005",
+   "name": "浓缩咖啡",
+   "tier": "gold",
+   "desc": "获得1个【反曲之弓】。你的队伍获得10%攻击速度。战斗开始12秒后，该加成提升至30%。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95889",
+   "name": "清晰头脑",
+   "tier": "gold",
+   "desc": "如果在一个玩家对战回合结束时你的备战席没有任何弈子，则获得3经验。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96034",
+   "name": "游神的眷顾",
+   "tier": "gold",
+   "desc": "在你到达5、6、7和8级时，获得1个【基础装备锻造器】。 【基础装备锻造器】提供4个选项。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96045",
+   "name": "源计划上行链路",
+   "tier": "gold",
+   "desc": "你的弈子们只要携带了1件装备，就会获得100生命值和2法力回复。获得1个【女神之泪】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96044",
+   "name": "源计划植入",
+   "tier": "gold",
+   "desc": "你的弈子们只要携带了1件装备，就会获得100生命值和15%物理加成。获得1个【暴风大剑】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96084",
+   "name": "潘朵拉的装备 II+",
+   "tier": "gold",
+   "desc": "回合开始时：你备战席上的装备会随机变化。 获得2件随机基础装备和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96095",
+   "name": "炽天使之拥",
+   "tier": "gold",
+   "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，那么【大天使之杖】还会为其额外提供2法力回复。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96097",
+   "name": "物尽其用",
+   "tier": "gold",
+   "desc": "获得3金币。在每场玩家对战回合结束时，如果你的备战席没有任何装备(消耗品除外)，获得2经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96098",
+   "name": "物尽其用+",
+   "tier": "gold",
+   "desc": "立刻获得4金币和10经验值。在每场玩家对战回合结束时，如果你的备战席没有任何装备(消耗品除外)，获得2经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96100",
+   "name": "独自升级",
+   "tier": "gold",
+   "desc": "在接下来的5个战斗回合，你的小队规模为1，但你登场的那个弈子拥有巨幅提升过的各属性。该弈子的每次击杀都会使你获得1经验值。在此之后，获得2件基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95934",
+   "name": "玻璃大炮 II",
+   "tier": "gold",
+   "desc": "在后排开始战斗的弈子，在战斗开始时的生命值为80%，但会获得25%伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96031",
+   "name": "生日聚会",
+   "tier": "gold",
+   "desc": "获得1个随机2星2费弈子。在6级时，获得1件随机基础装备。在9级时，获得1个随机2星5费弈子。 2024【画中灵】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95913",
+   "name": "电火花 II",
+   "tier": "gold",
+   "desc": "友军每受到4次攻击，就会对附近的敌人造成55-55(基于当前阶段)魔法伤害(1秒冷却)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95971",
+   "name": "皮纳塔",
+   "tier": "gold",
+   "desc": "获得1个携带着3个【巨人腰带】的【训练假人】。你的【训练假人】每受到700伤害，就会掉落1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95844",
+   "name": "盔甲架",
+   "tier": "gold",
+   "desc": "获得1个【训练假人】，其携带着1个总能刷新出坦克装备的【窃贼手套】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95852",
+   "name": "盲盒 II",
+   "tier": "gold",
+   "desc": "获得1个随机棱彩阶强化符文，但会失去8金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95952",
+   "name": "知识下载 II",
+   "tier": "gold",
+   "desc": "获得30经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95939",
+   "name": "砍价高手",
+   "tier": "gold",
+   "desc": "你无法选择你的选秀奖励。每次选秀回合获得额外的6玩家生命值和8金币。 若你没有选择选秀奖励，你会获得一个未被选择的弈子和其携带的装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95983",
+   "name": "稀有珍藏",
+   "tier": "gold",
+   "desc": "你的棋盘上每有1个不同的可解锁弈子，你的队伍就会获得40生命值和3%攻击速度。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96019",
+   "name": "等待得值",
+   "tier": "gold",
+   "desc": "你首次将1个弈子升至3星时，在剩余游戏时间内的每回合都会获得1个其1星复制体。将与该弈子相同的弈子再次升至3星时，还会提供更多的1星复制体。获得1个【次级英雄复制器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96017",
+   "name": "纵深 II",
+   "tier": "gold",
+   "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得2%物理加成、2%法术加成、2护甲和2魔法抗性。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95891",
+   "name": "纷乱头脑",
+   "tier": "gold",
+   "desc": "立即获得4个1费弈子。如果玩家对战回合结束时你的备战席已满，提供3经验。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96120",
+   "name": "纺织魔法",
+   "tier": "gold",
+   "desc": "获得1件随机基础装备。你的弈子们每消耗2200法力值，就会提供1件额外基础装备(最大：/3)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95970",
+   "name": "耐心学习",
+   "tier": "gold",
+   "desc": "在与玩家的战斗后，如果你赢了则获得2经验，如果你输了则获得3经验。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96167",
+   "name": "股东大会",
+   "tier": "gold",
+   "desc": "获得2个额外的【经纪人格】。位于【经纪人格】内的【经纪人】获得10%最大生命值和额外的50%格子加成。在4个回合后，获得1个【蕾欧娜】和2个【天才】弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96168",
+   "name": "股东大会+",
+   "tier": "gold",
+   "desc": "获得2个额外的【经纪人格】。位于【经纪人格】内的【经纪人】获得10%最大生命值和额外的50%格子加成。获得1个【蕾欧娜】和2个【天才】弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96000",
+   "name": "能量圣杯",
+   "tier": "gold",
+   "desc": "获得1个【能量圣杯】，该装备能提供25%法术加成和1法力回复给携带者和同一排2格内的友军。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96132",
+   "name": "舞蹈派对",
+   "tier": "gold",
+   "desc": "当你赢得战斗时，每有1个存活的弈子，就会有5%几率掉落1金币。每登场1个【编舞师】，该几率还会再提升15%。获得2个【编舞师】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95944",
+   "name": "花到上头",
+   "tier": "gold",
+   "desc": "你不再获得利息，但会在每个玩家对战回合开始时获得3金币。立刻获得3金币。 利息是你每储存 10金币时获得的额外金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96061",
+   "name": "英勇福袋",
+   "tier": "gold",
+   "desc": "获得2个【次级英雄复制器】。获得6金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96062",
+   "name": "英勇福袋+",
+   "tier": "gold",
+   "desc": "获得2个【次级英雄复制器】。获得8金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96063",
+   "name": "英勇福袋++",
+   "tier": "gold",
+   "desc": "获得2个【次级英雄复制器】。获得14金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95929",
+   "name": "获得21金币",
+   "tier": "gold",
+   "desc": "获得21金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95930",
+   "name": "获得21金币+",
+   "tier": "gold",
+   "desc": "获得32金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96104",
+   "name": "蔓延之根",
+   "tier": "gold",
+   "desc": "获得1个随机纹章。在3场玩家对战回合后，获得另一个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96105",
+   "name": "蔓延之根+",
+   "tier": "gold",
+   "desc": "获得2个随机纹章和2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95867",
+   "name": "蘑菇大礼包",
+   "tier": "gold",
+   "desc": "获得6个蘑菇，每个蘑菇提供其中一项奖励：1次刷新、2经验值或3玩家生命值。 蘑菇有小概率变成巨型蘑菇，提供双倍战利品。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96038",
+   "name": "认知过载",
+   "tier": "gold",
+   "desc": "获得7金币、1个2星1费弈子、1个2费弈子、2个3费弈子、1经验值以及1次商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95961",
+   "name": "贪财",
+   "tier": "gold",
+   "desc": "立刻获得7金币，然后在每个阶段开始时获得7金币。拾取金币会令你的小小英雄变大。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95962",
+   "name": "贪财+",
+   "tier": "gold",
+   "desc": "立刻获得13金币，然后在每个阶段开始时获得7金币。拾取金币会令你的小小英雄变大。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95872",
+   "name": "资本利得 II",
+   "tier": "gold",
+   "desc": "储存相当于你获得利息的金币。在3-3回合，获得相当于你125%已储存金币的金币。立刻获得3金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95985",
+   "name": "重聚演出 II",
+   "tier": "gold",
+   "desc": "获得总价值16金币且拥有同一羁绊的弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96041",
+   "name": "金色炊具",
+   "tier": "gold",
+   "desc": "在每回合开始时，所有携带【金锅锅】或【金铲铲】系装备的友军都会为相距最近的弈子提供70永久生命值。获得1个【金锅锅】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96110",
+   "name": "金霖龙",
+   "tier": "gold",
+   "desc": "获得1个【大亨之铠】。携带【大亨之铠】的弈子们占用+1个弈子栏位，但获得600生命值和15%伤害减免。 【大亨之铠】提供金币，以及战斗力。 2022【巨龙之境】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95932",
+   "name": "镀金钢铁",
+   "tier": "gold",
+   "desc": "获得2个5费弈子。如果你登场了至少一个5费弈子，你的1至4费弈子们获得8%伤害减免。 2025【天下无双格斗大赛】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95841",
+   "name": "闪若金鳞",
+   "tier": "gold",
+   "desc": "选择一个生成金币的神器。获得1个【装备拆卸器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95840",
+   "name": "闪若金鳞+",
+   "tier": "gold",
+   "desc": "选择一个生成金币的神器。获得1个【装备拆卸器】和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96078",
+   "name": "顶尖构筑",
+   "tier": "gold",
+   "desc": "获得10次免费商店刷新。当你到达9级时，获得3次免费商店刷新和1个【英雄复制器】。 2020【银河战争】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96176",
+   "name": "风暴聚集",
+   "tier": "gold",
+   "desc": "每次通过【五杀乐队】羁绊处决1个敌人时，你的【五杀乐队】弈子都会永久获得8生命值。获得1个【奥拉夫】、1个【纳尔】和1个【卡尔萨斯】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95845",
+   "name": "飞升",
+   "tier": "gold",
+   "desc": "在战斗开始12秒后，你的弈子们会获得35%伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95837",
+   "name": "高级贷款",
+   "tier": "gold",
+   "desc": "获得24金币。你的下一个强化符文阶位降低一级。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95838",
+   "name": "高级贷款+",
+   "tier": "gold",
+   "desc": "获得33金币。你的下一个强化符文阶位降低一阶。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96076",
+   "name": "魔法投掷",
+   "tier": "gold",
+   "desc": "投掷3个骰子，基于总点数获得奖励。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95901",
+   "name": "黄金命运",
+   "tier": "gold",
+   "desc": "获得1个随机黄金阶强化符文和3金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95902",
+   "name": "黄金命运+",
+   "tier": "gold",
+   "desc": "获得1个随机黄金阶强化符文和5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96082",
+   "name": "1个霸符，2个霸符",
+   "tier": "prismatic",
+   "desc": "获得1个【红霸符】、1个【蓝霸符】和1个【英雄复制器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96160",
+   "name": "K/DA之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【K/DA纹章】、1个【无用大棒】和1个【妮蔻】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96159",
+   "name": "K/DA之环",
+   "tier": "prismatic",
+   "desc": "获得1个【K/DA纹章】、1个【无用大棒】和1个【卡莎】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96015",
+   "name": "上进心",
+   "tier": "prismatic",
+   "desc": "购买经验值的费用减少1。每当你升级时，获得2生命值和2次商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96175",
+   "name": "五杀乐队之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【五杀乐队纹章】、1个【反曲之弓】和1个【纳尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96174",
+   "name": "五杀乐队之环",
+   "tier": "prismatic",
+   "desc": "获得1个【五杀乐队纹章】、1个【负极斗篷】和1个【佛耶戈】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96178",
+   "name": "五杀炫彩巡回+",
+   "tier": "prismatic",
+   "desc": "获得【五杀乐队】棱彩任务、3个【五杀乐队】弈子、2件基础装备和10金币。 在激活【(7)五杀乐队】的情况下，让【光明使者】拿到多杀并到达10级！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95888",
+   "name": "作弊码 III",
+   "tier": "prismatic",
+   "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96022",
+   "name": "值得等待 II",
+   "tier": "prismatic",
+   "desc": "获得2个相同的随机2费弈子。每回合开始时都会获得该弈子的另一个1星副本，持续至本局游戏结束。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96090",
+   "name": "光明圣物",
+   "tier": "prismatic",
+   "desc": "从5件光明武器中选择1件。获得1个【装备拆卸器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96089",
+   "name": "光明无赖",
+   "tier": "prismatic",
+   "desc": "获得1个【光明版窃贼手套】。其能为携带者每回合随机配备2件光明武器。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95890",
+   "name": "克隆",
+   "tier": "prismatic",
+   "desc": "每场玩家对战后，获得1个在你棋盘上随机弈子的复制体。 如果你不同的弈子少于3个，你会转而获得金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96187",
+   "name": "化痛苦为激情",
+   "tier": "prismatic",
+   "desc": "处于A面时，你每收集30【珠光贵气】，【真实伤害】弈子就会获得1%攻击速度和10生命值。处于B面时，输掉战斗后获得3金币。 获得1个【凯南】、1个【奇亚娜】和1个【赛娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95955",
+   "name": "升级咯！",
+   "tier": "prismatic",
+   "desc": "在你购买经验值时，获得额外2经验值。立刻获得10经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96191",
+   "name": "古典乐之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【古典乐纹章】、1个【石像鬼石板甲】和1个【内瑟斯】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96190",
+   "name": "古典乐之环",
+   "tier": "prismatic",
+   "desc": "获得1个【古典乐纹章】、1个【女神之泪】和1个2星【烈娜塔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96079",
+   "name": "可大可小",
+   "tier": "prismatic",
+   "desc": "获得1个【金制拆卸器】、4件随机基础装备和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95943",
+   "name": "坚守防线",
+   "tier": "prismatic",
+   "desc": "战斗开始时，你的前排每有1名友军，后2排的友军就会获得11%法术加成和11%物理加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96040",
+   "name": "基础装备大冒险",
+   "tier": "prismatic",
+   "desc": "获得1件随机基础装备和1金币。下7次你赢得玩家对战回合时，获得1件不同的随机基础装备。在此之后，获得1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95989",
+   "name": "大买特买",
+   "tier": "prismatic",
+   "desc": "在你升级时，获得相当于你等级数+1的商店刷新次数。获得7金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96107",
+   "name": "大剑溢流",
+   "tier": "prismatic",
+   "desc": "获得4个【暴风大剑】。你的【暴风大剑】提供+4%攻击速度。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95931",
+   "name": "大而有力",
+   "tier": "prismatic",
+   "desc": "己方队伍体型变大，获得225生命值和10%最大生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96148",
+   "name": "大触打击乐之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【大触打击乐纹章】、1个【朔极之矛】和1个【德莱文】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96147",
+   "name": "大触打击乐之环",
+   "tier": "prismatic",
+   "desc": "获得1个【大触打击乐纹章】、1个【女神之泪】和1个【德莱文】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95997",
+   "name": "奇异二重奏 III",
+   "tier": "prismatic",
+   "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96074",
+   "name": "奢侈品订购",
+   "tier": "prismatic",
+   "desc": "获得1个包裹，包含1个5费弈子、1个2星1费弈子和5金币。 在接下来的2个阶段开始时，再次获得该包裹。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95942",
+   "name": "对冲基金",
+   "tier": "prismatic",
+   "desc": "获得22金币。你的最大利息提升至10金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96072",
+   "name": "幸运手套",
+   "tier": "prismatic",
+   "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。获得2个【拳套】和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96073",
+   "name": "幸运手套+",
+   "tier": "prismatic",
+   "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。立刻获得2个【拳套】，然后在4场玩家对战后获得另一个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95859",
+   "name": "强化宝盒",
+   "tier": "prismatic",
+   "desc": "立刻以及接下来的2个阶段开始时，获得一组弈子。(保证至少一个全息弈子！)",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96140",
+   "name": "心之钢之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【心之钢纹章】、1个【坚定之心】和1个【奎桑提】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96139",
+   "name": "心之钢之环",
+   "tier": "prismatic",
+   "desc": "获得1个【心之钢纹章】、1个【拳套】和1个【奎桑提】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96075",
+   "name": "意料之中的意外",
+   "tier": "prismatic",
+   "desc": "现在以及下2个阶段开始时，投掷3个骰子。根据总点数获得各种奖励。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96011",
+   "name": "成吨的属性！",
+   "tier": "prismatic",
+   "desc": "你的队伍获得88生命值、8%物理加成、8%法术加成、8护甲、8魔法抗性、8%攻击速度和8法力值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96144",
+   "name": "我欲成仙",
+   "tier": "prismatic",
+   "desc": "获得1个【霞】、1个【朔极之矛】和10金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96065",
+   "name": "投资+",
+   "tier": "prismatic",
+   "desc": "获得26金币。在每个回合开始时，超过50金币后，每拥有10金币就会获得1次商店刷新(最多80金币)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96066",
+   "name": "投资++",
+   "tier": "prismatic",
+   "desc": "获得45金币。在每个回合开始时，超过50金币后，每拥有10金币就会获得1次商店刷新(最多80金币)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95946",
+   "name": "投资策略 II",
+   "tier": "prismatic",
+   "desc": "你每获得1利息，你的弈子们获得10永久最大生命值。你的最大利息增加2。立刻获得6金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96134",
+   "name": "摇滚恶魔之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【摇滚恶魔纹章】、1个【正义之手】和1个【卡蜜尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96133",
+   "name": "摇滚恶魔之环",
+   "tier": "prismatic",
+   "desc": "获得1个【摇滚恶魔纹章】、1个【无用大棒】和1个【斯维因】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95963",
+   "name": "摇钱树",
+   "tier": "prismatic",
+   "desc": "立刻并在剩余游戏时间内每回合获得7金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95881",
+   "name": "星界赐福 III",
+   "tier": "prismatic",
+   "desc": "你的队伍获得25%全能吸血。溢出的治疗量会转化为护盾，最高可达到1000护盾值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96047",
+   "name": "更要命的帽子",
+   "tier": "prismatic",
+   "desc": "获得1个【灭世者的死亡之帽】。【灭世者的死亡之帽】提供1法力回复，并且它的携带者每参与1次击杀，它就会永久获得1%法术加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96046",
+   "name": "更要命的战刃",
+   "tier": "prismatic",
+   "desc": "获得1个【死亡之刃】。【死亡之刃】的携带者每参与击杀一次，【死亡之刃】就会永久获得1%物理加成。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95866",
+   "name": "来个好伙计",
+   "tier": "prismatic",
+   "desc": "获得1个随机3星1费英雄。获得9金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95903",
+   "name": "棱彩命运",
+   "tier": "prismatic",
+   "desc": "获得1个随机的棱彩阶强化符文和2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95904",
+   "name": "棱彩命运+",
+   "tier": "prismatic",
+   "desc": "获得1个随机的棱彩阶强化符文和7金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96161",
+   "name": "棱彩巡演：K/DA",
+   "tier": "prismatic",
+   "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、2个【微型英雄复制器】、1个【次级英雄复制器】和10金币。 <rules>【K/DA】的弈子总星级达到</>3<rules>！</>",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96162",
+   "name": "棱彩巡演：K/DA+",
+   "tier": "prismatic",
+   "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、1个【微型英雄复制器】、1个【次级英雄复制器】和6次免费刷新。 【K/DA】的弈子总星级达到21 ！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96177",
+   "name": "棱彩巡演：五杀乐队",
+   "tier": "prismatic",
+   "desc": "获得【五杀乐队】棱彩任务、3个【五杀乐队】弈子、1个【幸运装备宝箱】和7金币。 在激活【(7)五杀乐队】的情况下，让【光明使者】拿到多杀并到达10级！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96141",
+   "name": "棱彩巡演：心之钢",
+   "tier": "prismatic",
+   "desc": "获得【心之钢】棱彩任务、3个【心之钢】弈子、1个【幸运装备宝箱】和7金币。 在【(7)心之钢】激活时，让【心之钢】友军造成伤害、格挡伤害和治疗生命值！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96142",
+   "name": "棱彩巡演：心之钢+",
+   "tier": "prismatic",
+   "desc": "获得【心之钢】棱彩任务、3个【心之钢】弈子、3件基础装备和2金币。 在激活【(7)心之钢】的情况下，让【心之钢】友军造成伤害、格挡伤害和治疗生命值！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96188",
+   "name": "棱彩巡演：真实伤害",
+   "tier": "prismatic",
+   "desc": "获得【真实伤害】棱彩任务、3个【真实伤害】弈子、3件基础装备和2金币。 在激活【(5)真实伤害】的情况下，完成正确的胜负序列！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96152",
+   "name": "棱彩巡演：离子火花",
+   "tier": "prismatic",
+   "desc": "获得【离子火花】棱彩任务、3个【离子火花】弈子、1个【幸运装备宝箱】和7金币。 在激活【(7)离子火花】的情况下，在10个回合内收集专辑签名，然后登场【(10)离子火花】！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95973",
+   "name": "棱彩门票",
+   "tier": "prismatic",
+   "desc": "每次商店刷新时，你都有45%几率获得1次免费刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96008",
+   "name": "武者之心，灭而后生",
+   "tier": "prismatic",
+   "desc": "你下3次输掉玩家对战时，每次都会获得1个5费弈子和2件基础装备。 2026【星神】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96119",
+   "name": "水乳交融",
+   "tier": "prismatic",
+   "desc": "获得1个随机羁绊的纹章和1个【成装锻造器】。拥有该羁绊的友军获得25%攻击速度。 2025【双城之战2】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96129",
+   "name": "法师之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【法师纹章】、1个【珠光护手】和1个【斯维因】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96128",
+   "name": "法师之环",
+   "tier": "prismatic",
+   "desc": "获得1个【法师纹章】、1个【女神之泪】和1个【斯维因】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96117",
+   "name": "法杖溢流",
+   "tier": "prismatic",
+   "desc": "获得4个【无用大棒】。你的【无用大棒】提供+5%攻击速度。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96071",
+   "name": "活体锻炉",
+   "tier": "prismatic",
+   "desc": "立刻以及每10场玩家对战回合后，获得1个【神器锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96172",
+   "name": "海之歌之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【海之歌纹章】、1个【蓝霸符】和1个【辛德拉】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96171",
+   "name": "海之歌之环",
+   "tier": "prismatic",
+   "desc": "获得1个【海之歌纹章】、1个【拳套】和1个【辛德拉】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96033",
+   "name": "混沌召唤",
+   "tier": "prismatic",
+   "desc": "获得1个强大的随机奖励。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95968",
+   "name": "潘朵拉的盒子",
+   "tier": "prismatic",
+   "desc": "你棋盘上的弈子永久变形为1个比自身高1费的随机弈子(最高5费)。然后重铸你的所有装备，获得1个随机黄金阶强化符文，并获得1件随机成装。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96085",
+   "name": "潘朵拉的装备 III",
+   "tier": "prismatic",
+   "desc": "回合开始时：你备战席上的装备会随机变化。 获得1件光明武器。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96052",
+   "name": "灵活",
+   "tier": "prismatic",
+   "desc": "获得1个随机纹章。在每个阶段开始时，获得1个随机纹章。你的队伍每携带一个纹章，就会获得18生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95992",
+   "name": "灵魂唤醒",
+   "tier": "prismatic",
+   "desc": "战斗开始时：你的队伍每秒获得1.5%物理加成和法术加成，持续10秒。在最大层数时，造成10%额外真实伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96157",
+   "name": "爵士乐之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【爵士乐纹章】、1个【振奋盔甲】和1个【加里奥】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96156",
+   "name": "爵士乐之环",
+   "tier": "prismatic",
+   "desc": "获得1个【爵士乐纹章】、1个【反曲之弓】和1个【巴德】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95987",
+   "name": "版税",
+   "tier": "prismatic",
+   "desc": "获得1个【金铲铲冠冕】和2金币。在剩余游戏时间内，每回合获得2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96032",
+   "name": "珍藏财宝 III",
+   "tier": "prismatic",
+   "desc": "立刻以及接下来的6个回合开始时，获得1件随机基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96106",
+   "name": "甜点",
+   "tier": "prismatic",
+   "desc": "获得1个【神器锻造器】。你的弈子每携带1件装备，你的队伍就会获得16生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95850",
+   "name": "生日礼物",
+   "tier": "prismatic",
+   "desc": "在你每次升级时获得1个2星弈子和1金币。这个弈子的费用位阶是你的等级减4(最大值：5费)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96166",
+   "name": "生涯规划",
+   "tier": "prismatic",
+   "desc": "获得1个【经纪人纹章】和1个【蕾欧娜】。每当弈子从【经纪人】处获得加成时，你都有40%几率获得1金币。 从【经纪人】羁绊中收集到35金币后，获得1个【蒙多医生】和1个【狂徒铠甲】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96029",
+   "name": "男爵幻域",
+   "tier": "prismatic",
+   "desc": "获得1件随机【坦克】装备。在战斗开始8秒后，你的队伍每秒获得4%额外物理加成和法术加成，持续至战斗结束。 2025云顶之弈巴黎公开赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95910",
+   "name": "盗宗逆徒",
+   "tier": "prismatic",
+   "desc": "获得3个【英雄复制器】。但你不能再将弈子升至3星。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96186",
+   "name": "真实伤害之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【真实伤害纹章】、1个【无尽之刃】和1个【赛娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96185",
+   "name": "真实伤害之环",
+   "tier": "prismatic",
+   "desc": "获得1个【真实伤害纹章】、1个【巨人腰带】和1个【艾克】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96059",
+   "name": "硬性承诺",
+   "tier": "prismatic",
+   "desc": "获得1个随机纹章。立刻以及每阶段开始时，获得该羁绊的1个1星弈子，且该弈子的费用相当于当前阶段数(最多为5)，并获得3金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96054",
+   "name": "神力天铸",
+   "tier": "prismatic",
+   "desc": "获得1件随机神器。当你降至35生命值时，额外获得1件随机神器、1件随机成装，以及3件随机基础装备。 2023【强音争霸】全球总决赛",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96150",
+   "name": "离子火花之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【离子火花纹章】、1个【负极斗篷】和1个【伊莉丝】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96149",
+   "name": "离子火花之环",
+   "tier": "prismatic",
+   "desc": "获得1个【离子火花纹章】、1个【无用大棒】和1个【贝蕾亚】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96153",
+   "name": "离子火花棱彩巡回+",
+   "tier": "prismatic",
+   "desc": "获得【离子火花】棱彩任务、3个【离子火花】弈子、2件基础装备和10金币。 在激活【(7)离子火花】的情况下，在10个回合内收集专辑签名，然后登场【(10)离子火花】！",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95956",
+   "name": "科学狂人",
+   "tier": "prismatic",
+   "desc": "每名友军会随机变得更大或更小。 变大的单位获得12%最大生命值、20%物理加成和法术加成。变小的单位获得11%伤害减免和20%攻击速度",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96026",
+   "name": "窃贼帮派 II",
+   "tier": "prismatic",
+   "desc": "获得2个【窃贼手套】。在5场玩家对战回合后，获得另一个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96027",
+   "name": "窃贼帮派 II+",
+   "tier": "prismatic",
+   "desc": "获得2个【窃贼手套】。在5场玩家对战回合后，获得另一个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96028",
+   "name": "窃贼帮派 II++",
+   "tier": "prismatic",
+   "desc": "获得2个【窃贼手套】。在3场玩家对战回合后，获得另一个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96018",
+   "name": "纵深 III",
+   "tier": "prismatic",
+   "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得3.5%物理加成、3.5%法术加成、3护甲和3魔法抗性。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96165",
+   "name": "经纪人之环",
+   "tier": "prismatic",
+   "desc": "获得1个【经纪人纹章】、1个【锁子甲】和1个【蕾欧娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95892",
+   "name": "绝境反击",
+   "tier": "prismatic",
+   "desc": "每损失1玩家生命值，你的队伍获得4生命值和0.4%攻击速度。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96131",
+   "name": "编舞师之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【编舞师纹章】、1个【适应性头盔】和1个【辛德拉】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96130",
+   "name": "编舞师之环",
+   "tier": "prismatic",
+   "desc": "获得1个【编舞师纹章】、1个【巨人腰带】和1个【盖伦】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96114",
+   "name": "羁绊天梯",
+   "tier": "prismatic",
+   "desc": "获得1个随机纹章。在1场玩家对战回合中登场2个非单人羁绊后，获得1个奖励。此后提高获得奖励所需的羁绊数，以及奖励的大小。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96112",
+   "name": "羁绊树",
+   "tier": "prismatic",
+   "desc": "获得3个随机纹章和2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96113",
+   "name": "羁绊树+",
+   "tier": "prismatic",
+   "desc": "获得3个随机纹章、1个【装备重铸器】和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96030",
+   "name": "腰带溢流",
+   "tier": "prismatic",
+   "desc": "获得4个【巨人腰带】。你的【巨人腰带】提供+85额外生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96170",
+   "name": "舞者之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【舞者纹章】、1个【泰坦的坚决】和1个【卡蜜尔】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96169",
+   "name": "舞者之环",
+   "tier": "prismatic",
+   "desc": "获得1个【舞者纹章】、1个【锁子甲】和1个【贝蕾亚】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95900",
+   "name": "诅咒冠冕",
+   "tier": "prismatic",
+   "desc": "获得+2最大队伍规模，但你在输掉一场玩家对战回合后会承受2倍的玩家伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95893",
+   "name": "贸易中心",
+   "tier": "prismatic",
+   "desc": "立刻获得16次免费商店刷新，并在剩余游戏时间内每回合获得3次免费商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96173",
+   "name": "赶海",
+   "tier": "prismatic",
+   "desc": "在每场玩家对战后，被【海之歌】乐器强化的每个不同的【海之歌】弈子都有几率发掘一些战利品！获得1个【塔里克】、1个【佐伊】和1个【雷克顿】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96183",
+   "name": "迅击鼓手之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【迅击鼓手纹章】、1个【灭世者的死亡之帽】和1个【巴德】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96182",
+   "name": "迅击鼓手之环",
+   "tier": "prismatic",
+   "desc": "获得1个【迅击鼓手纹章】、1个【反曲之弓】和1个【巴德】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95974",
+   "name": "金字塔骗局",
+   "tier": "prismatic",
+   "desc": "与尚未加入金字塔骗局的玩家战斗后，从他们身上偷取3金币，并给予他们该强化符文的弱化版本。 回合开始时：每有1个加入金字塔骗局的玩家，就会获得1金币；如果所有玩家都已加入金字塔骗局，则获得10金币",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95993",
+   "name": "金色星光秀",
+   "tier": "prismatic",
+   "desc": "获得1个2星1费非坦克弈子和1个该弈子某一羁绊的纹章。在3-1回合，额外获得6个该弈子的1星复制体。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96055",
+   "name": "金蛋",
+   "tier": "prismatic",
+   "desc": "获得1个大金蛋，需要11个回合来孵化，在孵化时提供大量战利品。赢得玩家对战回合会使孵化倒计时加快1个额外回合。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96096",
+   "name": "金鳞精萃",
+   "tier": "prismatic",
+   "desc": "获得1个【投机者之刃】。在6场玩家对战回合后，获得1个【大亨之铠】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96108",
+   "name": "锅铲厨房",
+   "tier": "prismatic",
+   "desc": "获得1个随机纹章。在3个回合后，获得1个【金锅铲冠冕】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96080",
+   "name": "锻造器套娃",
+   "tier": "prismatic",
+   "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得6金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96081",
+   "name": "锻造器套娃+",
+   "tier": "prismatic",
+   "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得8金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96116",
+   "name": "阿福的百宝袋",
+   "tier": "prismatic",
+   "desc": "获得1个【金铲铲】、3件随机基础装备和5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96180",
+   "name": "非主流之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【非主流纹章】、1个【正义之手】和1个【奇亚娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96179",
+   "name": "非主流之环",
+   "tier": "prismatic",
+   "desc": "获得1个【非主流纹章】、1个【拳套】和1个2星【奇亚娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96146",
+   "name": "音乐制作人之冕",
+   "tier": "prismatic",
+   "desc": "获得1个【音乐制作人纹章】、1个【无尽之刃】和1个【赛娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96145",
+   "name": "音乐制作人之环",
+   "tier": "prismatic",
+   "desc": "获得1个【音乐制作人纹章】、1个【暴风大剑】和1个【赛娜】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96056",
+   "name": "黄金赌约",
+   "tier": "prismatic",
+   "desc": "获得2金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得2个【成装锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96057",
+   "name": "黄金赌约+",
+   "tier": "prismatic",
+   "desc": "获得3金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得2个【成装锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96058",
+   "name": "黄金赌约++",
+   "tier": "prismatic",
+   "desc": "获得6金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得2个【成装锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95922",
+   "name": "C位的觉悟",
+   "tier": "silver",
+   "desc": "在战斗开始时处在前排中心的那个己方弈子获得15%伤害增幅和25%最大生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96007",
+   "name": "Drop",
+   "tier": "silver",
+   "desc": "战斗开始12秒后，你的队伍治疗12%最大生命值，并且敌人受到相当于8%最大生命值的真实伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95986",
+   "name": "D个痛快！",
+   "tier": "silver",
+   "desc": "获得10次免费商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95966",
+   "name": "一二二三",
+   "tier": "silver",
+   "desc": "获得2个1费弈子、2个2费弈子和1个3费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95965",
+   "name": "一，二，五！",
+   "tier": "silver",
+   "desc": "获得1件随机基础装备、2金币和1个随机5费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96023",
+   "name": "不拘一格",
+   "tier": "silver",
+   "desc": "选秀环节期间，你可自由移动。获得5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96020",
+   "name": "世界巡演",
+   "tier": "silver",
+   "desc": "每过7场玩家对战，获得1个【成装锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95991",
+   "name": "人生切片",
+   "tier": "silver",
+   "desc": "每个阶段两次，获得一个随机弈子。它的费用会在每个阶段提升。这个效果会在收到1个5费弈子后结束。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96123",
+   "name": "他是电 他是光",
+   "tier": "silver",
+   "desc": "获得1个【凯南】。你最强大的那个【凯南】成为一个魔法刺客。他在获得击杀后，会永久增加其技能的真实伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96069",
+   "name": "休眠锻炉",
+   "tier": "silver",
+   "desc": "在8场玩家对战后，获得1个【神器锻造器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95886",
+   "name": "作弊码",
+   "tier": "silver",
+   "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96048",
+   "name": "假人化",
+   "tier": "silver",
+   "desc": "失去你棋盘上和备战席的所有弈子。获得1个【训练假人】，其生命值为失去的所有弈子总生命值的60%。【训练假人】每阶段获得1150生命值。获得1个随机【非坦克】2星2费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95960",
+   "name": "别再错过",
+   "tier": "silver",
+   "desc": "获得每个1费弈子各1个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95878",
+   "name": "剑之工匠",
+   "tier": "silver",
+   "desc": "获得1件由【暴风大剑】合成的随机成装。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95949",
+   "name": "博弈开启",
+   "tier": "silver",
+   "desc": "获得1个随机2星2费弈子和1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96014",
+   "name": "双子守护神",
+   "tier": "silver",
+   "desc": "如果你的第一排有且只有2个弈子，为他们提供100生命值、35护甲和35魔抗。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96091",
+   "name": "变形重组器",
+   "tier": "silver",
+   "desc": "你棋盘上的弈子们永久变形为1个比自身高1费的随机弈子(最高5费)。获得2个【装备拆卸器】和3次免费刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95954",
+   "name": "后期专家",
+   "tier": "silver",
+   "desc": "在你到达9级时，提供27金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95926",
+   "name": "四分之三拍",
+   "tier": "silver",
+   "desc": "立刻获得3金币、3玩家生命值和3次刷新，并在4个回合后获得1个随机3费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95925",
+   "name": "四分之四拍",
+   "tier": "silver",
+   "desc": "立刻获得4金币、4玩家生命值和4次刷新，并在4个回合后获得1个随机4费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96109",
+   "name": "团队建设",
+   "tier": "silver",
+   "desc": "获得1个【次级英雄复制器】。在5个玩家对战回合后获得另一个。 这个物品允许你能复制一个3费或以下的弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96004",
+   "name": "坦克学徒",
+   "tier": "silver",
+   "desc": "获得1个【巨人腰带】。在3个玩家对战回合后，获得1个【负极斗篷】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96039",
+   "name": "基础装备自助餐",
+   "tier": "silver",
+   "desc": "每当你将要获得1件基础装备时，转而获得1个【基础装备锻造器】。获得1件随机基础装备。这个锻造器提供4个选项。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95998",
+   "name": "奇异二重奏",
+   "tier": "silver",
+   "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95959",
+   "name": "射手学徒",
+   "tier": "silver",
+   "desc": "获得1个【反曲之弓】。在3个玩家对战回合后，获得1个【暴风大剑】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96099",
+   "name": "小小福袋",
+   "tier": "silver",
+   "desc": "提供2件随机基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95994",
+   "name": "属性叠属性",
+   "tier": "silver",
+   "desc": "立刻以及每过5个回合，获得2个提升属性的消耗品。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95875",
+   "name": "带之工匠",
+   "tier": "silver",
+   "desc": "获得1件由【巨人腰带】合成的随机成装。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95957",
+   "name": "应急护甲",
+   "tier": "silver",
+   "desc": "没有携带任何装备的弈子们获得30护甲和魔法抗性。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95882",
+   "name": "弈子配送",
+   "tier": "silver",
+   "desc": "获得3个2费弈子。在6个回合后，再获得3个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95883",
+   "name": "弈子配送+",
+   "tier": "silver",
+   "desc": "获得3个3费弈子。在6个回合后，再获得3个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95884",
+   "name": "弈子配送++",
+   "tier": "silver",
+   "desc": "获得3个4费弈子。在6个回合后，再获得3个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95950",
+   "name": "弑君突刺",
+   "tier": "silver",
+   "desc": "在赢下玩家对战回合后，获得1金币。如果这位玩家之前的生命值多于你的生命值，则转而获得6金币。获得1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95847",
+   "name": "强化之能量",
+   "tier": "silver",
+   "desc": "你的下一个强化符文级别提高一级。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96124",
+   "name": "我又蹦又唱",
+   "tier": "silver",
+   "desc": "获得1个【莉莉娅】。你最强大的那个【莉莉娅】成为一个魔法战士，围绕着棋盘蹦蹦跳跳，并造成可叠加的持续魔法伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95919",
+   "name": "战士学徒",
+   "tier": "silver",
+   "desc": "获得【拳套】。在3个玩家对战回合后，获得1个【锁子甲】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95921",
+   "name": "战斗机编队",
+   "tier": "silver",
+   "desc": "你的战士和刺客移动得更快，并获得10%攻击速度。当生命值低于50%时，这些加成翻倍。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96024",
+   "name": "战时补给：反曲之弓",
+   "tier": "silver",
+   "desc": "获得1个【反曲之弓】。在你的弈子们攻击1000次后，额外获得2个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96053",
+   "name": "战时补给：女神之泪",
+   "tier": "silver",
+   "desc": "获得1个【女神之泪】。在你的弈子们消耗7000法力值后，额外获得2个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96051",
+   "name": "战时补给：巨人腰带",
+   "tier": "silver",
+   "desc": "获得1个【巨人腰带】。在你的弈子们承受75000伤害后，额外获得2个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96035",
+   "name": "战时补给：暴风大剑",
+   "tier": "silver",
+   "desc": "获得1个【暴风大剑】。在你的弈子们造成65000物理伤害后，额外获得2个。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95917",
+   "name": "手气不错",
+   "tier": "silver",
+   "desc": "获得12金币，然后抛掷1枚硬币。如果硬币正面朝上，额外获得4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95918",
+   "name": "手气不错+",
+   "tier": "silver",
+   "desc": "获得18金币，然后抛掷1枚硬币。如果硬币正面朝上，额外获得6金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95937",
+   "name": "拥抱",
+   "tier": "silver",
+   "desc": "战斗开始时：友军为其他邻格友军提供7护甲和魔法抗性。此效果可叠加。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95863",
+   "name": "拳击课程",
+   "tier": "silver",
+   "desc": "战斗开始时，前排每有1个友军，你的队伍获得30生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95879",
+   "name": "星界赐福",
+   "tier": "silver",
+   "desc": "你的队伍获得12%全能吸血。溢出的治疗量会转化为护盾，最高可达到200护盾值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95898",
+   "name": "暴击符文",
+   "tier": "silver",
+   "desc": "获得8金币。你的队伍获得1%暴击几率。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95899",
+   "name": "暴击符文+",
+   "tier": "silver",
+   "desc": "获得14金币。你的队伍获得1%暴击几率。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95935",
+   "name": "有用之材",
+   "tier": "silver",
+   "desc": "未携带装备的弈子们在阵亡时有45%几率掉落1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95877",
+   "name": "杖之工匠",
+   "tier": "silver",
+   "desc": "获得1件由【无用大棒】合成的随机成装。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95940",
+   "name": "治疗法球",
+   "tier": "silver",
+   "desc": "当1名敌人阵亡时，1名附近的友军治疗250生命值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95874",
+   "name": "法师学徒",
+   "tier": "silver",
+   "desc": "获得1个【女神之泪】。在3个玩家对战回合后，获得1个【无用大棒】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95873",
+   "name": "游神的盟友",
+   "tier": "silver",
+   "desc": "立即获得1个随机2费弈子。在你每次升级时，再次获得1个相同弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95967",
+   "name": "潘朵拉的备战席",
+   "tier": "silver",
+   "desc": "在每个回合开始时，处在备战席最右侧3个栏位的弈子变为随机的同费用弈子。获得1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96083",
+   "name": "潘朵拉的装备",
+   "tier": "silver",
+   "desc": "回合开始时：你备战席上的装备会随机变化。 获得1件随机基础装备。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96127",
+   "name": "爆梗重拳",
+   "tier": "silver",
+   "desc": "获得1个【瑟提】。你最强大的那个【瑟提】成为一个物理战士。他现在可以出拳处决敌人，并将其揍飞。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96125",
+   "name": "狂斧渐强音",
+   "tier": "silver",
+   "desc": "获得1个【奥拉夫】。你最强大的那个【奥拉夫】成为一个远程物理射手。他的技能现在是单体目标技能，每次施放都会使该技能变得更强。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95933",
+   "name": "玻璃大炮",
+   "tier": "silver",
+   "desc": "在后排开始战斗的弈子，在战斗开始时的生命值为80%，但会获得16%伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95912",
+   "name": "电火花",
+   "tier": "silver",
+   "desc": "友军每受到4次攻击，会对附近的敌人造成25-25的(基于当前阶段)魔法伤害(1秒冷却)。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95905",
+   "name": "白银命运",
+   "tier": "silver",
+   "desc": "获得1个随机白银阶强化符文和2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95906",
+   "name": "白银命运+",
+   "tier": "silver",
+   "desc": "获得1个随机白银阶强化符文和4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95907",
+   "name": "白银命运++",
+   "tier": "silver",
+   "desc": "获得1个随机白银阶强化符文和7金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95851",
+   "name": "盲盒",
+   "tier": "silver",
+   "desc": "获得1个随机黄金阶强化符文，但会失去5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95951",
+   "name": "知识下载",
+   "tier": "silver",
+   "desc": "获得20经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96025",
+   "name": "窃贼帮派",
+   "tier": "silver",
+   "desc": "获得1个【窃贼手套】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96042",
+   "name": "精心打造",
+   "tier": "silver",
+   "desc": "每当你打造一件成装时，获得2次刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96016",
+   "name": "纵深",
+   "tier": "silver",
+   "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得1%物理加成、1%法术加成、1.5护甲和1.5魔法抗性。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95969",
+   "name": "耐心是一种美德",
+   "tier": "silver",
+   "desc": "立刻获得5次刷新。每回合，如果你在上一回合未购买任何弈子，则会获得1次免费刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95896",
+   "name": "腐蚀",
+   "tier": "silver",
+   "desc": "前两排的敌人每2秒损失3护甲和魔抗。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95864",
+   "name": "节外生枝",
+   "tier": "silver",
+   "desc": "获得1个随机纹章。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95865",
+   "name": "节外生枝+",
+   "tier": "silver",
+   "desc": "获得1个随机纹章和1个【装备重铸器】。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96068",
+   "name": "装备百宝袋",
+   "tier": "silver",
+   "desc": "提供1件随机成装。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95871",
+   "name": "资本利得",
+   "tier": "silver",
+   "desc": "储存相当于你获得利息的金币。在3-3回合，获得相当于你100%已储存金币的金币。立刻获得1金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95948",
+   "name": "跟上节奏",
+   "tier": "silver",
+   "desc": "在赢得玩家对战后，获得1次免费商店刷新。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96077",
+   "name": "轻量魔法投掷",
+   "tier": "silver",
+   "desc": "投掷一个骰子。基于投出的点数获得奖励。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95870",
+   "name": "进攻宣告",
+   "tier": "silver",
+   "desc": "将你的连胜数设为+4。获得4金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96050",
+   "name": "远征",
+   "tier": "silver",
+   "desc": "每回合开始时，失去备战席最右侧栏位的弈子。当你通过这种方式失去的弈子总价值达到33金币时，获得1个强力奖励。立刻获得1个3费弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95982",
+   "name": "连败连胜才能连鸡",
+   "tier": "silver",
+   "desc": "你现在赢得或输掉对战后，增加的连胜或连败数翻倍。获得2金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95846",
+   "name": "部分飞升",
+   "tier": "silver",
+   "desc": "在战斗开始12秒后，你的弈子们会获得20%伤害增幅。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95984",
+   "name": "重聚演出",
+   "tier": "silver",
+   "desc": "获得总价值10金币且拥有同一羁绊的弈子。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95976",
+   "name": "金字塔计划，等级3",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取1金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95975",
+   "name": "金字塔骗局，等级2",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取2金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95977",
+   "name": "金字塔骗局，等级4",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取1金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95978",
+   "name": "金字塔骗局，等级5",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取1金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95979",
+   "name": "金字塔骗局，等级6",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取1金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95980",
+   "name": "金字塔骗局，等级7",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95981",
+   "name": "金字塔骗局，等级8",
+   "tier": "silver",
+   "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取1金币，并给予他们该强化符文的弱化版本。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95990",
+   "name": "银汤匙",
+   "tier": "silver",
+   "desc": "获得10经验值。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95895",
+   "name": "锻造挚友",
+   "tier": "silver",
+   "desc": "你购买的下个1费弈子变为3星。获得5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95923",
+   "name": "集中火力",
+   "tier": "silver",
+   "desc": "你的队伍获得10%物理加成。每5秒，他们额外获得4%。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96111",
+   "name": "高塔",
+   "tier": "silver",
+   "desc": "获得1个巨大的【训练假人】。每4秒，电击距离最近的3名敌人，造成5%最大生命值真实伤害。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:95928",
+   "name": "高瞻远瞩",
+   "tier": "silver",
+   "desc": "你失去20玩家生命值，但在5个玩家对战回合后，获得3个4费弈子和5金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96067",
+   "name": "黑铁资产",
+   "tier": "silver",
+   "desc": "获得1个【基础装备锻造器】和3金币。",
+   "season_id": "S19"
+  },
+  {
+   "id": "S19:96122",
+   "name": "齿痕",
+   "tier": "silver",
+   "desc": "获得1个【伊莉丝】。你最强大的那个【伊莉丝】成为一个魔法刺客，且可以噬咬敌人1次。她在获得击杀后，可以再次噬咬低生命值的敌人。",
+   "season_id": "S19"
+  }
+ ],
+ "meta": {
+  "source": "game.gtimg.cn",
+  "client_version": "16.24",
+  "client_season": "2026.S19",
+  "generated_at": "2026-12-11T18:00:24+08:00",
+  "unmapped_trait_refs": []
+ }
+}
