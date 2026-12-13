@@ -1,0 +1,28 @@
+{
+  "description": "阵容个性化推荐（S19 强度榜 / 摆盘 / 确定性推荐）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true,
+    "ignoreUploadUnusedFiles": true,
+    "uglifyFileName": false,
+    "checkInvalidKey": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "jcc-personal-recommend",
+  "miniprogramRoot": "./",
+  "libVersion": "3.5.5"
+}

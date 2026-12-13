@@ -1,0 +1,527 @@
+page {
+    min-height: 100%;
+    background: #0b0e14;
+    color: #e8edf5;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 28rpx;
+    line-height: 1.5;
+}
+
+view, text, image, scroll-view {
+    box-sizing: border-box;
+}
+
+.page {
+    padding: 20rpx 24rpx calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 卡片与排版 ---------- */
+
+.card {
+    background: #151a23;
+    border: 1rpx solid #2a3342;
+    border-radius: 20rpx;
+    padding: 22rpx;
+    margin-bottom: 18rpx;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14rpx;
+}
+
+.card-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #e8edf5;
+}
+
+.muted {
+    color: #8d9bb0;
+    font-size: 24rpx;
+}
+
+.tiny {
+    font-size: 21rpx;
+    color: #8d9bb0;
+}
+
+.mono {
+    font-variant-numeric: tabular-nums;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10rpx;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.section-title {
+    font-size: 24rpx;
+    color: #8d9bb0;
+    margin: 22rpx 0 12rpx;
+    letter-spacing: 1rpx;
+}
+
+/* ---------- 徽标 / 胶囊 ---------- */
+
+.tier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 58rpx;
+    height: 44rpx;
+    padding: 0 8rpx;
+    margin-right: 10rpx;
+    border-radius: 10rpx;
+    font-size: 20rpx;
+    font-weight: 700;
+    color: #0b0e14;
+    background: #8f9bb3;
+    flex: none;
+}
+
+/* T 档：数字越小越强 */
+.tier.t0 { background: #ff5a5f; color: #24080a; }
+.tier.t05 { background: #ff8a4c; color: #2a1206; }
+.tier.t1 { background: #ffc857; color: #2a1c05; }
+.tier.t15 { background: #6fb7ff; color: #06192a; }
+.tier.t2 { background: #63c8a1; color: #06251b; }
+.tier.t25 { background: #5fbfae; color: #06251b; }
+.tier.t3 { background: #8f9bb3; }
+.tier.t35 { background: #7d8798; }
+.tier.t4 { background: #5b6579; }
+.tier.none { background: #2a3342; color: #8d9bb0; }
+
+.chip {
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    color: #b9c4d4;
+    font-size: 23rpx;
+    line-height: 1.5;
+}
+
+.chip.on {
+    background: rgba(240, 192, 90, .16);
+    border-color: #f0c05a;
+    color: #f0c05a;
+}
+
+.chip .n {
+    color: #8d9bb0;
+    margin-left: 6rpx;
+    font-size: 21rpx;
+}
+
+.badge {
+    padding: 2rpx 12rpx;
+    border-radius: 8rpx;
+    font-size: 20rpx;
+    border: 1rpx solid #2a3342;
+    color: #8d9bb0;
+    flex: none;
+}
+
+.badge.live {
+    border-color: rgba(240, 192, 90, .5);
+    color: #f0c05a;
+    background: rgba(240, 192, 90, .1);
+}
+
+.badge.pass { border-color: rgba(91, 214, 160, .45); color: #5bd6a0; }
+.badge.warn { border-color: rgba(240, 192, 90, .45); color: #f0c05a; }
+.badge.err { border-color: rgba(255, 107, 107, .45); color: #ff6b6b; }
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16rpx 26rpx;
+    border-radius: 14rpx;
+    border: 1rpx solid #2a3342;
+    background: #1b222c;
+    color: #e8edf5;
+    font-size: 26rpx;
+    line-height: 1.4;
+}
+
+.btn.primary {
+    background: linear-gradient(180deg, #f6d27a, #e0a93c);
+    border-color: #f0c05a;
+    color: #2a1c05;
+    font-weight: 600;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: #b9c4d4;
+}
+
+.btn.block {
+    width: 100%;
+}
+
+.btn:active {
+    opacity: .82;
+}
+
+.btn.sm {
+    padding: 8rpx 16rpx;
+    font-size: 23rpx;
+    border-radius: 10rpx;
+}
+
+/* ---------- 弈子头像 ---------- */
+
+.avatar {
+    position: relative;
+    border-radius: 12rpx;
+    overflow: hidden;
+    background: #1b222c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.avatar .ph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7889;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.avatar image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.cost1 { border: 2rpx solid #6b7889; }
+.cost2 { border: 2rpx solid #63c8a1; }
+.cost3 { border: 2rpx solid #6fb7ff; }
+.cost4 { border: 2rpx solid #c084fc; }
+.cost5 { border: 2rpx solid #f0c05a; }
+/* 7 费（S19 棱彩档）：金边 + 紫色外圈，和 5 费区分开 */
+.cost7 {
+    border: 2rpx solid #ffd76a;
+    box-shadow: 0 0 0 2rpx rgba(192, 132, 252, .5), 0 0 14rpx rgba(192, 132, 252, .55);
+}
+
+.stars {
+    font-size: 18rpx;
+    letter-spacing: -1rpx;
+    color: #f0c05a;
+    line-height: 1;
+}
+
+/* ---------- 六边形棋盘（尖顶六边形 + 排间半格错位，与客户端同构） ---------- */
+
+.hexboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14rpx 0 6rpx;
+}
+
+/*
+ * 行距 = 0.75 × 格高（96 × 0.75 = 72），用负 margin 让上下排咬合成蜂窝；
+ * 奇数排相对偶数排右移半格（步进 88 的一半 = 44，各偏 ±22 保持整体居中）。
+ * 旧内核不支持 clip-path 时退化为圆角方格，不会散架。
+ */
+.hexrow {
+    display: flex;
+    justify-content: center;
+    /* 奇数排右移半格，偶数排反向偏移，整块才真正居中、不会溢出右侧 */
+    transform: translateX(-22rpx);
+    margin-top: -24rpx;
+}
+
+.hexrow.first {
+    margin-top: 0;
+}
+
+.hexrow.odd {
+    transform: translateX(22rpx);
+}
+
+/*
+ * 格子用「描边层 + 填充层」两层六边形拼，避免 clip-path 与 box-shadow 叠在一起时
+ * 描边漏到轮廓外；内容不裁剪，头像与星点可以贴到边缘。
+ */
+.hex {
+    position: relative;
+    flex: none;
+    width: 84rpx;
+    height: 96rpx;
+    margin: 0 2rpx;
+}
+
+.hex-bg,
+.hex-fill {
+    position: absolute;
+    border-radius: 14rpx;
+    -webkit-clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* 外层 = 描边色 */
+.hex-bg {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: #2a3342;
+}
+
+/* 内层内缩 2rpx = 填充色，留出的边就是描边 */
+.hex-fill {
+    top: 2rpx;
+    right: 2rpx;
+    bottom: 2rpx;
+    left: 2rpx;
+    background: #1a2130;
+}
+
+.hex.filled .hex-bg {
+    background: #3d4d66;
+}
+
+.hex.filled .hex-fill {
+    background: #232c3b;
+}
+
+.hex.active .hex-bg {
+    background: #f0c05a;
+}
+
+.hex.active .hex-fill {
+    background: #3a3320;
+}
+
+/* 拖拽落点高亮 */
+.hex.over .hex-bg {
+    background: #ffd76a;
+}
+
+.hex.over .hex-fill {
+    background: #5a4a1e;
+}
+
+/* 高亮与选中用更粗的描边 */
+.hex.active .hex-fill,
+.hex.over .hex-fill {
+    top: 4rpx;
+    right: 4rpx;
+    bottom: 4rpx;
+    left: 4rpx;
+}
+
+/* 棋子头像：格子中部，方形内嵌，避开六边形尖角 */
+.hex-face {
+    position: absolute;
+    z-index: 1;
+    top: 17rpx;
+    left: 50%;
+    margin-left: -27rpx;
+    width: 54rpx;
+    height: 54rpx;
+    border-radius: 12rpx;
+    overflow: hidden;
+    background: #1b222c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hex-face .ph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7889;
+    font-size: 20rpx;
+}
+
+.hex-face image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 星级：格子顶部的小圆点，1~3 颗 */
+.hex-dots {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    top: 8rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hex-dot {
+    width: 7rpx;
+    height: 7rpx;
+    margin: 0 1rpx;
+    border-radius: 50%;
+    background: #f0c05a;
+    box-shadow: 0 0 4rpx rgba(240, 192, 90, .8);
+}
+
+/* 携带的装备：格子底部一排（尖角区是下一排的缝隙，不会压到别的棋子） */
+.hex-items {
+    position: absolute;
+    z-index: 2;
+    bottom: 16rpx;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.hex-item {
+    position: relative;
+    width: 14rpx;
+    height: 14rpx;
+    margin: 0 1rpx;
+    border-radius: 3rpx;
+    overflow: hidden;
+    background: #2a3342;
+}
+
+.hex-item .ph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8d9bb0;
+    font-size: 9rpx;
+}
+
+.hex-item image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ---------- 抽屉 ---------- */
+
+.mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(4, 6, 10, .68);
+    z-index: 40;
+}
+
+.sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: #121821;
+    border-top: 1rpx solid #2a3342;
+    border-radius: 28rpx 28rpx 0 0;
+    padding: 20rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+    max-height: 66vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16rpx;
+    flex: none;
+}
+
+.sheet-title {
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.sheet-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.sheet-close {
+    padding: 4rpx 16rpx;
+    color: #8d9bb0;
+    font-size: 30rpx;
+}
+
+.scroll-y {
+    height: 56vh;
+}
+
+/* ---------- 输入 ---------- */
+
+.input {
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    border-radius: 12rpx;
+    padding: 12rpx 18rpx;
+    color: #e8edf5;
+    font-size: 25rpx;
+    min-height: 60rpx;
+}
+
+.divider {
+    height: 1rpx;
+    background: #2a3342;
+    margin: 16rpx 0;
+}

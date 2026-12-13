@@ -1,0 +1,73 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-title">阵容个性化推荐</view>
+        <view class="hero-sub">{{meta.label}} · 客户端 {{meta.version}}</view>
+        <view class="hero-tags">
+            <text class="badge">{{meta.count.units}} 弈子</text>
+            <text class="badge">{{meta.count.traits}} 羁绊</text>
+            <text class="badge">{{meta.count.items}} 装备</text>
+            <text class="badge">{{meta.count.augments}} 海克斯</text>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="between">
+            <view>
+                <view class="card-title">强度榜</view>
+                <view class="muted">{{statLine}}</view>
+            </view>
+            <view class="btn primary" bindtap="goBoard">看你的阵容 →</view>
+        </view>
+
+        <view class="wrap sort-row">
+            <view
+                wx:for="{{sorts}}"
+                wx:key="key"
+                class="chip {{sortKey === item.key ? 'on' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="pickSort"
+            >{{item.label}}<text wx:if="{{sortKey === item.key}}"> {{arrow}}</text></view>
+        </view>
+        <view class="tier-legend tiny">T0 版本答案 · T0.5 强势 · T1 一线 · T1.5 可玩 · 数字越大越弱</view>
+    </view>
+
+    <view wx:if="{{!list.length}}" class="card muted">这个赛季暂无榜单数据</view>
+
+    <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="comp-card"
+        data-id="{{item.id}}"
+        bindtap="openComp"
+    >
+        <view class="comp-row">
+            <view class="tier {{item.tierClass}}">{{item.tier}}</view>
+            <view class="grow">
+                <view class="comp-name ellipsis">{{item.name}}</view>
+                <view class="tiny ellipsis">核心：{{item.core}}</view>
+            </view>
+            <view class="metric">
+                <view class="metric-v mono">{{item.avg}}</view>
+                <view class="metric-l">均排</view>
+            </view>
+            <view class="metric">
+                <view class="metric-v mono">{{item.top4}}</view>
+                <view class="metric-l">前四</view>
+            </view>
+            <view class="metric">
+                <view class="metric-v mono">{{item.win}}</view>
+                <view class="metric-l">登顶</view>
+            </view>
+        </view>
+        <view class="comp-foot">
+            <text class="tiny">样本 {{item.sample}} · 原档 {{item.grade}} · {{item.source}}</text>
+            <text class="tiny link">详情 ›</text>
+        </view>
+    </view>
+
+    <view class="foot-note">
+        <view>数据口径：英雄 / 羁绊 / 装备 / 海克斯来自国服官方 CDN（{{meta.version}}），榜单为 {{meta.rankSource}}，缺失值显示「—」不估算。</view>
+        <view>推荐与核验全部由确定性规则在本地计算，不上传任何数据。</view>
+        <view>导出时间 {{meta.generatedAt}}</view>
+    </view>
+</view>

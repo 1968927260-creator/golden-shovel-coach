@@ -1,0 +1,13 @@
+{
+  "description": "阵容个性化推荐（S19 强度榜 / 摆盘 / 确定性推荐）· 小红书小程序版",
+  "projectname": "jcc-xhs",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "appid": "",
+  "setting": {
+    "minified": true,
+    "urlCheck": true,
+    "es6": true,
+    "useNewCompiler": true
+  }
+}

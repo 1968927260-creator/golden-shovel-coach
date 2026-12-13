@@ -1,0 +1,113 @@
+<view class="page">
+    <view wx:if="{{loading}}" class="card muted">正在算推荐…</view>
+
+    <block wx:else>
+        <view class="card">
+            <view class="card-head">
+                <view class="card-title">当前局面</view>
+                <view class="tiny">{{summary}}</view>
+            </view>
+            <view class="wrap">
+                <text
+                    class="chip {{item.active ? 'on' : ''}}"
+                    wx:for="{{currentTraits}}"
+                    wx:key="name"
+                >{{item.name}} {{item.count}}{{item.active ? ' · 已激活' : ''}}</text>
+                <text wx:if="{{!currentTraits.length}}" class="tiny muted">场上还没有成型的羁绊（≥2 人）</text>
+            </view>
+        </view>
+
+        <view wx:if="{{empty}}" class="card">
+            <view class="muted">当前局面与榜单阵容差距过大，建议先确定可用的主 C 再决策。</view>
+            <view class="btn primary block" bindtap="backToBoard" style="margin-top:16rpx">回棋盘继续摆</view>
+        </view>
+
+        <view class="match-card" wx:for="{{matches}}" wx:key="compId">
+            <view class="match-head">
+                <view class="tier {{item.tierClass}}">{{item.tier}}</view>
+                <view class="grow">
+                    <view class="match-name ellipsis">#{{index + 1}} {{item.name}}</view>
+                    <view class="tiny ellipsis">核心：{{item.coreText}}</view>
+                </view>
+                <view class="match-score mono">{{item.scorePct}}%</view>
+            </view>
+
+            <view class="bd-list">
+                <view class="bd-item" wx:for="{{item.breakdown}}" wx:key="key" wx:for-item="bd">
+                    <text class="bd-label">{{bd.label}}</text>
+                    <view class="bd-track">
+                        <view class="bd-fill {{bd.negative ? 'neg' : ''}}" style="width: {{bd.pct}}%"></view>
+                    </view>
+                    <text class="bd-val mono">{{bd.pct}}%</text>
+                </view>
+            </view>
+
+            <view class="reasons">
+                <view class="reason" wx:for="{{item.reasons}}" wx:key="*this" wx:for-item="r">· {{r}}</view>
+            </view>
+
+            <view class="tiny match-meta">缺核心：{{item.missing}} · 转型成本约 {{item.pivot}} 金</view>
+
+            <view class="wrap checks">
+                <text
+                    class="badge {{c.cls}}"
+                    wx:for="{{item.checks}}"
+                    wx:key="name"
+                    wx:for-item="c"
+                >{{c.name}} {{c.mark}}</text>
+            </view>
+
+            <view class="btn primary block apply" data-id="{{item.compId}}" bindtap="applyMatch">摆到棋盘</view>
+        </view>
+
+        <view class="card" wx:if="{{advice}}">
+            <view class="card-head"><view class="card-title">后续玩法建议</view></view>
+
+            <view class="advice-block">
+                <view class="advice-label">下一步决策</view>
+                <view class="advice-value">{{advice.dOrLevel}}</view>
+                <view class="tiny">{{advice.reason}}</view>
+            </view>
+
+            <view class="advice-block">
+                <view class="advice-label">装备合成优先级</view>
+                <view class="advice-line" wx:for="{{advice.itemPriority}}" wx:key="*this">· {{item}}</view>
+            </view>
+
+            <view class="advice-block">
+                <view class="advice-label">节奏点</view>
+                <view class="advice-line" wx:for="{{advice.tempo}}" wx:key="*this">· {{item}}</view>
+            </view>
+
+            <view class="advice-block" wx:if="{{advice.augments.length}}">
+                <view class="advice-label">海克斯联动</view>
+                <view class="advice-line" wx:for="{{advice.augments}}" wx:key="*this">· {{item}}</view>
+            </view>
+            <view class="advice-block" wx:else>
+                <view class="advice-label">海克斯联动</view>
+                <view class="tiny">还没有填海克斯</view>
+            </view>
+
+            <view class="advice-block" wx:if="{{advice.pivots.length}}">
+                <view class="advice-label">转型方向</view>
+                <view class="advice-line" wx:for="{{advice.pivots}}" wx:key="comp_id">
+                    · {{item.name}} — {{item.why}}，约 {{item.cost}} 金
+                </view>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{notes.length}}">
+            <view class="tiny" wx:for="{{notes}}" wx:key="*this">· {{item}}</view>
+            <view class="tiny" wx:if="{{rejected.length}}" style="margin-top:8rpx">
+                被过滤：<text wx:for="{{rejected}}" wx:key="comp_id" wx:for-item="r">{{r.name}}（{{r.reason}}）</text>
+            </view>
+        </view>
+
+        <view class="tiny foot">
+            分数 = 核心就位 28% + 羁绊契合 22% + 装备可复用 16% + 榜单强度 16% + 海克斯契合 8% + 等级匹配 6% − 转型成本 12%。
+            任一项核验 error 直接过滤，warn 总分 ×0.75。
+        </view>
+
+        <view class="btn ghost block" bindtap="backToBoard">回棋盘继续调整</view>
+    </block>
+</view>

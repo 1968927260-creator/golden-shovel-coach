@@ -27,3 +27,7 @@ draft/
 minitool-xhs/dist/
 minitool-xhs/.cache-icons/
 *.zip
+
+# 编辑器/助手本地态
+.workbuddy/
+*.genie

@@ -1,0 +1,335 @@
+.comp-name {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.stat-grid {
+    display: flex;
+    margin-top: 18rpx;
+}
+
+.stat {
+    flex: 1;
+    margin-right: 12rpx;
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    border-radius: 14rpx;
+    padding: 12rpx 8rpx;
+    text-align: center;
+}
+
+.stat-v {
+    font-size: 27rpx;
+    color: #e8edf5;
+}
+
+.stat-l {
+    font-size: 19rpx;
+    color: #6b7889;
+    margin-top: 4rpx;
+}
+
+.note {
+    margin-top: 14rpx;
+    padding-top: 12rpx;
+    border-top: 1rpx solid #232c3b;
+}
+
+/* 棋盘：比手机版再小一号，28 格刚好铺满 */
+.hexboard {
+    padding: 10rpx 0 4rpx;
+}
+
+/* 卡片内宽有限：84×96 步进 86，奇数排按 43rpx 偏移咬合 */
+.hex {
+    width: 84rpx;
+    height: 96rpx;
+    margin: 0 1rpx;
+}
+
+.hexboard .hexrow {
+    transform: translateX(-21rpx);
+}
+
+.hexboard .hexrow.odd {
+    transform: translateX(22rpx);
+}
+
+/* 核心弈子 */
+.core-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.core-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16rpx;
+}
+
+.core-avatar {
+    width: 88rpx;
+    height: 88rpx;
+    margin-right: 16rpx;
+}
+
+.core-name {
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.item-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8rpx;
+    margin-top: 8rpx;
+    align-items: center;
+}
+
+.item-pill {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 8rpx 8rpx 0;
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    border-radius: 999rpx;
+    padding: 4rpx 12rpx 4rpx 4rpx;
+    max-width: 100%;
+}
+
+.item-ic {
+    position: relative;
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 8rpx;
+    overflow: hidden;
+    background: #232c3b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.item-ic .ph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7889;
+}
+
+.tiny-ph {
+    font-size: 18rpx;
+}
+
+.item-ic image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.item-name {
+    font-size: 21rpx;
+    color: #b9c4d4;
+}
+
+/* 羁绊徽章 */
+.trait-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.trait-cell {
+    width: calc(20% - 6rpx);
+    margin-bottom: 14rpx;
+    text-align: center;
+    opacity: .55;
+}
+
+.trait-cell.on {
+    opacity: 1;
+}
+
+.trait-badge {
+    position: relative;
+    width: 72rpx;
+    height: 72rpx;
+    margin: 0 auto;
+    border-radius: 16rpx;
+    overflow: hidden;
+    background: #1b222c;
+    border: 2rpx solid #2a3342;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trait-cell.on .trait-badge {
+    border-color: #f0c05a;
+    box-shadow: 0 0 12rpx rgba(240, 192, 90, .35);
+}
+
+.trait-badge .ph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7889;
+    font-size: 24rpx;
+}
+
+.trait-badge image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.trait-count {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    min-width: 28rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    text-align: center;
+    font-size: 18rpx;
+    color: #0b0e14;
+    background: #8d9bb0;
+    border-radius: 8rpx 0 0 0;
+}
+
+.trait-cell.on .trait-count {
+    background: #f0c05a;
+    color: #2a1c05;
+}
+
+.trait-name {
+    font-size: 20rpx;
+    margin-top: 6rpx;
+}
+
+/* 装备分组 */
+.item-group + .item-group {
+    margin-top: 14rpx;
+    padding-top: 14rpx;
+    border-top: 1rpx solid #232c3b;
+}
+
+.ig-unit {
+    font-size: 24rpx;
+    color: #8d9bb0;
+    margin-bottom: 8rpx;
+}
+
+/* 变体 */
+.variant {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    padding: 8rpx 0;
+    font-size: 25rpx;
+}
+
+/* 来源链接：用可选文本代替剪贴板接口，避免依赖隐私授权 */
+.source-url {
+    display: block;
+    margin-top: 8rpx;
+    padding: 12rpx;
+    border-radius: 12rpx;
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    color: #6fb7ff;
+    font-size: 20rpx;
+    line-height: 1.5;
+    word-break: break-all;
+}
+
+/* 底部操作 */
+.actions {
+    display: flex;
+    gap: 14rpx;
+    margin-top: 8rpx;
+}
+
+/* 羁绊详情 */
+.td-tier {
+    display: flex;
+    gap: 14rpx;
+    padding: 14rpx;
+    border: 1rpx dashed #2a3342;
+    border-radius: 14rpx;
+    margin-bottom: 12rpx;
+}
+
+.td-tier.done {
+    border-style: solid;
+    border-color: rgba(240, 192, 90, .5);
+    background: rgba(240, 192, 90, .07);
+}
+
+.td-num {
+    width: 46rpx;
+    height: 46rpx;
+    line-height: 46rpx;
+    text-align: center;
+    border-radius: 10rpx;
+    background: #1b222c;
+    border: 1rpx solid #2a3342;
+    font-size: 24rpx;
+    color: #b9c4d4;
+    flex: none;
+}
+
+.td-tier.done .td-num {
+    background: rgba(240, 192, 90, .2);
+    border-color: #f0c05a;
+    color: #f0c05a;
+}
+
+.td-text {
+    font-size: 24rpx;
+    color: #cdd6e2;
+    line-height: 1.6;
+}
+
+.td-mark {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #f0c05a;
+}
+
+.td-need {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #8d9bb0;
+}
+
+.td-intro {
+    margin-top: 10rpx;
+    line-height: 1.7;
+}
+
+.td-cands {
+    margin-top: 8rpx;
+    padding-bottom: 20rpx;
+}
+
+.cand {
+    width: 92rpx;
+    text-align: center;
+}
+
+.cand-avatar {
+    width: 72rpx;
+    height: 72rpx;
+    margin: 0 auto 4rpx;
+}

@@ -1,7 +1,7 @@
 """确定性核验：推荐结果输出前的硬校验。
 
 规则（全部可计算，不依赖语言模型）：
-1. 场上下场数量不能超过当前等级的上场人口；
+1. 场上下场人数（超过等级常规上限只提示，不否决阵容）；
 2. 目标阵容的核心单位在当前等级是否有搜到的可能；
 3. 目标阵容的羁绊在当前班底下是否真的凑得齐；
 4. 推荐装备是否有货可做（成装直接有 / 散件可合成）；
@@ -26,11 +26,11 @@ def verify(board: dict, comp: dict, ctx: dict, score_info: dict) -> dict:
     units = board.get("units", [])
     cap = rules.pop_cap(level)
 
-    # 1. 人口
+    # 1. 上阵人数（摆盘不再限制人口，超出只提示）
     if len(units) > cap:
-        add("人口上限", "error", f"场上 {len(units)} 人，{level} 级最多 {cap} 人")
+        add("上阵人数", "warn", f"场上 {len(units)} 人，比 {level} 级常见的 {cap} 人多 {len(units) - cap} 人")
     else:
-        add("人口上限", "pass", f"场上 {len(units)} 人 / 上限 {cap} 人")
+        add("上阵人数", "pass", f"场上 {len(units)} 人 / {level} 级上限 {cap} 人")
 
     # 2. 核心可得性
     core = comp.get("core_units", [])

@@ -1,0 +1,96 @@
+.hero {
+    padding: 8rpx 4rpx 26rpx;
+}
+
+.hero-title {
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+}
+
+.hero-sub {
+    color: #8d9bb0;
+    font-size: 24rpx;
+    margin-top: 8rpx;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10rpx;
+    margin-top: 16rpx;
+}
+
+.sort-row {
+    margin-top: 16rpx;
+}
+
+.tier-legend {
+    margin-top: 10rpx;
+    color: #6b7889;
+}
+
+.comp-card {
+    background: #151a23;
+    border: 1rpx solid #2a3342;
+    border-radius: 20rpx;
+    padding: 20rpx 22rpx 14rpx;
+    margin-bottom: 14rpx;
+}
+
+.comp-card:active {
+    background: #1b222c;
+}
+
+.comp-row {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+}
+
+.comp-name {
+    font-size: 29rpx;
+    font-weight: 600;
+    margin-bottom: 4rpx;
+}
+
+.metric {
+    width: 92rpx;
+    text-align: right;
+    flex: none;
+}
+
+.metric-v {
+    font-size: 25rpx;
+    color: #e8edf5;
+}
+
+.metric-l {
+    font-size: 19rpx;
+    color: #6b7889;
+    margin-top: 2rpx;
+}
+
+.comp-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12rpx;
+    padding-top: 10rpx;
+    border-top: 1rpx solid #232c3b;
+}
+
+.link {
+    color: #6fb7ff;
+}
+
+.foot-note {
+    margin-top: 26rpx;
+    color: #6b7889;
+    font-size: 21rpx;
+    line-height: 1.7;
+}
+
+.foot-note view + view {
+    margin-top: 6rpx;
+}

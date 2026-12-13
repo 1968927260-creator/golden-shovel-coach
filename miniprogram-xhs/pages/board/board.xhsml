@@ -1,0 +1,489 @@
+<view class="board-page">
+    <!-- 棋盘：4 排 × 7 格，排间半格错位咬合 -->
+    <view class="board-wrap">
+        <view class="hexboard">
+            <view class="hexrow {{row.cls}}" xhs:for="{{rows}}" xhs:key="key" xhs:for-item="row">
+                <view
+                    xhs:for="{{row.cells}}"
+                    xhs:key="idx"
+                    xhs:for-item="cell"
+                    class="hex {{cell.empty ? '' : 'filled'}} {{cell.over ? 'over' : ''}}"
+                    data-idx="{{cell.idx}}"
+                    bindtouchstart="cellTouchStart"
+                    bindtouchmove="cellTouchMove"
+                    bindtouchend="cellTouchEnd"
+                    bindtouchcancel="dismissDrag"
+                >
+                    <view class="hex-bg"></view>
+                    <view class="hex-fill"></view>
+                    <block xhs:if="{{!cell.empty}}">
+                        <view class="hex-items" xhs:if="{{cell.items.length}}">
+                            <view class="hex-item" xhs:for="{{cell.items}}" xhs:key="idx" xhs:for-item="it">
+                                <text class="ph">{{it.initial}}</text>
+                                <image src="{{it.icon}}" mode="aspectFill" />
+                            </view>
+                        </view>
+                        <view class="hex-face {{cell.costClass}}">
+                            <text class="ph" xhs:if="{{cell.initialShow}}">{{cell.initial}}</text>
+                            <image src="{{cell.icon}}" mode="aspectFill" data-name="{{cell.name}}" binderror="iconError" />
+                        </view>
+                        <view class="hex-dots">
+                            <view class="hex-dot" xhs:for="{{cell.dots}}" xhs:key="*this"></view>
+                        </view>
+                    </block>
+                </view>
+            </view>
+        </view>
+
+        <!-- 右下角垃圾桶：拖动棋盘上的棋子到这里即删除（只在拖拽时露出） -->
+        <view class="trash {{drag ? 'show' : ''}} {{drag && drag.overTrash ? 'hot' : ''}}">
+            <view class="trash-bin">
+                <view class="trash-handle"></view>
+                <view class="trash-lid"></view>
+                <view class="trash-can"></view>
+            </view>
+        </view>
+    </view>
+    <view class="board-tip">
+        <block xhs:if="{{undo}}">
+            <text class="tip-text tiny undo-text">{{undoText}}</text>
+            <text class="undo-btn" bindtap="undoClear">撤销</text>
+        </block>
+        <block xhs:else>
+            <text class="tip-text tiny">{{dragTip}}</text>
+            <text class="clear-btn" bindtap="clearBoard">一键清空</text>
+        </block>
+    </view>
+
+    <!-- 羁绊条 -->
+    <view class="trait-strip-wrap">
+        <view class="between">
+            <text class="tiny">场上羁绊</text>
+            <text class="tiny link" data-name="trait" bindtap="selectTab">全部 ›</text>
+        </view>
+        <scroll-view scroll-x class="trait-strip">
+            <view
+                class="trait-pill {{item.active ? 'on' : ''}}"
+                xhs:for="{{activeTraits}}"
+                xhs:key="name"
+                data-name="{{item.name}}"
+                bindtap="openTrait"
+            >
+                <view class="trait-ic">
+                    <text class="ph tiny">{{item.initial}}</text>
+                    <image src="{{item.icon}}" mode="aspectFill" />
+                </view>
+                <text class="trait-label">{{item.name}} {{item.count}}</text>
+            </view>
+            <view xhs:if="{{!activeTraits.length}}" class="tiny muted">场上还没有弈子</view>
+        </scroll-view>
+    </view>
+
+    <!-- 内容区：英雄 / 装备 / 海克斯 / 羁绊 / 棋子 / 装备选择 / 羁绊详情 都在这里展开 -->
+    <view class="panel">
+        <view class="panel-head">
+            <view class="grow">
+                <view class="panel-title ellipsis">{{panelTitle}}</view>
+                <!-- 弈子池不再跟一行小字说明，标题下面直接是棋子网格 -->
+                <view class="tiny ellipsis" xhs:if="{{panel !== 'hero'}}">{{panelHint}}</view>
+            </view>
+            <view class="panel-back" xhs:if="{{canBack}}" bindtap="backToRoot">返回</view>
+        </view>
+
+        <!-- 拖拽时锁住内容区滚动，避免长按拿起后列表跟着手指跑 -->
+        <scroll-view scroll-y="{{!drag}}" class="panel-body">
+            <!-- 弈子池 -->
+            <block xhs:if="{{panel === 'hero'}}">
+                <view class="filter-row">
+                    <view class="cost-row">
+                        <view
+                            class="chip {{costKey === item.key ? 'on' : ''}}"
+                            xhs:for="{{costFilters}}"
+                            xhs:key="key"
+                            data-key="{{item.key}}"
+                            bindtap="pickCost"
+                        >{{item.label}}</view>
+                    </view>
+                    <picker mode="selector" range="{{traitOptions}}" value="{{traitIndex}}" bindchange="pickTraitFilter">
+                        <view class="chip {{traitIndex > 0 ? 'on' : ''}}">{{traitOptions[traitIndex]}} ▾</view>
+                    </picker>
+                </view>
+                <input class="input hero-search" placeholder="搜名字，如 阿狸 / 佛耶戈" value="{{heroQuery}}" bindinput="searchHero" confirm-type="search" />
+                <view class="unit-grid">
+                    <view
+                        class="unit-tile"
+                        xhs:for="{{heroList}}"
+                        xhs:key="name"
+                        data-name="{{item.name}}"
+                        bindtouchstart="heroTouchStart"
+                        bindlongpress="heroLongPress"
+                        bindtouchmove="heroTouchMove"
+                        bindtouchend="heroTouchEnd"
+                        bindtouchcancel="dismissDrag"
+                    >
+                        <view class="avatar unit-avatar {{item.costClass}}">
+                            <text class="ph">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                        </view>
+                        <view class="unit-name ellipsis">{{item.name}}</view>
+                    </view>
+                </view>
+                <view xhs:if="{{!heroList.length}}" class="tiny muted empty-note">没有符合条件的弈子，换个费用或关键词试试</view>
+            </block>
+
+            <!-- 装备：只做拖拽，不做单点 -->
+            <block xhs:elif="{{panel === 'item'}}">
+                <view class="section-title">散件（长按拖到棋子身上，两件散件会自动合成）</view>
+                <view class="item-grid">
+                    <view
+                        class="item-tile"
+                        xhs:for="{{components}}"
+                        xhs:key="name"
+                        data-name="{{item.name}}"
+                        bindtouchstart="itemTouchStart"
+                        bindlongpress="itemLongPress"
+                        bindtouchmove="itemTouchMove"
+                        bindtouchend="itemTouchEnd"
+                        bindtouchcancel="dismissDrag"
+                    >
+                        <view class="item-tile-ic">
+                            <text class="ph">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                        </view>
+                        <view class="tiny ellipsis">{{item.name}}</view>
+                    </view>
+                </view>
+
+                <view class="section-title">成装（长按拖到棋子身上）</view>
+                <input class="input" placeholder="搜索成装" value="{{itemQuery}}" bindinput="searchItem" confirm-type="search" />
+                <view class="item-grid item-grid-lg">
+                    <view
+                        class="item-tile"
+                        xhs:for="{{completed}}"
+                        xhs:key="name"
+                        data-name="{{item.name}}"
+                        bindtouchstart="itemTouchStart"
+                        bindlongpress="itemLongPress"
+                        bindtouchmove="itemTouchMove"
+                        bindtouchend="itemTouchEnd"
+                        bindtouchcancel="dismissDrag"
+                    >
+                        <view class="item-tile-ic">
+                            <text class="ph">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                        </view>
+                        <view class="tiny ellipsis">{{item.name}}</view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 海克斯 -->
+            <block xhs:elif="{{panel === 'aug'}}">
+                <view class="aug-slots">
+                    <view
+                        class="aug-slot {{item.empty ? 'empty' : ''}}"
+                        xhs:for="{{augSlots}}"
+                        xhs:key="idx"
+                    >
+                        <block xhs:if="{{!item.empty}}">
+                            <view class="aug-slot-ic">
+                                <text class="ph tiny">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </view>
+                            <view class="grow">
+                                <view class="aug-slot-name ellipsis">{{item.name}}</view>
+                                <view class="tiny">{{item.tierZh}}</view>
+                            </view>
+                            <view class="aug-del" data-idx="{{item.idx}}" bindtap="removeAugment">✕</view>
+                        </block>
+                        <text xhs:else class="muted tiny">空槽</text>
+                    </view>
+                </view>
+                <view class="wrap">
+                    <view
+                        class="chip {{augCat === item.key ? 'on' : ''}}"
+                        xhs:for="{{augCats}}"
+                        xhs:key="key"
+                        data-key="{{item.key}}"
+                        bindtap="pickAugCat"
+                    >{{item.label}}<text class="n">{{item.n}}</text></view>
+                </view>
+                <view class="wrap aug-tier-row">
+                    <view
+                        class="chip {{augTier === item.key ? 'on' : ''}}"
+                        xhs:for="{{augTiers}}"
+                        xhs:key="key"
+                        data-key="{{item.key}}"
+                        bindtap="pickAugTier"
+                    >{{item.label}}<text class="n">{{item.n}}</text></view>
+                </view>
+                <view class="aug-grid">
+                    <view
+                        class="aug-tile {{item.tier}}"
+                        xhs:for="{{augList}}"
+                        xhs:key="name"
+                        data-name="{{item.name}}"
+                        bindtap="addAugment"
+                    >
+                        <text xhs:if="{{item.fitTag}}" class="aug-fit">{{item.fitTag}}</text>
+                        <view class="aug-ic">
+                            <text class="ph tiny">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                        </view>
+                        <view class="aug-name">{{item.name}}</view>
+                        <view class="tiny aug-tier">{{item.tierZh}}</view>
+                    </view>
+                    <view xhs:if="{{!augList.length}}" class="tiny muted">这一类没有了</view>
+                </view>
+            </block>
+
+            <!-- 羁绊 -->
+            <block xhs:elif="{{panel === 'trait'}}">
+                <view class="trait-grid">
+                    <view
+                        class="trait-cell {{item.active ? 'on' : ''}}"
+                        xhs:for="{{traitsAll}}"
+                        xhs:key="name"
+                        data-name="{{item.name}}"
+                        bindtap="openTrait"
+                    >
+                        <view class="trait-badge">
+                            <text class="ph">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                            <text class="trait-count">{{item.count}}</text>
+                        </view>
+                        <view class="trait-name ellipsis">{{item.name}}</view>
+                    </view>
+                </view>
+                <view xhs:if="{{!traitsAll.length}}" class="tiny muted">场上还没有弈子</view>
+            </block>
+
+            <!-- 棋子面板 -->
+            <block xhs:elif="{{panel === 'unit'}}">
+                <view class="row">
+                    <view class="avatar us-avatar {{unitSheet.costClass}}">
+                        <text class="ph">{{unitSheet.initial}}</text>
+                        <image src="{{unitSheet.icon}}" mode="aspectFill" />
+                    </view>
+                    <view class="grow">
+                        <view class="row">
+                            <view class="us-name">{{unitSheet.name}}</view>
+                            <text class="stars">{{unitSheet.star}}★</text>
+                        </view>
+                        <view class="tiny">{{unitSheet.traitText}}</view>
+                    </view>
+                </view>
+
+                <view class="us-block">
+                    <view class="between">
+                        <text class="tiny">星级</text>
+                        <text class="tiny">按住棋盘上的棋子可直接拖动换位</text>
+                    </view>
+                    <view class="row">
+                        <view
+                            class="star-btn {{item.on ? 'on' : ''}}"
+                            xhs:for="{{unitSheet.stars}}"
+                            xhs:key="v"
+                            data-star="{{item.v}}"
+                            bindtap="setStar"
+                        >{{item.v}} 星</view>
+                    </view>
+                </view>
+
+                <view class="us-block">
+                    <view class="tiny">装备（点空槽装、点已有卸回手里）</view>
+                    <view class="row">
+                        <view
+                            class="equip-slot {{item.empty ? 'empty' : ''}}"
+                            xhs:for="{{unitSheet.items}}"
+                            xhs:key="idx"
+                            data-item-idx="{{item.idx}}"
+                            bindtap="tapItemSlot"
+                        >
+                            <block xhs:if="{{!item.empty}}">
+                                <text class="ph tiny">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </block>
+                            <text xhs:else class="muted">+</text>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="us-block" xhs:if="{{unitSheet.recommended.length}}">
+                    <view class="tiny">推荐出装 · 点一下直接装</view>
+                    <scroll-view scroll-x class="rec-strip">
+                        <view
+                            class="rec-chip {{item.installed ? 'on' : ''}}"
+                            xhs:for="{{unitSheet.recommended}}"
+                            xhs:key="name"
+                            data-name="{{item.name}}"
+                            bindtap="equipRecommended"
+                        >
+                            <view class="rec-ic">
+                                <text class="ph tiny">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </view>
+                            <text class="rec-name">{{item.name}}{{item.installed ? ' ✓' : ''}}</text>
+                        </view>
+                    </scroll-view>
+                </view>
+
+                <view class="row us-actions">
+                    <view class="btn grow" bindtap="removeUnit">移出棋盘</view>
+                </view>
+            </block>
+
+            <!-- 装备选择 -->
+            <block xhs:elif="{{panel === 'equip'}}">
+                <view class="wrap us-tabs">
+                    <view class="chip {{equipSheet.tab === 'rec' ? 'on' : ''}}" data-tab="rec" bindtap="switchEquipTab">推荐 {{equipSheet.recommended.length}}</view>
+                    <view class="chip {{equipSheet.tab === 'owned' ? 'on' : ''}}" data-tab="owned" bindtap="switchEquipTab">手里 {{equipSheet.owned.length}}</view>
+                    <view class="chip {{equipSheet.tab === 'craft' ? 'on' : ''}}" data-tab="craft" bindtap="switchEquipTab">能合成 {{equipSheet.craftable.length}}</view>
+                    <view class="chip {{equipSheet.tab === 'all' ? 'on' : ''}}" data-tab="all" bindtap="switchEquipTab">全部成装</view>
+                </view>
+                <block xhs:if="{{equipSheet.tab === 'rec'}}">
+                    <view class="item-grid">
+                        <view
+                            class="item-tile"
+                            xhs:for="{{equipSheet.recommended}}"
+                            xhs:key="name"
+                            data-name="{{item.name}}"
+                            bindtap="equipRecommendedFromSheet"
+                            bindtouchstart="itemTouchStart"
+                            bindlongpress="itemLongPress"
+                            bindtouchmove="itemTouchMove"
+                            bindtouchend="itemTouchEnd"
+                            bindtouchcancel="dismissDrag"
+                        >
+                            <view class="item-tile-ic">
+                                <text class="ph">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </view>
+                            <view class="tiny ellipsis">{{item.name}}</view>
+                        </view>
+                    </view>
+                    <view xhs:if="{{!equipSheet.recommended.length}}" class="tiny muted">榜单里还没有这个弈子的出装，切「能合成」或「全部成装」</view>
+                </block>
+                <block xhs:elif="{{equipSheet.tab === 'owned'}}">
+                    <view class="item-grid">
+                        <view
+                            class="item-tile"
+                            xhs:for="{{equipSheet.owned}}"
+                            xhs:key="name"
+                            data-name="{{item.name}}"
+                            bindtap="equipFromOwned"
+                            bindtouchstart="itemTouchStart"
+                            bindlongpress="itemLongPress"
+                            bindtouchmove="itemTouchMove"
+                            bindtouchend="itemTouchEnd"
+                            bindtouchcancel="dismissDrag"
+                        >
+                            <view class="item-tile-ic">
+                                <text class="ph">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                                <text xhs:if="{{item.count > 1}}" class="item-count">×{{item.count}}</text>
+                            </view>
+                            <view class="tiny ellipsis">{{item.name}}</view>
+                        </view>
+                    </view>
+                    <view xhs:if="{{!equipSheet.owned.length}}" class="tiny muted">手里没有装备，去「装备」页点几个散件，或直接用「推荐」</view>
+                </block>
+                <block xhs:elif="{{equipSheet.tab === 'craft'}}">
+                    <view class="item-grid">
+                        <view
+                            class="item-tile"
+                            xhs:for="{{equipSheet.craftable}}"
+                            xhs:key="*this"
+                            data-name="{{item}}"
+                            bindtap="equipCraftable"
+                            bindtouchstart="itemTouchStart"
+                            bindlongpress="itemLongPress"
+                            bindtouchmove="itemTouchMove"
+                            bindtouchend="itemTouchEnd"
+                            bindtouchcancel="dismissDrag"
+                        >
+                            <view class="item-tile-ic"><text class="ph">{{item}}</text></view>
+                            <view class="tiny ellipsis">{{item}}</view>
+                        </view>
+                    </view>
+                    <view xhs:if="{{!equipSheet.craftable.length}}" class="tiny muted">手里的散件凑不出成装</view>
+                </block>
+                <block xhs:else>
+                    <input class="input" placeholder="搜成装名，如 无尽 / 狂徒" value="{{equipSheet.query}}" bindinput="searchEquip" confirm-type="search" />
+                    <view class="item-grid item-grid-lg">
+                        <view
+                            class="item-tile"
+                            xhs:for="{{equipSheet.completed}}"
+                            xhs:key="name"
+                            data-name="{{item.name}}"
+                            bindtap="equipFromList"
+                            bindtouchstart="itemTouchStart"
+                            bindlongpress="itemLongPress"
+                            bindtouchmove="itemTouchMove"
+                            bindtouchend="itemTouchEnd"
+                            bindtouchcancel="dismissDrag"
+                        >
+                            <view class="item-tile-ic">
+                                <text class="ph">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </view>
+                            <view class="tiny ellipsis">{{item.name}}</view>
+                            <view class="recipe tiny">{{item.recipe}}</view>
+                        </view>
+                    </view>
+                </block>
+            </block>
+
+            <!-- 羁绊详情 -->
+            <block xhs:elif="{{panel === 'traitDetail'}}">
+                <view class="td-tier {{item.done ? 'done' : ''}}" xhs:for="{{traitSheet.tiers}}" xhs:key="num">
+                    <view class="td-num">{{item.num}}</view>
+                    <view class="grow">
+                        <view class="td-text">{{item.text}}</view>
+                        <view class="td-mark" xhs:if="{{item.done}}">已激活</view>
+                        <view class="td-need" xhs:elif="{{item.need}}">{{item.need}}</view>
+                    </view>
+                </view>
+                <view xhs:if="{{traitSheet.intro}}" class="td-intro tiny">{{traitSheet.intro}}</view>
+                <view xhs:if="{{traitSheet.candidates.length}}" class="td-cands">
+                    <view class="section-title">池里还能补（点一下上场）</view>
+                    <view class="wrap">
+                        <view
+                            class="cand"
+                            xhs:for="{{traitSheet.candidates}}"
+                            xhs:key="name"
+                            data-name="{{item.name}}"
+                            bindtap="addCandidate"
+                        >
+                            <view class="avatar cand-avatar {{item.costClass}}">
+                                <text class="ph">{{item.initial}}</text>
+                                <image src="{{item.icon}}" mode="aspectFill" />
+                            </view>
+                            <text class="tiny ellipsis">{{item.name}}</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </view>
+
+    <!-- 底部：切换内容区 + 生成推荐 -->
+    <view class="bottom-bar">
+        <view
+            class="bar-btn {{panelRoot === item.key ? 'on' : ''}}"
+            xhs:for="{{tabs}}"
+            xhs:key="key"
+            data-name="{{item.key}}"
+            bindtap="selectTab"
+        >{{item.label}}</view>
+        <view class="bar-cta" bindtap="goRecommend">生成推荐</view>
+    </view>
+
+    <!-- 拖拽浮层：跟手，不拦截事件 -->
+    <view class="drag-layer" xhs:if="{{drag}}" style="left:{{drag.x}}px; top:{{drag.y}}px;">
+        <view class="drag-ghost {{drag.costClass}} {{drag.over ? 'on' : ''}}">
+            <image src="{{drag.icon}}" mode="aspectFill" />
+        </view>
+        <view class="drag-tag">{{drag.name}}</view>
+    </view>
+</view>

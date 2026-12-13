@@ -1,0 +1,173 @@
+<view class="page" wx:if="{{ready}}">
+    <view class="card">
+        <view class="row">
+            <view class="tier {{comp.tierClass}}">{{comp.tier}}</view>
+            <view class="grow">
+                <view class="comp-name">{{comp.name}}</view>
+                <view class="tiny">{{comp.unitCount}} 人口 · {{comp.source}}</view>
+            </view>
+        </view>
+        <view class="stat-grid">
+            <view class="stat" wx:for="{{stats}}" wx:key="label">
+                <view class="stat-v mono">{{item.value}}</view>
+                <view class="stat-l">{{item.label}}</view>
+            </view>
+        </view>
+        <view wx:if="{{comp.note}}" class="note tiny">{{comp.note}}</view>
+    </view>
+
+    <view class="card">
+        <view class="card-head">
+            <view class="card-title">摆位</view>
+            <view class="tiny">第 1 行是最前排</view>
+        </view>
+        <view class="hexboard">
+            <view class="hexrow {{row.cls}}" wx:for="{{rows}}" wx:key="key" wx:for-item="row">
+                <view
+                    wx:for="{{row.cells}}"
+                    wx:key="idx"
+                    wx:for-item="cell"
+                    class="hex {{cell.empty ? '' : 'filled'}} {{cell.costClass}}"
+                >
+                    <view class="hex-bg"></view>
+                    <view class="hex-fill"></view>
+                    <block wx:if="{{!cell.empty}}">
+                        <view class="hex-items" wx:if="{{cell.items.length}}">
+                            <view class="hex-item" wx:for="{{cell.items}}" wx:key="name" wx:for-item="it">
+                                <text class="ph">{{it.initial}}</text>
+                                <image src="{{it.icon}}" mode="aspectFill" />
+                            </view>
+                        </view>
+                        <view class="hex-face {{cell.costClass}}">
+                            <text class="ph" wx:if="{{cell.initialShow}}">{{cell.initial}}</text>
+                            <image src="{{cell.icon}}" mode="aspectFill" data-name="{{cell.name}}" binderror="iconError" />
+                        </view>
+                        <view class="hex-dots">
+                            <view class="hex-dot" wx:for="{{cell.dots}}" wx:key="*this"></view>
+                        </view>
+                    </block>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="card-head"><view class="card-title">核心弈子</view></view>
+        <view class="core-list">
+            <view class="core-item" wx:for="{{coreUnits}}" wx:key="name">
+                <view class="avatar core-avatar {{item.costClass}}">
+                    <text class="ph">{{item.initial}}</text>
+                    <image src="{{item.icon}}" mode="aspectFill" />
+                </view>
+                <view class="grow">
+                    <view class="row">
+                        <text class="core-name">{{item.name}}</text>
+                        <text class="stars">{{item.star}}</text>
+                    </view>
+                    <view class="item-row">
+                        <view class="item-pill" wx:for="{{item.items}}" wx:key="name" wx:for-item="it">
+                            <view class="item-ic">
+                                <text class="ph tiny-ph">{{it.initial}}</text>
+                                <image src="{{it.icon}}" mode="aspectFill" />
+                            </view>
+                            <text class="item-name">{{it.name}}</text>
+                        </view>
+                        <text wx:if="{{!item.items.length}}" class="muted tiny">无装备推荐</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="card-head">
+            <view class="card-title">羁绊</view>
+            <view class="tiny">点徽章看各档效果</view>
+        </view>
+        <view class="trait-grid">
+            <view
+                class="trait-cell {{item.active ? 'on' : ''}}"
+                wx:for="{{traits}}"
+                wx:key="name"
+                data-name="{{item.name}}"
+                bindtap="openTrait"
+            >
+                <view class="trait-badge">
+                    <text class="ph">{{item.initial}}</text>
+                    <image src="{{item.icon}}" mode="aspectFill" />
+                    <text class="trait-count">{{item.count}}</text>
+                </view>
+                <view class="trait-name ellipsis">{{item.name}}</view>
+                <view class="tiny">{{item.hint}}</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{itemGroups.length}}">
+        <view class="card-head"><view class="card-title">推荐装备</view></view>
+        <view class="item-group" wx:for="{{itemGroups}}" wx:key="unit">
+            <view class="ig-unit">{{item.unit}}</view>
+            <view class="wrap">
+                <view class="item-pill" wx:for="{{item.items}}" wx:key="name" wx:for-item="it">
+                    <view class="item-ic">
+                        <text class="ph tiny-ph">{{it.initial}}</text>
+                        <image src="{{it.icon}}" mode="aspectFill" />
+                    </view>
+                    <text class="item-name">{{it.name}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{variants.length}}">
+        <view class="card-head"><view class="card-title">变体</view></view>
+        <view class="variant" wx:for="{{variants}}" wx:key="*this">
+            <text class="badge">{{item.label}}</text>
+            <text class="grow">{{item.change}}</text>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{comp.sourceUrl}}">
+        <view class="card-head"><view class="card-title">数据来源</view></view>
+        <view class="tiny">梯队与统计转载自公开测评页（{{comp.source}}），可长按选中复制链接自行查看原文：</view>
+        <text class="source-url" selectable user-select>{{comp.sourceUrl}}</text>
+    </view>
+
+    <view class="actions">
+        <view class="btn primary grow" bindtap="applyToBoard">摆到棋盘</view>
+    </view>
+
+    <view class="mask" wx:if="{{traitSheet}}" bindtap="closeTrait"></view>
+    <view class="sheet" wx:if="{{traitSheet}}">
+        <view class="sheet-head">
+            <view>
+                <view class="sheet-title">{{traitSheet.name}}</view>
+                <view class="tiny">{{traitSheet.activeText}}</view>
+            </view>
+            <view class="sheet-close" bindtap="closeTrait">✕</view>
+        </view>
+        <scroll-view scroll-y class="scroll-y">
+            <view class="td-tier {{item.done ? 'done' : ''}}" wx:for="{{traitSheet.tiers}}" wx:key="num">
+                <view class="td-num">{{item.num}}</view>
+                <view class="grow">
+                    <view class="td-text">{{item.text}}</view>
+                    <view class="td-mark" wx:if="{{item.done}}">已激活</view>
+                    <view class="td-need" wx:elif="{{item.need}}">{{item.need}}</view>
+                </view>
+            </view>
+            <view class="td-intro tiny" wx:if="{{traitSheet.intro}}">{{traitSheet.intro}}</view>
+            <view wx:if="{{traitSheet.candidates.length}}" class="td-cands">
+                <view class="section-title">池里还能补</view>
+                <view class="wrap">
+                    <view class="cand" wx:for="{{traitSheet.candidates}}" wx:key="name">
+                        <view class="avatar cand-avatar {{item.costClass}}">
+                            <text class="ph">{{item.initial}}</text>
+                            <image src="{{item.icon}}" mode="aspectFill" />
+                        </view>
+                        <text class="tiny ellipsis">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

@@ -51,7 +51,7 @@ def recommend(board: dict, comps: list[dict], ctx: dict, top_n: int = TOP_N) -> 
         item["score"] = round(item["score"] * (1.0 if v["status"] == "pass" else 0.75), 4)
         results.append(item)
 
-    results.sort(key=lambda r: -r["score"])
+    results.sort(key=lambda r: (-r["score"], r["comp_id"]))   # 并列时按 id 排序，保证结果确定
     chosen = results[:top_n]
     for m in chosen:                       # 重算 pivot_cost 单位（已在 score 里算过金币）
         pass
@@ -71,6 +71,7 @@ def recommend(board: dict, comps: list[dict], ctx: dict, top_n: int = TOP_N) -> 
     if not chosen:
         notes.append("当前局面与榜单阵容差距过大，建议先确定可用的主 C 再决策")
 
+    rejected.sort(key=lambda r: r["comp_id"])      # 只展示前 5 条，按 id 定序避免并列时的顺序漂移
     return {
         "current_traits": current_traits(board, ctx),
         "matches": chosen,
