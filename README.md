@@ -8,6 +8,22 @@
 
 ---
 
+## 五个端
+
+同一套 S19 数据和确定性引擎（`backend/engine/*.py` ↔ `miniprogram/utils/engine.js`），做成了五种形态：
+
+| 目录 | 形态 | 状态 |
+| --- | --- | --- |
+| `frontend/` + `backend/` | 本地 Web（FastAPI + 原生 JS） | 可用，`./run.sh` 直接跑 |
+| `miniprogram/` | 微信小程序 | 代码完成 |
+| `miniprogram-xhs/` | 小红书小程序（4 页，DSL 已转 `.xhsml`） | 官方 IDE 编译通过 |
+| `miniprogram-xhs-widget/` | 小红书小组件（单页，≤2MB） | 单页版完成，受邀请制限制 |
+| `minitool-xhs/` | **小红书小工具**（离线 H5，zip 直传） | **已发布，审核中**，AppID `6b1e40c30eddc3001502f19c` |
+
+小工具版是目前唯一上线的形态：不用主体认证、不用 AppID、不用备案，包体 0.45MB（上限 10MB），全部资源打进包内、零网络请求。上传包用 `python3 scripts/build_xhs_minitool.py` 重新生成，发布记录与笔记文案见 `minitool-xhs/发布记录.md`。
+
+---
+
 ## 快速开始
 
 ```bash
