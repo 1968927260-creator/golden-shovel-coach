@@ -22,3 +22,8 @@ draft/
 .idea/
 .vscode/
 *.swp
+
+# 小工具构建产物与图标缓存（可重建）
+minitool-xhs/dist/
+minitool-xhs/.cache-icons/
+*.zip
