@@ -65,6 +65,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  /** 埋点统一出口：SDK 缺失或异常都不影响主流程 */
+  function track(name, props) {
+    try { if (window.Track) window.Track.track(name, props); } catch (e) {}
+  }
+
   function unitIcon(name) { var u = unitsByName[name]; return u ? u.icon : ''; }
   function itemIcon(name) { var i = itemsByName[name]; return i ? i.icon : ''; }
 
@@ -365,6 +370,8 @@
 
   function openRec() {
     var payload = boardPayload();
+    track('recommend_click', { units: payload.units.length, level: payload.level,
+                               augments: payload.augments.length });
     if (!payload.units.length) {
       toast('先摆两三个弈子再推荐');
       return;
@@ -412,8 +419,10 @@
     if (lines.length) html += '<div class="advice">' + lines.join('') + '</div>';
     if (res.notes && res.notes.length) html += '<div class="hint" style="margin-top:8px">' + esc(res.notes.join('；')) + '</div>';
 
+    html += '<button type="button" class="share-btn" data-share="1">生成本局战绩卡</button>';
     el.sheetBody.innerHTML = html;
     el.sheetBody._matches = res.matches;
+    state.lastRes = res;
   }
 
   function applyMatch(compId) {
@@ -435,7 +444,251 @@
     state.sel = null;
     el.sheet.hidden = true;
     renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
+    track('apply_comp', { comp: m.name, tier: m.tier || '', size: seats.length });
     toast('已摆上「' + m.name + '」');
+  }
+
+  /* ---------------- 战绩分享卡（Canvas 2D，纯本地绘制） ---------------- */
+
+  var SHARE_W = 1080;      // 3:4 竖版，正好是小红书笔记首图的常用比例
+  var SHARE_H = 1440;
+
+  function hexPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 6; i += 1) {
+      var a = Math.PI / 180 * (60 * i - 30);   // 尖顶朝上的六边形
+      var x = cx + r * Math.cos(a);
+      var y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      if (!src) { resolve(null); return; }
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };   // 单张图挂了不能拖垮整张卡
+      img.src = src;
+    });
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawShareCard(res) {
+    var canvas = document.createElement('canvas');
+    canvas.width = SHARE_W;
+    canvas.height = SHARE_H;
+    var ctx = canvas.getContext('2d');
+
+    // 背景：深紫 → 墨黑，右上角一团金色光
+    var bg = ctx.createLinearGradient(0, 0, SHARE_W, SHARE_H);
+    bg.addColorStop(0, '#1b1033');
+    bg.addColorStop(1, '#0d0a17');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+    var glow = ctx.createRadialGradient(SHARE_W * 0.82, 120, 20, SHARE_W * 0.82, 120, 620);
+    glow.addColorStop(0, 'rgba(240,192,64,0.34)');
+    glow.addColorStop(1, 'rgba(240,192,64,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+
+    // 顶部标题
+    ctx.fillStyle = '#f0c040';
+    ctx.font = 'bold 34px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('金铲铲阵容教练', 72, 104);
+    ctx.fillStyle = '#e8e2f5';
+    ctx.font = 'bold 64px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('本局阵容复盘', 72, 186);
+    ctx.fillStyle = 'rgba(232,226,245,0.55)';
+    ctx.font = '28px -apple-system, "PingFang SC", sans-serif';
+    var seasonId = (season.meta && season.meta.season) || 'S19';
+    ctx.fillText(seasonId + ' · ' + (state.level || 7) + ' 级 · 场上 ' + placedUnits().length + ' 人', 72, 232);
+
+    // 棋盘：7 列 4 行错位六边形
+    var r = 54;
+    var dx = r * 1.5;
+    var dy = r * Math.sqrt(3);
+    var boardW = dx * (COLS - 1) + r * 2;
+    var left = (SHARE_W - boardW) / 2;
+    var top = 300;
+    for (var row = 0; row < ROWS; row += 1) {
+      for (var col = 0; col < COLS; col += 1) {
+        var idx = row * COLS + col;
+        var cx = left + r + col * dx + (row % 2 ? dx / 2 : 0);
+        var cy = top + r + row * (dy * 0.86);
+        hexPath(ctx, cx, cy, r - 3);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(240,192,64,0.16)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    // 棋子图标（等所有图加载完再画，避免半成品）
+    var slots = [];
+    for (var i = 0; i < COUNT; i += 1) {
+      var u = state.board[i];
+      if (!u) continue;
+      var rr = Math.floor(i / COLS);
+      var cc = i % COLS;
+      slots.push({
+        img: unitIcon(u.name),
+        cx: left + r + cc * dx + (rr % 2 ? dx / 2 : 0),
+        cy: top + r + rr * (dy * 0.86),
+        star: u.star || 2,
+      });
+    }
+
+    return Promise.all(slots.map(function (sl) { return loadImage(sl.img); })).then(function (imgs) {
+      imgs.forEach(function (img, k) {
+        var sl = slots[k];
+        ctx.save();
+        hexPath(ctx, sl.cx, sl.cy, r - 6);
+        ctx.clip();
+        if (img) {
+          var size = (r - 6) * 2;
+          ctx.drawImage(img, sl.cx - size / 2, sl.cy - size / 2, size, size);
+        } else {
+          ctx.fillStyle = 'rgba(240,192,64,0.25)';
+          ctx.fillRect(sl.cx - r, sl.cy - r, r * 2, r * 2);
+        }
+        ctx.restore();
+        hexPath(ctx, sl.cx, sl.cy, r - 6);
+        ctx.strokeStyle = 'rgba(240,192,64,0.55)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        if (sl.star > 1) {   // 星级小角标
+          ctx.fillStyle = '#f0c040';
+          ctx.font = 'bold 22px -apple-system, sans-serif';
+          ctx.fillText(new Array(sl.star + 1).join('★'), sl.cx - 8 * sl.star, sl.cy + r + 6);
+        }
+      });
+
+      // 激活羁绊
+      var traits = Engine.traitStats(boardPayload()).filter(function (t) { return t.tierIndex !== null; });
+      var ty = top + ROWS * (dy * 0.86) + 96;
+      ctx.fillStyle = 'rgba(232,226,245,0.5)';
+      ctx.font = 'bold 28px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText('激活羁绊', 72, ty);
+      var tx = 72;
+      var tline = ty + 26;
+      traits.slice(0, 6).forEach(function (t) {
+        var label = t.name + ' ' + t.count;
+        ctx.font = 'bold 26px -apple-system, "PingFang SC", sans-serif';
+        var w = ctx.measureText(label).width + 40;
+        if (tx + w > SHARE_W - 72) { tx = 72; tline += 62; }
+        roundRect(ctx, tx, tline, w, 48, 24);
+        ctx.fillStyle = 'rgba(240,192,64,0.16)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(240,192,64,0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#f2e6c8';
+        ctx.fillText(label, tx + 20, tline + 33);
+        tx += w + 16;
+      });
+
+      // 运营建议：把「推荐阵容 + 一句怎么打」放在一起，分享卡才有信息量
+      var adv = res.advice || {};
+      var adviceLines = [];
+      if (adv.d_or_level) adviceLines.push(adv.d_or_level + '：' + (adv.d_or_level_reason || ''));
+      if (adv.tempo && adv.tempo.length) adviceLines.push(adv.tempo[0]);
+      if (adv.item_priority && adv.item_priority.length) adviceLines.push('装备优先：' + adv.item_priority[0]);
+      if (adviceLines.length) {
+        var ay = tline + 118;
+        ctx.fillStyle = 'rgba(232,226,245,0.5)';
+        ctx.font = 'bold 28px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText('运营建议', 72, ay);
+        ctx.font = '30px -apple-system, "PingFang SC", sans-serif';
+        var ly = ay + 52;
+        adviceLines.slice(0, 4).forEach(function (line) {
+          // Canvas 没有自动换行：按宽度手动折行
+          var buf = '';
+          for (var ci = 0; ci < line.length; ci += 1) {
+            var next = buf + line.charAt(ci);
+            if (ctx.measureText(next).width > SHARE_W - 144) {
+              ctx.fillStyle = '#d9d2ea';
+              ctx.fillText(buf, 72, ly);
+              ly += 44;
+              buf = line.charAt(ci);
+            } else { buf = next; }
+          }
+          if (buf) { ctx.fillStyle = '#d9d2ea'; ctx.fillText(buf, 72, ly); ly += 44; }
+        });
+      }
+
+      // 推荐结论
+      var best = (res.matches || [])[0];
+      var cy2 = SHARE_H - 280;
+      ctx.fillStyle = 'rgba(232,226,245,0.5)';
+      ctx.font = 'bold 28px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText('推荐阵容', 72, cy2);
+      if (best) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 52px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText(best.name, 72, cy2 + 62);
+        ctx.fillStyle = '#f0c040';
+        ctx.font = 'bold 40px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText('匹配度 ' + Math.round((best.score || 0) * 100) + '%', 72, cy2 + 116);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 40px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText('先把主 C 定下来，再点推荐', 72, cy2 + 62);
+      }
+
+      // 页脚
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(72, SHARE_H - 118);
+      ctx.lineTo(SHARE_W - 72, SHARE_H - 118);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(232,226,245,0.45)';
+      ctx.font = '24px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText('本地确定性引擎 · 全程离线计算', 72, SHARE_H - 70);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#f0c040';
+      ctx.fillText('小红书小工具 · 金铲铲阵容教练', SHARE_W - 72, SHARE_H - 70);
+      ctx.textAlign = 'left';
+
+      return canvas;
+    });
+  }
+
+  function showShare(canvas) {
+    var layer = document.getElementById('share-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'share-layer';
+      layer.className = 'share-layer';
+      layer.innerHTML = '<div class="share-mask" data-share-close></div>' +
+        '<div class="share-panel"><img id="share-img" alt="本局战绩卡">' +
+        '<div class="share-tip">截图保存，可直接发小红书笔记</div>' +
+        '<button type="button" class="share-close" data-share-close>关闭</button></div>';
+      document.body.appendChild(layer);
+    }
+    var url;
+    try { url = canvas.toDataURL('image/png'); } catch (e) { toast('图片生成失败，请重试'); return; }
+    document.getElementById('share-img').src = url;
+    layer.hidden = false;
+  }
+
+  function openShare() {
+    var res = state.lastRes || Engine.recommend(boardPayload(), 3);
+    track('share_card', { units: placedUnits().length,
+                          top: (res.matches && res.matches[0]) ? res.matches[0].name : '' });
+    drawShareCard(res).then(showShare).catch(function () { toast('战绩卡生成失败'); });
   }
 
   /* ---------------- 弹层：海克斯 / 羁绊详情 ---------------- */
@@ -556,6 +809,7 @@
     if (pos >= 0) state.owned.splice(pos, 1);
     state.itemSel = null;
     renderUnitBar(); renderBoard(); renderDrawer(); save();
+    track('equip_item', { unit: u.name, item: itemName });
     toast('装上 ' + itemName);
   }
 
@@ -651,6 +905,7 @@
     var augpick = t.closest('[data-augpick]');
     if (augpick) {
       state.augments[state.augSlot] = augpick.dataset.augpick;
+      track('augment_pick', { name: augpick.dataset.augpick, slot: state.augSlot });
       el.modal.hidden = true;
       renderDrawer(); save();
       toast('已选 ' + augpick.dataset.augpick);
@@ -727,6 +982,12 @@
     }
     var apply = t.closest('[data-apply]');
     if (apply) { applyMatch(apply.dataset.apply); return; }
+    if (t.closest('[data-share]')) { openShare(); return; }
+    if (t.closest('[data-share-close]')) {
+      var layer = document.getElementById('share-layer');
+      if (layer) layer.hidden = true;
+      return;
+    }
   });
 
   /* 输入 */
@@ -795,4 +1056,5 @@
   }
 
   boot();
+  track('app_open', { w: window.innerWidth, units: placedUnits().length });
 }());

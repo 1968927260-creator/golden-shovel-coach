@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>minitool smoke</title>
+<style>body{font:14px/1.6 -apple-system,sans-serif;margin:0}iframe{width:492px;height:900px;border:0}</style>
+</head>
+<body>
+<!--
+  小工具运行时冒烟（真实浏览器，不是 mock）：
+  用同源 iframe 加载 minitool-xhs/dist/index.html，按真实用户路径点一遍，
+  断言：无 JS 报错 / 无横向溢出 / 推荐浮层出结果 / 战绩卡能生成 1080×1440 PNG / 埋点事件落地。
+  用法见 tools/run_minitool_smoke.sh
+-->
+<iframe id="fr" src="/minitool-xhs/dist/index.html"></iframe>
+<pre id="out">running</pre>
+<div id="card" hidden></div>
+<script>
+(function () {
+  var results = [];
+  var errors = [];
+  function ok(name, pass, extra) {
+    results.push({ name: name, pass: !!pass, extra: extra === undefined ? '' : String(extra) });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var fr = document.getElementById('fr');
+  fr.addEventListener('load', function () {
+    var win = fr.contentWindow;
+    var doc = fr.contentDocument;
+    win.addEventListener('error', function (e) { errors.push(String(e.message)); });
+
+    sleep(400).then(function () {
+      // 1) 首屏
+      ok('棋盘渲染出六边形格子', doc.querySelectorAll('.hex').length === 28, doc.querySelectorAll('.hex').length);
+      ok('启动打点已记录 app_open', (win.Track.summary().app_open || 0) >= 1, JSON.stringify(win.Track.summary()));
+
+      // 2) 点推荐
+      doc.getElementById('rec-btn').click();
+      return sleep(500);
+    }).then(function () {
+      var sheet = doc.getElementById('sheet');
+      ok('推荐浮层打开', !sheet.hidden);
+      ok('浮层里有阵容卡片', doc.querySelectorAll('#sheet-body .match').length >= 1,
+         doc.querySelectorAll('#sheet-body .match').length);
+      ok('浮层里有「生成战绩卡」按钮', !!doc.querySelector('[data-share]'));
+
+      // 3) 生成战绩卡
+      doc.querySelector('[data-share]').click();
+      return sleep(1800);
+    }).then(function () {
+      var layer = doc.getElementById('share-layer');
+      var img = doc.getElementById('share-img');
+      ok('分享层出现', !!layer && !layer.hidden);
+      ok('生成的是 PNG dataURL', !!img && /^data:image\/png;base64,/.test(img.src), img ? img.src.slice(0, 22) : 'none');
+      // 用离线 Image 解码拿真实尺寸
+      return new Promise(function (resolve) {
+        if (!img || !img.src) { ok('战绩卡尺寸 1080×1440', false, 'no image'); return resolve(); }
+        var probe = new Image();
+        probe.onload = function () {
+          document.getElementById('card').textContent = img.src;   // 供 CI 取出成品图存档
+          ok('战绩卡尺寸 1080×1440', probe.naturalWidth === 1080 && probe.naturalHeight === 1440,
+             probe.naturalWidth + 'x' + probe.naturalHeight);
+          resolve();
+        };
+        probe.onerror = function () { ok('战绩卡尺寸 1080×1440', false, 'decode fail'); resolve(); };
+        probe.src = img.src;
+      });
+    }).then(function () {
+      var d = fr.contentDocument;
+      ok('无横向溢出', d.documentElement.scrollWidth <= d.documentElement.clientWidth,
+         d.documentElement.scrollWidth + ' vs ' + d.documentElement.clientWidth);
+      var s = fr.contentWindow.Track.summary();
+      ok('埋点覆盖 recommend_click', (s.recommend_click || 0) >= 1, JSON.stringify(s));
+      ok('埋点覆盖 share_card', (s.share_card || 0) >= 1, '');
+      ok('无 JS 运行时错误', errors.length === 0, errors.join(' | '));
+    }).then(function () {
+      var failed = results.filter(function (r) { return !r.pass; });
+      document.getElementById('out').textContent = JSON.stringify({ total: results.length, failed: failed.length, results: results }, null, 1);
+      document.title = failed.length ? 'FAIL' : 'PASS';
+    }).catch(function (e) {
+      document.getElementById('out').textContent = 'HARNESS ERROR: ' + e.message + '\n' + (e.stack || '');
+      document.title = 'ERROR';
+    });
+  });
+})();
+</script>
+</body>
+</html>

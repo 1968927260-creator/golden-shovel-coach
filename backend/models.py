@@ -152,3 +152,17 @@ class IdentifyResult(BaseModel):
     confidence: float = 0.0
     details: list[dict[str, Any]] = []
     guidance: list[str] = []
+
+
+# ---------- 埋点 ----------
+
+class TrackEvent(BaseModel):
+    name: str = Field(min_length=1, max_length=64)
+    props: dict[str, Any] = {}
+    ts: int | None = None                  # 前端毫秒时间戳，仅用于还原时序
+
+
+class TrackBatch(BaseModel):
+    session_id: str | None = None
+    source: Literal["web", "minitool", "miniprogram"] = "web"
+    events: list[TrackEvent] = Field(default_factory=list, max_length=200)

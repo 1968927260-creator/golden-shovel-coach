@@ -635,7 +635,7 @@ function recommend(board, topN) {
   rejected.sort(function (a, b) { return a.comp_id < b.comp_id ? -1 : 1; });  // 只展示前 5 条，按 id 定序
   return {
     current_traits: currentTraits(board),
-    matches: chosen,
+    matches: enriched,
     advice: adviceOut,
     notes: notes,
     rejected: rejected.slice(0, 5),

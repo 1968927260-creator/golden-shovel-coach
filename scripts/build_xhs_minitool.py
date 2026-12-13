@@ -149,6 +149,7 @@ def copy_ui():
     shutil.copyfile(os.path.join(SRC, "index.html"), os.path.join(DIST, "index.html"))
     shutil.copyfile(os.path.join(SRC, "style.css"), os.path.join(DIST, "assets", "style.css"))
     shutil.copyfile(os.path.join(SRC, "app.js"), os.path.join(DIST, "assets", "app.js"))
+    shutil.copyfile(os.path.join(SRC, "analytics.js"), os.path.join(DIST, "assets", "analytics.js"))
 
 
 BANNED_JS = [
@@ -178,6 +179,7 @@ def validate():
     html = open(os.path.join(DIST, "index.html"), encoding="utf-8").read()
     css = open(os.path.join(DIST, "assets", "style.css"), encoding="utf-8").read()
     js = open(os.path.join(DIST, "assets", "app.js"), encoding="utf-8").read()
+    analytics = open(os.path.join(DIST, "assets", "analytics.js"), encoding="utf-8").read()
     engine = open(os.path.join(DIST, "assets", "engine.js"), encoding="utf-8").read()
     data = open(os.path.join(DIST, "assets", "data.js"), encoding="utf-8").read()
 
@@ -200,7 +202,7 @@ def validate():
     if "viewport-fit=cover" not in html:
         problems.append("viewport 缺 viewport-fit=cover")
 
-    for name, txt in [("app.js", js), ("engine.js", engine), ("data.js", data)]:
+    for name, txt in [("app.js", js), ("analytics.js", analytics), ("engine.js", engine), ("data.js", data)]:
         for pat, label in BANNED_JS:
             m = re.search(pat, txt)
             if m:
@@ -208,7 +210,7 @@ def validate():
 
     # 脚本加载顺序：data → engine → app
     order = [m.group(1) for m in re.finditer(r'<script src="([^"]+)"', html)]
-    if order != ["./assets/data.js", "./assets/engine.js", "./assets/app.js"]:
+    if order != ["./assets/analytics.js", "./assets/data.js", "./assets/engine.js", "./assets/app.js"]:
         problems.append("脚本引用顺序不对：%s" % order)
 
     # 引用的资源都存在
@@ -240,7 +242,7 @@ def validate():
     # 语法检查（有 node 才做）
     node = shutil.which("node")
     if node:
-        for name in ("data.js", "engine.js", "app.js"):
+        for name in ("data.js", "engine.js", "app.js", "analytics.js"):
             p = os.path.join(DIST, "assets", name)
             r = subprocess.run([node, "--check", p], capture_output=True, text=True)
             if r.returncode != 0:

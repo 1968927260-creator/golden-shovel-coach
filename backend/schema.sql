@@ -113,3 +113,15 @@ CREATE INDEX IF NOT EXISTS idx_traits_season ON traits (season_id);
 CREATE INDEX IF NOT EXISTS idx_comps_season  ON comps (season_id);
 CREATE INDEX IF NOT EXISTS idx_comps_rank    ON comps (season_id, avg_placement);
 CREATE INDEX IF NOT EXISTS idx_comps_mode    ON comps (season_id, mode);
+
+-- 埋点事件：前端 /api/track 批量写入，按 (name, created_at) 聚合做漏斗
+CREATE TABLE IF NOT EXISTS events (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    name       TEXT NOT NULL,
+    session_id TEXT,
+    props_json TEXT,
+    source     TEXT DEFAULT 'web'
+);
+
+CREATE INDEX IF NOT EXISTS idx_events_name_time ON events (name, created_at);

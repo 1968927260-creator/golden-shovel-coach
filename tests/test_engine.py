@@ -89,12 +89,15 @@ class ScoreVerifyTest(unittest.TestCase):
         self.assertGreater(high["score"], low["score"])
         self.assertEqual(high["missing_units"], [])
 
-    def test_verify_blocks_over_cap(self):
+    def test_verify_warns_over_cap_but_keeps_comp(self):
+        """摆盘不限制人口：超出等级上限只提示，不否决阵容（见 verify.py 规则 1）。"""
         many = [{"name": "杂兵", "star": 1, "items": []} for _ in range(9)]
         s = score.score_comp(board(many, level=6), COMP, CTX)
         v = verify.verify(board(many, level=6), COMP, CTX, s)
-        self.assertEqual(v["status"], "fail")
-        self.assertTrue(v["filtered"])
+        self.assertEqual(v["status"], "warn")
+        self.assertFalse(v["filtered"])
+        cap_check = [c for c in v["checks"] if c["name"] == "上阵人数"][0]
+        self.assertEqual(cap_check["status"], "warn")
 
     def test_verify_flags_high_cost_core_at_low_level(self):
         comp = dict(COMP, core_units=[{"name": "法师", "star": 2, "items": []}])

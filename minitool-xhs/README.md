@@ -89,3 +89,12 @@ Slogan 建议：`拖棋子摆阵容，一键看差哪张卡`
 所以 `matches[i]` 上没有 `board / core_units / items`。小工具版在 `applyMatch` 里
 按 `comp_id` 回退到 `season.comps` 取原始阵容，不影响功能；
 如果以后要统一，应该把 `return { ... matches: chosen }` 改成 `matches: enriched`。
+
+## V1.1 新增（需重新上传小工具）
+
+- **战绩分享卡**：推荐浮层底部「生成本局战绩卡」，Canvas 画 1080×1440 PNG（六边形棋盘 + 头像 + 星级 + 激活羁绊 + 运营建议 + 推荐阵容），截图即可发笔记；示例图在 `screenshots/战绩卡-示例.jpg`。
+- **埋点**（离线）：`src/analytics.js` 把 `app_open / recommend_click / apply_comp / equip_item / augment_pick / share_card` 存进 localStorage 环形缓冲，事件名与 Web 端一致；调试环境用 `window.Track.dump()` / `Track.summary()` 取出。
+- **引擎返回修正**：`recommend()` 的 `matches` 现在带 `board/core_units/items`（此前拿到的是未 enrich 的 `chosen`，一键摆盘会空棋盘）。
+- 真实浏览器冒烟：`tools/minitool_smoke.html`（12 项断言），跑法见仓库根 README。
+
+重新打包：`python3 scripts/build_xhs_minitool.py`（图标已缓存时加 `--no-icons`）。

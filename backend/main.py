@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -35,6 +35,7 @@ TIER_SQL = "CASE tier WHEN 'S' THEN 0 WHEN 'A' THEN 1 WHEN 'B' THEN 2 WHEN 'C' T
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    db.init_db()          # 幂等建表，老库升级后自动补出 events 等新表
     with db.session() as conn:
         n = conn.execute("SELECT COUNT(*) AS n FROM comps").fetchone()["n"]
     if n == 0:
@@ -263,7 +264,73 @@ def recommend(board: models.BoardState):
              db.dump_json(board.model_dump()),
              db.dump_json({"matches": [m["name"] for m in result["matches"]]})),
         )
+        # 服务端埋点：推荐请求本身就是最关键的漏斗入口，不依赖客户端上报
+        top = result["matches"][0] if result.get("matches") else None
+        _write_events(conn, [{
+            "name": "recommend_served",
+            "props": {"season": board.season, "mode": board.mode,
+                      "units": len(board.units), "level": board.level,
+                      "top_comp": top["name"] if top else None,
+                      "top_score": round(top["score"], 1) if top else None,
+                      "matches": len(result.get("matches") or [])},
+            "session_id": None,
+            "source": "server",
+        }])
     return result
+
+
+# ---------- 埋点 ----------
+
+EVENT_NAMES = {
+    "app_open",          # 页面打开
+    "board_change",      # 摆盘/增删单位
+    "recommend_click",   # 点了"推荐"
+    "apply_comp",        # 采纳某套阵容（一键摆盘）
+    "equip_item",        # 给单位装装备
+    "augment_pick",      # 选择海克斯
+    "recognize_upload",  # 上传截图识别
+    "share_card",        # 生成战绩分享卡
+}
+
+
+def _write_events(conn, rows: list[dict]) -> int:
+    now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    conn.executemany(
+        "INSERT INTO events (created_at,name,session_id,props_json,source) VALUES (?,?,?,?,?)",
+        [(now, r["name"], r.get("session_id"), db.dump_json(r.get("props") or {}), r.get("source", "web"))
+         for r in rows],
+    )
+    return len(rows)
+
+
+@app.post("/api/track")
+def track(batch: models.TrackBatch):
+    """客户端埋点入口。白名单外的名字只记不报错，方便先埋点后治理。"""
+    events = batch.events
+    if not events:
+        return {"ok": True, "accepted": 0}
+    rows = [{"name": e.name, "props": e.props, "session_id": batch.session_id,
+             "source": batch.source} for e in events]
+    with db.session() as conn:
+        accepted = _write_events(conn, rows)
+    return {"ok": True, "accepted": accepted,
+            "unknown": sorted({e.name for e in events if e.name not in EVENT_NAMES})}
+
+
+@app.get("/api/stats/events")
+def stats_events(days: int = Query(7, ge=1, le=90)):
+    """近 N 天的埋点聚合：每个事件的出现次数、独立会话数、最近一次时间。"""
+    since = (datetime.now(timezone.utc).astimezone() - timedelta(days=days)).isoformat(timespec="seconds")
+    with db.session() as conn:
+        rows = conn.execute(
+            """SELECT name, COUNT(*) AS n, COUNT(DISTINCT session_id) AS sessions, MAX(created_at) AS last_at
+               FROM events WHERE created_at >= ? GROUP BY name ORDER BY n DESC""",
+            (since,),
+        ).fetchall()
+        total = conn.execute("SELECT COUNT(*) AS n FROM events WHERE created_at >= ?", (since,)).fetchone()["n"]
+    return {"days": days, "since": since, "total": total,
+            "events": [{"name": r["name"], "count": r["n"], "sessions": r["sessions"], "last_at": r["last_at"]}
+                       for r in rows]}
 
 
 # ---------- 截图识别 ----------

@@ -702,6 +702,7 @@ function equipTo(target, name) {
       if (at >= 0) state.owned.splice(at, 1);
       state.selected = { area: target.kind === "slot" ? "slots" : "bench", index: target.index };
       renderAll(); save();
+      trackEvent("equip_item", { unit: unit.name, item: made.name, kind: "combine" });
       toast(`${existing} + ${name} → ${made.name}`);
       return;
     }
@@ -1155,6 +1156,8 @@ async function recognizeFile(file) {
       $("rec-status").innerHTML = `<span style="color:var(--warn)">识别后端不可用：${esc(r.engine)}</span>`;
       return;
     }
+    trackEvent("recognize_upload", { state: r.state, units: got.length,
+                                     confidence: Number(r.confidence || 0).toFixed(2) });
     if (!got.length) {
       $("rec-status").innerHTML = `<span style="color:var(--warn)">没有识别到弈子，换一张完整对局截图试试</span>`;
       return;
@@ -1185,6 +1188,8 @@ async function runRecommend() {
   };
   $("rec-body").className = "";
   $("rec-body").innerHTML = '<div class="muted">计算中…</div>';
+  trackEvent("recommend_click", { units: body.units.length, level: body.level,
+                                  augments: (body.augments || []).length, owned: (body.owned_items || []).length });
   try {
     const r = await api("/api/recommend", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
@@ -1339,6 +1344,7 @@ function pickOnBoard(units, cap) {
 }
 
 function applyComp(comp) {
+  trackEvent("apply_comp", { comp: comp.name, tier: comp.tier || "", size: (comp.board || []).length });
   state.slots = new Array(HEX_COUNT).fill(null);
   state.bench = new Array(BENCH_SIZE).fill(null);
   const units = (comp.board || []).filter((u) => state.unitsByName.has(u.name));
@@ -1480,3 +1486,4 @@ async function doRefresh() {
 }
 
 init();
+trackEvent("app_open", { w: window.innerWidth, wf: window.innerWidth < 720 ? "mobile" : "desktop" });

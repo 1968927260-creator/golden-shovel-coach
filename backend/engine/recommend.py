@@ -63,7 +63,8 @@ def recommend(board: dict, comps: list[dict], ctx: dict, top_n: int = TOP_N) -> 
         return dict(m, core_units=c.get("core_units", []), items=c.get("items", {}),
                     traits=c.get("traits", []), board=c.get("board", []))
 
-    advice_out = advice.build_advice(board, [_enrich(m) for m in chosen], ctx)
+    enriched = [_enrich(m) for m in chosen]
+    advice_out = advice.build_advice(board, enriched, ctx)
 
     notes = []
     if rejected:
@@ -74,7 +75,7 @@ def recommend(board: dict, comps: list[dict], ctx: dict, top_n: int = TOP_N) -> 
     rejected.sort(key=lambda r: r["comp_id"])      # 只展示前 5 条，按 id 定序避免并列时的顺序漂移
     return {
         "current_traits": current_traits(board, ctx),
-        "matches": chosen,
+        "matches": enriched,
         "advice": advice_out,
         "notes": notes,
         "rejected": rejected[:5],

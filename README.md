@@ -24,6 +24,55 @@
 
 ---
 
+## 这一版补的三件事（工程化）
+
+### 1. 战绩分享卡（Canvas，离线也能出图）
+
+小工具沙盒禁网络、禁 `a[download]`，唯一能"凭空造图"的路径是 Canvas 2D。推荐浮层里点「生成本局战绩卡」，就用 `canvas` 画出 **1080×1440（3:4）** 的竖版卡：六边形棋盘 + 弈子头像 + 星级 + 激活羁绊 + 运营建议 + 推荐阵容与匹配度，截图即可发笔记。
+
+![战绩卡示例](screenshots/战绩卡-示例.jpg)
+
+实现要点（坑都在注释里）：所有头像先 `Promise.all` 加载完再画，单张 `onerror` 给占位不阻塞整张卡，长文本按 `measureText()` 手动折行，`ctx.save()/restore()` 包住 `clip()`。
+
+### 2. 埋点：一条主链路的漏斗，跨端同名
+
+```
+app_open → recommend_click → recommend_served（服务端）→ apply_comp → share_card
+```
+
+| 位置 | 文件 | 说明 |
+| --- | --- | --- |
+| 写入 | `POST /api/track` | 批量 ≤200 条，`events` 表（`name / session_id / props_json / source`） |
+| 读取 | `GET /api/stats/events?days=7` | 事件名 × 次数 × 独立会话 × 最近时间 |
+| Web SDK | `frontend/analytics.js` | 满 20 条或静默 2 秒批量发；`pagehide` 用 `sendBeacon` 兜底；全链路 try/catch |
+| 小工具 SDK | `minitool-xhs/src/analytics.js` | 离线沙箱没有网络，只做本地环形缓冲（`Track.dump()` / `Track.summary()`），事件名与 Web 完全一致 |
+| 服务端 | `/api/recommend` 内部 | 每次推荐写一条 `recommend_served`，作为客户端埋点的对账基准 |
+
+`session_id` 存 `sessionStorage`，用来区分「多少人用了」和「用了多少次」。
+
+### 3. 测试与 CI：把历史 bug 钉死
+
+| 测试 | 覆盖 | 结果 |
+| --- | --- | --- |
+| `tests/test_engine.py` | 引擎/评分/核验/规则单元测试 | 10 项通过 |
+| `tests/test_recommend_contract.py` | 真实 S19 数据：`matches` 必须带 `board/core_units/items`、同名弈子不叠加羁绊、结果确定性 | 3 项通过 |
+| `tests/engine_contract.test.js` | 同一组断言在 JS 引擎上跑一遍 | 4 项通过 |
+| `tests/parity_check.js` | 5 个局面 × 17 套阵容，Python 与 JS 逐字段对拍 | 完全一致 |
+| `tests/miniprogram_pages.test.js` / `xhs_miniprogram_pages.test.js` / `xhs_widget.test.js` | 三套页面逻辑（含拖拽、推荐浮层、一键摆盘） | 137 / 137 / 8 项通过 |
+| `tools/minitool_smoke.html` | 真实浏览器点一遍小工具：无 JS 报错、无横向溢出、卡片确实是 1080×1440 PNG、埋点落地 | 12 项通过 |
+
+```bash
+python3 -m unittest discover -s tests -v      # Python：13 项
+node tests/engine_contract.test.js            # JS 引擎契约
+node tests/parity_check.js /tmp/parity_py.json  # 双端对拍（先生成 python 基准）
+```
+
+`.github/workflows/ci.yml` 在每次 push 跑上面全部；`LICENSE` 为 MIT。
+
+产品视角的三个技能笔记（埋点 / Canvas / 共享平台，含踩坑清单和五端能力差异表）在 `docs/产品技能笔记-埋点-画布-共享平台.md`。
+
+---
+
 ## 快速开始
 
 ```bash
