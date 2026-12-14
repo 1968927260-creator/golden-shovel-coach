@@ -810,9 +810,18 @@
       if (q && a.name.indexOf(q) < 0) return false;
       return true;
     });
+    // 和微信版一致：按与当前阵容的契合度排序，契合的打个标
+    var fit = {};
+    try {
+      list.forEach(function (a) { fit[a.name] = Engine.augmentFit ? Engine.augmentFit(a.name, boardPayload()) : 0; });
+      list.sort(function (x, y) { return (fit[y.name] || 0) - (fit[x.name] || 0) || (x.name < y.name ? -1 : 1); });
+    } catch (e) { fit = {}; }
+
     var html = '<input id="aug-q" class="search" type="search" placeholder="搜海克斯名" value="' + esc(q) + '"><div class="grid-chips">';
     list.slice(0, 60).forEach(function (a) {
+      var f = fit[a.name] || 0;
       html += '<button type="button" class="ico-chip' + (state.augments[state.augSlot] === a.name ? ' on' : '') + '" data-augpick="' + esc(a.name) + '">' +
+        (f >= 3 ? '<em class="fit">契合</em>' : '') +
         esc(a.name) + ' <em>' + tierLabel(a.tier) + '</em></button>';
     });
     html += '</div>';

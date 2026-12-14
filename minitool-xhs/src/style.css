@@ -432,6 +432,10 @@ button:active { transform: scale(.97); }
 .ico-chip img { width: 20px; height: 20px; object-fit: contain; }
 .ico-chip.on { border-color: var(--gold); background: #1c1710; color: var(--gold); }
 .ico-chip em { font-style: normal; color: var(--muted); font-size: 10px; }
+.ico-chip em.fit {
+  color: #0b0e14; background: var(--gold);
+  border-radius: 4px; padding: 0 3px; font-size: 9px; font-weight: 600;
+}
 
 /* 成装网格：图标 + 名字 + 配方 */
 .item-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
