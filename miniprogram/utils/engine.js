@@ -28,7 +28,7 @@ const WEIGHTS = {
   core_units: 0.28,
   trait_fit: 0.22,
   item_reuse: 0.16,
-  strength: 0.16,
+  strength: 0.20,
   augment_fit: 0.08,
   level_fit: 0.06,
   pivot: -0.12,
@@ -234,9 +234,24 @@ function augmentScore(board, comp) {
   return { score: Math.round(Math.min(1.0, 0.5 + 0.5 * (hits.length / augs.length)) * 1000) / 1000, hits: hits };
 }
 
-function strengthNorm(avg) {
-  if (avg === null || avg === undefined) return 0.5;
-  return Math.max(0, Math.min(1, 1 - (avg - 2.0) / 3.0));
+// 梯队粗档 -> 强度基分（与 backend/engine/score.py 的 GRADE_SCORE 必须一致）
+const GRADE_SCORE = { S: 1.0, A: 0.82, B: 0.62, C: 0.45, D: 0.35 };
+
+function strengthNorm(comp) {
+  const grade = String((comp && (comp.tier || comp.grade)) || '').trim().toUpperCase().charAt(0);
+  let base = Object.prototype.hasOwnProperty.call(GRADE_SCORE, grade) ? GRADE_SCORE[grade] : 0.6;
+  const parts = [];
+  const avg = comp ? comp.avg_placement : null;
+  if (avg !== null && avg !== undefined) parts.push(Math.max(0, Math.min(1, 1 - (avg - 3.8) / 1.2)));
+  const top4 = comp ? comp.top4_rate : null;
+  if (top4 !== null && top4 !== undefined) parts.push(Math.max(0, Math.min(1, (top4 - 0.45) / 0.15)));
+  const win = comp ? comp.win_rate : null;
+  if (win !== null && win !== undefined) parts.push(Math.max(0, Math.min(1, (win - 0.06) / 0.16)));
+  if (parts.length) {
+    const metric = parts.reduce(function (a, b) { return a + b; }, 0) / parts.length;
+    base = 0.55 * base + 0.45 * metric;
+  }
+  return Math.max(0, Math.min(1, base));
 }
 
 function round3(v) {
@@ -301,7 +316,7 @@ function scoreComp(board, comp) {
     core_units: round3(coreRatio),
     trait_fit: round3(traitScore),
     item_reuse: round3(itemScore),
-    strength: round3(strengthNorm(comp.avg_placement)),
+    strength: round3(strengthNorm(comp)),
     augment_fit: aug.score,
     level_fit: round3(levelScore),
     pivot: round3(1 - Math.min(1, pivotCost / 40.0)),
@@ -619,11 +634,21 @@ function recommend(board, topN) {
 
   const enriched = chosen.map(function (m) {
     const c = compsById[m.comp_id] || {};
+    const t = tierOf(c);
     return Object.assign({}, m, {
       core_units: c.core_units || [],
       items: c.items || {},
       traits: c.traits || [],
       board: c.board || [],
+      tier_label: t.label,
+      tier_cls: t.cls,
+      grade: c.grade || '',
+      rank: c.rank || null,
+      trend: c.trend || 'keep',
+      avg_placement: c.avg_placement,
+      top4_rate: c.top4_rate,
+      win_rate: c.win_rate,
+      sample_size: c.sample_size,
     });
   });
   const adviceOut = buildAdvice(board, enriched);
@@ -839,8 +864,31 @@ function augmentFit(name, board) {
   return score;
 }
 
+function tierlist(limit) {
+  const list = season.comps.slice();
+  list.sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+  const meta = season.meta || {};
+  return {
+    updatedAt: meta.rankUpdatedAt || '',
+    date: meta.rankDate || '',
+    diff: meta.rankDiff || {},
+    comps: limit ? list.slice(0, limit) : list,
+  };
+}
+
+function trendOf(comp) {
+  const t = (comp && comp.trend) || 'keep';
+  return {
+    up: { arrow: '↑', cls: 'up', text: '上升' },
+    down: { arrow: '↓', cls: 'down', text: '下降' },
+    new: { arrow: '★', cls: 'new', text: '新上榜' },
+  }[t] || { arrow: '', cls: '', text: '持平' };
+}
+
 module.exports = {
   season: season,
+  tierlist: tierlist,
+  trendOf: trendOf,
   unitsByName: unitsByName,
   traitsByName: traitsByName,
   itemsByName: itemsByName,

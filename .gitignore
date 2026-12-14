@@ -23,6 +23,9 @@ draft/
 .vscode/
 *.swp
 
+# 预览页由 preview/build_preview.js 生成（可重建）
+preview/app-preview.html
+
 # 小工具构建产物与图标缓存（可重建）
 minitool-xhs/dist/
 minitool-xhs/.cache-icons/

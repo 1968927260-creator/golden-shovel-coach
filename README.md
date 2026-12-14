@@ -132,6 +132,23 @@ python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
 
 抓取遵守 `robots.txt`，只访问白名单页面，请求带明确 UA、固定超时、结果本地缓存，不做批量爬取，也不复刻正文。
 
+### 榜单日日更新
+
+版本一动，强度榜就会变。`scripts/refresh_tierlist.py` 是每天的入口，一条命令把「抓榜 → 入库 → 快照 → 差分 → 导出 → 打包」全做完：
+
+```bash
+python3 scripts/refresh_tierlist.py          # 抓取 + 导出 + 重打包最小工具
+python3 scripts/refresh_tierlist.py --no-build   # 只更新数据
+python3 scripts/refresh_tierlist.py --offline    # 用本地缓存（断网/调试）
+```
+
+- **快照**：`data/tierlist/S19/latest.json` + `history/YYYY-MM-DD.json`，记录每套的名次、名次变化、统计值与变化摘要。
+- **差分**：对前一天算 `rank / prevRank / rankDelta / trend(up|down|new|keep) / avgDelta`，并汇总「新上榜 / 掉榜 / 前三换位 / 升几降几」。是否值得提审看 `meta.diff.significant`。
+- **同步推荐**：`season.js` 里每套补 `rank`，引擎强度分从「只看梯队」改成 `0.55*梯队 + 0.45*统计均值`（均名、前四率、登顶率，按偏离度打分），权重提到 `WEIGHTS.strength = 0.20`。所以榜单变了，「今日最强」推荐跟着变，但排序仍以玩家棋盘实况为主（这是个人工智能的影子都没有的确定性规则）。
+- **失败不降级**：抓不到就保留旧快照、退出码 2，不写半截数据、不用示例数据冒充真实榜单。
+- **自动跑**：macOS 用 `scripts/install_daily_job.sh` 装 launchd 任务（每天 08:30）；云端用 `.github/workflows/tierlist.yml` 的定时 job（同样 08:30，顺手 commit 快照并上传 zip 产物）。
+- **日更 ≠ 日发版**：小红书每次提审都要排队，脚本只准备「待发布」的包，`significant` 为真再人工提审；线上版本不会随抓取自动变。
+
 ---
 
 ## 赛季 / 模式

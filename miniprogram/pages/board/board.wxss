@@ -67,11 +67,11 @@ page {
     height: 15rpx;
 }
 
-/* ---------- 右下角垃圾桶（拖动棋盘棋子时露出） ---------- */
+/* ---------- 左下角垃圾桶（拖动棋盘棋子时露出） ---------- */
 
 .trash {
     position: absolute;
-    right: 6rpx;
+    left: 6rpx;
     bottom: 4rpx;
     z-index: 40;
     width: 88rpx;
@@ -422,7 +422,7 @@ page {
 }
 
 .item-tile {
-    width: 20%;
+    width: 14.2857%;
     padding: 0 5rpx;
     margin-bottom: 12rpx;
     text-align: center;
@@ -431,7 +431,7 @@ page {
 .item-tile-ic {
     position: relative;
     width: 100%;
-    height: 80rpx;
+    height: 88rpx;
     border-radius: 10rpx;
     background: #1b222c;
     border: 1rpx solid #2a3342;

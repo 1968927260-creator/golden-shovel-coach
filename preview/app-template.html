@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阵容个性化推荐 · 小程序预览</title>
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#0b0e14; --card:#151a23; --line:#2a3342; --panel:#121821;
+    --text:#e8edf5; --muted:#8d9bb0; --dim:#6b7889; --gold:#f0c05a;
+  }
+  html,body{ margin:0; padding:0; background:#070a0f; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+  .stage{ display:flex; gap:36px; align-items:flex-start; justify-content:center;
+    padding:34px 20px 60px; flex-wrap:wrap; }
+
+  /* 左侧说明 */
+  .intro{ width:300px; padding-top:8px; }
+  .intro h1{ font-size:22px; margin:0 0 8px; letter-spacing:.5px; }
+  .intro .en{ font-size:12px; color:var(--gold); letter-spacing:2px; margin-bottom:18px; }
+  .intro p{ font-size:13px; color:var(--muted); line-height:1.8; margin:0 0 18px; }
+  .tabs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+  .tab{ appearance:none; border:1px solid var(--line); background:#131922; color:var(--muted);
+    padding:12px 8px; border-radius:12px; font-size:13px; cursor:pointer; transition:.18s; text-align:center; }
+  .tab:hover{ border-color:#3a475b; color:var(--text); }
+  .tab.on{ background:rgba(240,192,90,.14); border-color:var(--gold); color:var(--gold); font-weight:600; }
+  .legend{ font-size:11.5px; color:var(--dim); line-height:1.9; border-top:1px solid var(--line); padding-top:14px; }
+  .legend b{ color:var(--muted); }
+  .legend .sw{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+
+  /* 手机外壳 */
+  .phone{ width:375px; height:760px; background:var(--bg); border:1px solid #2a3342; border-radius:34px;
+    box-shadow:0 24px 70px rgba(0,0,0,.7), 0 0 0 7px #10151d; overflow:hidden; display:flex; flex-direction:column; }
+  .statusbar{ height:26px; flex:none; display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px; font-size:11px; color:#cdd6e2; background:var(--bg); }
+  .statusbar .r{ display:flex; gap:5px; align-items:center; }
+  .bat{ width:20px; height:10px; border:1px solid #cdd6e2; border-radius:2px; position:relative; }
+  .bat:after{ content:""; position:absolute; right:-3px; top:2px; width:2px; height:4px; background:#cdd6e2; border-radius:0 2px 2px 0; }
+  .bat i{ position:absolute; left:1px; top:1px; bottom:1px; width:70%; background:#cdd6e2; border-radius:1px; }
+  .navbar{ height:42px; flex:none; display:flex; align-items:center; justify-content:center; position:relative;
+    background:#0d1119; border-bottom:1px solid #1a212c; font-size:15px; font-weight:600; }
+  .navbar .back{ position:absolute; left:14px; color:var(--muted); font-size:19px; }
+  .screen{ flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding:10px 12px 26px; }
+  .screen::-webkit-scrollbar{ width:0; }
+  .screen.board{ padding:8px 12px 0; display:flex; flex-direction:column; }
+  .hidden{ display:none !important; }
+
+  /* ---------- 通用 ---------- */
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:11px; padding:11px; margin-bottom:9px; }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; }
+  .card-title{ font-size:14px; font-weight:600; }
+  .muted{ color:var(--muted); font-size:12px; }
+  .tiny{ font-size:10.5px; color:var(--muted); }
+  .dim{ color:var(--dim); }
+  .grow{ flex:1; min-width:0; }
+  .row{ display:flex; align-items:center; gap:6px; }
+  .between{ display:flex; align-items:center; justify-content:space-between; }
+  .wrap{ display:flex; flex-wrap:wrap; gap:5px; }
+  .ellipsis{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .section-title{ font-size:11px; color:var(--muted); margin:10px 0 6px; letter-spacing:.5px; }
+  .divider{ height:1px; background:var(--line); margin:8px 0; }
+
+  .tier{ display:inline-flex; align-items:center; justify-content:center; min-width:29px; height:22px;
+    padding:0 4px; border-radius:5px; font-size:10px; font-weight:800; color:#24080a; flex:none; background:#8f9bb3; }
+  .tier.t0{ background:#ff5a5f; } .tier.t05{ background:#ff8a4c; }
+  .tier.t1{ background:#ffc857; color:#2a1c05; } .tier.t15{ background:#6fb7ff; color:#06192a; }
+  .badge{ display:inline-flex; align-items:center; padding:1px 6px; border-radius:4px; font-size:10px;
+    border:1px solid var(--line); color:var(--muted); flex:none; }
+  .badge.pass{ border-color:rgba(91,214,160,.45); color:#5bd6a0; }
+  .badge.warn{ border-color:rgba(240,192,90,.45); color:var(--gold); }
+  .badge.err{ border-color:rgba(255,107,107,.45); color:#ff6b6b; }
+
+  .chip{ padding:4px 9px; border-radius:999px; background:#1b222c; border:1px solid var(--line);
+    color:#b9c4d4; font-size:11.5px; }
+  .chip.on{ background:rgba(240,192,90,.16); border-color:var(--gold); color:var(--gold); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; padding:8px 13px; border-radius:8px;
+    border:1px solid var(--line); background:#1b222c; color:var(--text); font-size:13px; }
+  .btn.primary{ background:linear-gradient(180deg,#f6d27a,#e0a93c); border-color:var(--gold); color:#2a1c05; font-weight:700; }
+  .btn.block{ width:100%; }
+  .input{ background:#1b222c; border:1px solid var(--line); border-radius:7px; padding:6px 9px;
+    color:var(--text); font-size:12px; min-height:30px; }
+
+  /* 头像（图标失败露首字） */
+  .av{ position:relative; border-radius:6px; overflow:hidden; background:#1b222c; flex:none; }
+  .av .ph, .ic .ph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#6b7889; font-size:12px; font-weight:600; }
+  .av img, .ic img{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
+  .ic{ position:relative; border-radius:5px; overflow:hidden; background:#232c3b; flex:none; }
+  .c1{border:1px solid #6b7889}.c2{border:1px solid #63c8a1}.c3{border:1px solid #6fb7ff}
+  .c4{border:1px solid #c084fc}.c5{border:1px solid #f0c05a}
+  .c7{border:1px solid #ffd76a; box-shadow:0 0 0 1px rgba(192,132,252,.5),0 0 7px rgba(192,132,252,.55);}
+  .stars{ font-size:10px; color:var(--gold); letter-spacing:-1px; }
+
+  /* ---------- 首页 ---------- */
+  .hero{ padding:4px 2px 13px; }
+  .hero-title{ font-size:23px; font-weight:800; letter-spacing:.5px; }
+  .hero-sub{ color:var(--muted); font-size:12px; margin-top:4px; }
+  .hero-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .sort-row{ margin-top:8px; }
+  .tier-legend{ margin-top:5px; color:var(--dim); font-size:10px; }
+  .comp-card{ background:var(--card); border:1px solid var(--line); border-radius:11px; padding:10px 11px 7px; margin-bottom:7px; }
+  .comp-row{ display:flex; align-items:center; gap:7px; }
+  .comp-name{ font-size:14.5px; font-weight:600; margin-bottom:2px; }
+  .metric{ width:44px; text-align:right; flex:none; }
+  .metric-v{ font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .metric-l{ font-size:9.5px; color:var(--dim); margin-top:1px; }
+  .comp-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:5px; border-top:1px solid #232c3b; }
+  .link{ color:#6fb7ff; }
+  .foot-note{ margin-top:13px; color:var(--dim); font-size:10px; line-height:1.7; }
+  .foot-note div+div{ margin-top:3px; }
+
+  /* ---------- 棋盘（尖顶六边形蜂窝） ---------- */
+  .hexboard{ display:flex; flex-direction:column; align-items:center; padding:1px 0; }
+  .hexrow{ display:flex; justify-content:center; transform:translateX(-11px); margin-top:-12px; }
+  .hexrow.first{ margin-top:0; }
+  .hexrow.odd{ transform:translateX(12px); }
+  .hex{ position:relative; flex:none; width:45px; height:52px; margin:0 1px; }
+  .hex-bg,.hex-fill{ position:absolute; border-radius:7px;
+    -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+  .hex-bg{ inset:0; background:#2a3342; }
+  .hex-fill{ top:1px; right:1px; bottom:1px; left:1px; background:#1a2130; }
+  .hex.filled .hex-bg{ background:#3d4d66; }
+  .hex.filled .hex-fill{ background:#232c3b; }
+  .hex-face{ position:absolute; z-index:1; top:9px; left:50%; margin-left:-15.5px; width:31px; height:31px;
+    border-radius:6px; overflow:hidden; background:#1b222c; }
+  .hex-face img{ width:100%; height:100%; display:block; object-fit:cover; }
+  .hex-dots{ position:absolute; z-index:3; left:0; right:0; top:4px; display:flex; align-items:center; justify-content:center; }
+  .hex-dot{ width:3.5px; height:3.5px; margin:0 .5px; border-radius:50%; background:#f0c05a; box-shadow:0 0 2px rgba(240,192,90,.8); }
+  .hex-items{ position:absolute; z-index:2; bottom:7.5px; left:0; right:0; display:flex; justify-content:center; }
+  .hex-item{ width:7.5px; height:7.5px; margin:0 .5px; border-radius:1.5px; background:#2a3342; overflow:hidden; }
+  .hex-item img{ width:100%; height:100%; display:block; object-fit:cover; }
+  .hex-item .ph{ font-size:5px; }
+
+  /* 详情棋盘放在 card 里 */
+  .board-in-card{ background:radial-gradient(120% 80% at 50% 0%,#161f2c 0%,#10151d 70%);
+    border:1px solid #232c3b; border-radius:11px; padding:2px 0 4px; }
+
+  /* ---------- 阵容详情 ---------- */
+  .stat-grid{ display:flex; margin-top:10px; }
+  .stat{ flex:1; text-align:center; }
+  .stat-v{ font-size:15px; font-variant-numeric:tabular-nums; }
+  .stat-l{ font-size:9.5px; color:var(--dim); margin-top:2px; }
+  .note{ margin-top:9px; color:var(--muted); line-height:1.6; font-size:10px; }
+  .core-item{ display:flex; align-items:center; gap:9px; padding:7px 0; border-bottom:1px solid #1f2733; }
+  .core-item:last-child{ border-bottom:0; }
+  .core-av{ width:42px; height:42px; }
+  .core-name{ font-size:13px; font-weight:600; }
+  .item-row{ display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; }
+  .item-pill{ display:inline-flex; align-items:center; gap:3px; background:#1b222c; border:1px solid var(--line); border-radius:6px; padding:2px 5px 2px 2px; }
+  .item-ic{ width:16px; height:16px; }
+  .item-ic .ph{ font-size:7px; }
+  .item-name{ font-size:9.5px; color:#b9c4d4; }
+  .trait-grid{ display:flex; flex-wrap:wrap; gap:8px 0; }
+  .trait-cell{ width:20%; text-align:center; opacity:.5; }
+  .trait-cell.on{ opacity:1; }
+  .trait-badge{ position:relative; width:37px; height:37px; margin:0 auto; border-radius:7px; background:#1b222c; border:1px solid var(--line); }
+  .trait-cell.on .trait-badge{ border-color:var(--gold); box-shadow:0 0 6px rgba(240,192,90,.3); }
+  .trait-badge .ic{ position:absolute; inset:0; border-radius:0; }
+  .trait-count{ position:absolute; right:0; bottom:0; min-width:13px; height:13px; line-height:13px; text-align:center;
+    font-size:8.5px; color:#0b0e14; background:#8d9bb0; border-radius:4px 0 0 0; }
+  .trait-cell.on .trait-count{ background:var(--gold); color:#2a1c05; }
+  .trait-name{ font-size:9.5px; margin-top:2px; }
+  .ig-unit{ font-size:11px; color:var(--muted); margin:6px 0 3px; }
+  .variant{ display:flex; gap:8px; align-items:center; font-size:11.5px; padding:4px 0; }
+
+  /* ---------- 你的阵容 ---------- */
+  .board-wrap{ flex:none; position:relative; margin:0 -4px; padding:6px 0 4px;
+    background:radial-gradient(120% 80% at 50% 0%,#1a2433 0%,#10151d 70%);
+    border:1px solid #232c3b; border-radius:11px; box-shadow:inset 0 0 20px rgba(0,0,0,.45); }
+  .trash{ position:absolute; left:4px; bottom:3px; z-index:40; width:44px; height:44px; border-radius:50%;
+    background:rgba(18,24,33,.94); border:1px dashed rgba(255,107,107,.55); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.55); opacity:0; transition:.2s; }
+  .trash.show{ opacity:1; }
+  .trash-bin{ position:relative; width:20px; height:23px; }
+  .trash-handle{ position:absolute; top:0; left:50%; margin-left:-4.5px; width:9px; height:2px; border-radius:1px 1px 0 0; background:#ff8f8f; }
+  .trash-lid{ position:absolute; top:2.5px; left:0; right:0; height:2px; border-radius:1px; background:#ff8f8f; }
+  .trash-can{ position:absolute; top:6.5px; left:1.5px; right:1.5px; bottom:0; border:2px solid #ff8f8f; border-top:0; border-radius:0 0 4px 4px; }
+  .board-tip{ flex:none; display:flex; align-items:center; justify-content:space-between; padding:2px 1px 0; min-height:20px; }
+  .board-tip .tip-text{ flex:1; font-size:9px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .clear-btn{ flex:none; margin-left:6px; padding:1px 8px; border-radius:999px; border:1px solid rgba(255,107,107,.4); color:#ff8f8f; font-size:9.5px; }
+  .trait-strip-wrap{ flex:none; margin-top:4px; }
+  .trait-strip{ display:flex; gap:4px; overflow-x:auto; margin-top:2px; padding-bottom:3px; }
+  .trait-strip::-webkit-scrollbar{ height:0; }
+  .trait-pill{ flex:none; display:inline-flex; align-items:center; padding:2px 7px 2px 2px; border-radius:999px;
+    background:#1b222c; border:1px solid var(--line); opacity:.6; }
+  .trait-pill.on{ opacity:1; border-color:rgba(240,192,90,.55); background:rgba(240,192,90,.1); }
+  .trait-ic{ position:relative; width:19px; height:19px; margin-right:4px; border-radius:4px; background:#232c3b; }
+  .trait-ic .ph{ font-size:8px; }
+  .trait-label{ font-size:10.5px; color:#b9c4d4; }
+  .trait-pill.on .trait-label{ color:var(--gold); }
+  .panel{ flex:1; min-height:0; display:flex; flex-direction:column; margin-top:4px; background:var(--panel);
+    border:1px solid var(--line); border-bottom:0; border-radius:11px 11px 0 0; padding:6px 8px 0; }
+  .panel-head{ flex:none; display:flex; align-items:center; margin-bottom:4px; }
+  .panel-title{ font-size:13.5px; font-weight:600; }
+  .panel-body{ flex:1; min-height:0; overflow-y:auto; }
+  .panel-body::-webkit-scrollbar{ width:0; }
+  .cost-row{ display:flex; flex-wrap:wrap; margin:0 -2px; }
+  .cost-row .chip{ padding:3px 7px; margin:0 2px 3px; font-size:11px; }
+  .filter-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .hero-search{ width:100%; margin-bottom:4px; }
+  /* 每行 6 格：头像更接近正方形，图示不再被横向挤压 */
+  .unit-grid{ display:flex; flex-wrap:wrap; margin:0 -2px; padding-bottom:8px; }
+  .unit-tile{ width:16.6667%; padding:0 2px; margin-bottom:6px; text-align:center; }
+  .unit-av{ width:100%; height:52px; border-radius:6px; }
+  .unit-name{ font-size:10px; margin-top:2px; }
+  /* 装备每行 7 格：图标格接近正方形（约46×46），更还原客户端 */
+  .item-grid{ display:flex; flex-wrap:wrap; margin:0 -2px; }
+  .item-tile{ width:14.2857%; padding:0 2px; margin-bottom:6px; text-align:center; }
+  .item-tile-ic{ position:relative; width:100%; height:46px; border-radius:5px; background:#1b222c; border:1px solid var(--line); overflow:hidden; }
+  .item-tile-ic .ph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#5b6779; font-size:9px; padding:2px; }
+  .item-tile-ic img{ width:100%; height:100%; display:block; object-fit:cover; }
+  .item-tile .recipe{ font-size:8px; color:var(--dim); line-height:1.2; }
+  /* 海克斯 / 羁绊图格 */
+  .aug-grid{ display:flex; flex-wrap:wrap; margin:0 -2px; }
+  .aug-tile{ width:50%; padding:0 3px; margin-bottom:6px; display:flex; gap:5px; align-items:center; background:#1b222c; border:1px solid var(--line); border-radius:6px; padding:5px; min-height:46px; }
+  .aug-tile.silver{border-left:3px solid #b9c4d4}.aug-tile.gold{border-left:3px solid var(--gold)}.aug-tile.prismatic{border-left:3px solid #c084fc}
+  .aug-ic{ width:30px; height:30px; }
+  .aug-tile .nm{ font-size:10px; line-height:1.25; }
+  .aug-tile .tier{ font-size:8.5px; color:var(--dim); }
+  .pane-filter{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
+  .pane-filter .chip{ padding:3px 8px; font-size:10.5px; }
+  .bottom-bar{ flex:none; display:flex; align-items:center; margin:0 -12px; padding:5px 9px 6px;
+    background:rgba(11,14,20,.97); border-top:1px solid var(--line); }
+  .bar-btn{ flex:1; text-align:center; padding:6px 0; margin-right:4px; border-radius:6px; background:#1b222c; border:1px solid var(--line); color:#b9c4d4; font-size:12px; }
+  .bar-btn.on{ background:rgba(240,192,90,.16); border-color:var(--gold); color:var(--gold); }
+  .bar-cta{ flex:1.5; text-align:center; padding:6px 0; border-radius:6px; background:linear-gradient(180deg,#f6d27a,#e0a93c); color:#2a1c05; font-size:13px; font-weight:700; }
+
+  /* ---------- 推荐 ---------- */
+  .match-card{ background:var(--card); border:1px solid var(--line); border-radius:11px; padding:11px; margin-bottom:9px; }
+  .match-head{ display:flex; align-items:center; gap:7px; }
+  .match-name{ font-size:14px; font-weight:600; }
+  .match-score{ font-size:16px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .bd-list{ margin:9px 0 6px; }
+  .bd-item{ display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .bd-label{ width:58px; font-size:10px; color:var(--muted); flex:none; }
+  .bd-track{ flex:1; height:6px; background:#1b222c; border-radius:3px; overflow:hidden; }
+  .bd-fill{ height:100%; background:linear-gradient(90deg,#5bd6a0,#8fe0bd); border-radius:3px; }
+  .bd-fill.neg{ background:linear-gradient(90deg,#ff8f8f,#ff6b6b); }
+  .bd-val{ width:30px; text-align:right; font-size:10px; color:#b9c4d4; font-variant-numeric:tabular-nums; flex:none; }
+  .reasons{ padding:5px 0; }
+  .reason{ font-size:10.5px; color:#cdd6e2; line-height:1.7; }
+  .match-meta{ margin:2px 0 6px; color:var(--dim); font-size:10px; }
+  .checks .badge{ padding:2px 6px; }
+  .apply{ margin-top:9px; }
+  .advice-block{ padding:7px 0; border-bottom:1px solid #1f2733; }
+  .advice-block:last-child{ border-bottom:0; }
+  .advice-label{ font-size:12px; font-weight:600; color:var(--gold); margin-bottom:3px; }
+  .advice-value{ font-size:12px; margin-bottom:2px; }
+  .advice-line{ font-size:10.5px; color:#cdd6e2; line-height:1.7; }
+  .foot{ color:var(--dim); font-size:10px; line-height:1.7; margin:10px 2px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="intro">
+    <div class="en">WECHAT MINI PROGRAM · PREVIEW</div>
+    <h1>阵容个性化推荐</h1>
+    <p>金铲铲之战 S19 · 棱彩音乐盛典。这是当前小程序的交互预览：点击下方切换四个页面，数据与图标均来自小程序内置的真实赛季数据。</p>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-p="index">① 强度榜</button>
+      <button class="tab" data-p="comp">② 阵容详情</button>
+      <button class="tab" data-p="board">③ 你的阵容</button>
+      <button class="tab" data-p="recommend">④ 生成推荐</button>
+    </div>
+    <div class="legend">
+      <b>档位配色（数字越小越强）</b><br>
+      <span class="sw" style="background:#ff5a5f"></span>T0　
+      <span class="sw" style="background:#ff8a4c"></span>T0.5　
+      <span class="sw" style="background:#ffc857"></span>T1　
+      <span class="sw" style="background:#6fb7ff"></span>T1.5<br>
+      <b>费用边框</b>　灰/绿/蓝/紫/金，7 费为金边紫光<br>
+      <b>棋盘</b>　4 排 × 7 格尖顶六边形，与客户端同构<br>
+      <span style="font-size:10.5px">预览按 1rpx = 0.5px 等比还原；图标加载失败时显示首字，与真机一致。</span>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar">
+      <span>9:41</span>
+      <span class="r"><span>●●●</span><span>▰</span><span class="bat"><i></i></span></span>
+    </div>
+    <div class="navbar"><span class="back">‹</span><span id="navTitle">阵容个性化推荐</span></div>
+    <div class="screen" id="screen"></div>
+  </div>
+</div>
+
+<script>
+const DATA = /*__PREVIEW_DATA__*/null;
+
+/* 图标 + 首字兜底 */
+function ic(url, ch, style){
+  const cls = (style && style.cls) || '';
+  const phSize = (style && style.size) || '';
+  return '<span class="ic '+cls+'" style="'+(style&&style.box||'')+'">'+
+    '<span class="ph" style="'+phSize+'">'+ch+'</span>'+
+    '<img src="'+url+'" loading="lazy" onerror="this.style.display=\'none\'">'+
+  '</span>';
+}
+/* 棋盘头像格 */
+function face(c){
+  return '<span class="hex-face '+c.costClass+'">'+
+    '<span class="ph">'+c.initial+'</span>'+
+    '<img src="'+c.icon+'" onerror="this.style.display=\'none\'">'+
+  '</span>';
+}
+function boardHtml(rows){
+  let h = '<div class="hexboard">';
+  rows.forEach(function(row){
+    h += '<div class="hexrow '+row.cls+'">';
+    row.cells.forEach(function(c){
+      h += '<div class="hex'+(c.empty?'':' filled')+'"><div class="hex-bg"></div><div class="hex-fill"></div>';
+      if(!c.empty){
+        if(c.items && c.items.length){
+          h += '<span class="hex-items">';
+          c.items.forEach(function(it){ h += '<span class="hex-item"><span class="ph">'+it.initial+'</span><img src="'+it.icon+'" onerror="this.style.display=\'none\'"></span>'; });
+          h += '</span>';
+        }
+        h += face(c);
+        h += '<span class="hex-dots">';
+        (c.dots||[]).forEach(function(){ h += '<span class="hex-dot"></span>'; });
+        h += '</span>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- ① 强度榜 ---------- */
+function pageIndex(){
+  const d = DATA.index, m = d.meta;
+  let h = '<div class="hero"><div class="hero-title">阵容个性化推荐</div>'+
+    '<div class="hero-sub">'+m.label+' · 客户端 '+m.version+'</div><div class="hero-tags">'+
+    '<span class="badge">'+m.count.units+' 弈子</span>'+
+    '<span class="badge">'+m.count.traits+' 羁绊</span>'+
+    '<span class="badge">'+m.count.items+' 装备</span>'+
+    '<span class="badge">'+m.count.augments+' 海克斯</span></div></div>';
+
+  h += '<div class="card"><div class="between"><div><div class="card-title">强度榜</div>'+
+    '<div class="muted">'+d.statLine+'</div></div><div class="btn primary">看你的阵容 →</div></div>'+
+    '<div class="wrap sort-row">'+
+    '<span class="chip on">评级 ↑</span><span class="chip">平均排名</span><span class="chip">前四率</span>'+
+    '<span class="chip">登顶率</span><span class="chip">样本</span></div>'+
+    '<div class="tier-legend">T0 版本答案 · T0.5 强势 · T1 一线 · T1.5 可玩 · 数字越大越弱</div></div>';
+
+  d.list.forEach(function(it){
+    h += '<div class="comp-card"><div class="comp-row">'+
+      '<span class="tier '+it.tierClass+'">'+it.tier+'</span>'+
+      '<div class="grow"><div class="comp-name ellipsis">'+it.name+'</div>'+
+      '<div class="tiny ellipsis">核心：'+it.core+'</div></div>'+
+      '<div class="metric"><div class="metric-v">'+it.avg+'</div><div class="metric-l">均排</div></div>'+
+      '<div class="metric"><div class="metric-v">'+it.top4+'</div><div class="metric-l">前四</div></div>'+
+      '<div class="metric"><div class="metric-v">'+it.win+'</div><div class="metric-l">登顶</div></div>'+
+      '</div><div class="comp-foot"><span class="tiny">样本 '+it.sample+' · '+it.source+'</span><span class="tiny link">详情 ›</span></div></div>';
+  });
+
+  h += '<div class="foot-note"><div>数据口径：英雄 / 羁绊 / 装备 / 海克斯来自国服官方 CDN（'+m.version+'），榜单为 '+m.rankSource+'，缺失值显示「—」不估算。</div>'+
+    '<div>推荐与核验全部由确定性规则在本地计算，不上传任何数据。</div><div>导出时间 '+m.generatedAt+'</div></div>';
+  return h;
+}
+
+/* ---------- ② 阵容详情 ---------- */
+function pageComp(){
+  const d = DATA.comp, c = d.comp;
+  let h = '<div class="card"><div class="row"><span class="tier '+c.tierClass+'">'+c.tier+'</span>'+
+    '<div class="grow"><div class="card-title">'+c.name+'</div><div class="tiny">'+c.unitCount+' 人口 · '+c.source+'</div></div></div>'+
+    '<div class="stat-grid">';
+  d.stats.forEach(function(s){ h += '<div class="stat"><div class="stat-v">'+s.value+'</div><div class="stat-l">'+s.label+'</div></div>'; });
+  h += '</div><div class="note">'+c.note+'</div></div>';
+
+  h += '<div class="card"><div class="card-head"><span class="card-title">摆位</span><span class="tiny">第 1 行是最前排</span></div>'+
+    '<div class="board-in-card">'+boardHtml(d.rows)+'</div></div>';
+
+  h += '<div class="card"><div class="card-head"><span class="card-title">核心弈子</span></div>';
+  d.coreUnits.forEach(function(u){
+    h += '<div class="core-item"><span class="av core-av '+u.costClass+'"><span class="ph">'+u.initial+'</span>'+
+      '<img src="'+u.icon+'" loading="lazy" onerror="this.style.display=\'none\'"></span>'+
+      '<div class="grow"><div class="row"><span class="core-name">'+u.name+'</span><span class="stars">'+u.star+'</span></div><div class="item-row">';
+    if(u.items.length){ u.items.forEach(function(it){ h += '<span class="item-pill"><span class="ic item-ic"><span class="ph">'+it.initial+'</span><img src="'+it.icon+'" onerror="this.style.display=\'none\'"></span><span class="item-name">'+it.name+'</span></span>'; }); }
+    else h += '<span class="muted tiny">无装备推荐</span>';
+    h += '</div></div></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="card"><div class="card-head"><span class="card-title">羁绊</span><span class="tiny">点徽章看各档效果</span></div><div class="trait-grid">';
+  d.traits.forEach(function(t){
+    h += '<div class="trait-cell '+(t.active?'on':'')+'"><div class="trait-badge">'+
+      '<span class="ic"><span class="ph">'+t.initial+'</span><img src="'+t.icon+'" loading="lazy" onerror="this.style.display=\'none\'"></span>'+
+      '<span class="trait-count">'+t.count+'</span></div><div class="trait-name ellipsis">'+t.name+'</div><div class="tiny">'+t.hint+'</div></div>';
+  });
+  h += '</div></div>';
+
+  if(d.itemGroups.length){
+    h += '<div class="card"><div class="card-head"><span class="card-title">推荐装备</span></div>';
+    d.itemGroups.forEach(function(g){
+      h += '<div class="ig-unit">'+g.unit+'</div><div class="wrap">';
+      g.items.forEach(function(it){ h += '<span class="item-pill"><span class="ic item-ic"><span class="ph">'+it.initial+'</span><img src="'+it.icon+'" onerror="this.style.display=\'none\'"></span><span class="item-name">'+it.name+'</span></span>'; });
+      h += '</div>';
+    });
+    h += '</div>';
+  }
+  if(d.variants.length){
+    h += '<div class="card"><div class="card-head"><span class="card-title">变体</span></div>';
+    d.variants.forEach(function(v){ h += '<div class="variant"><span class="badge">'+v.label+'</span><span class="grow">'+v.change+'</span></div>'; });
+    h += '</div>';
+  }
+  h += '<div class="btn primary block">摆到棋盘</div>';
+  return h;
+}
+
+/* ---------- ③ 你的阵容 ---------- */
+let boardTab = 'hero';
+function boardPane(){
+  const d = DATA.board;
+  let h = '';
+  if(boardTab === 'hero'){
+    h += '<div class="filter-row"><div class="cost-row">';
+    d.costFilters.forEach(function(f){ h += '<span class="chip">'+f.label+'</span>'; });
+    h += '</div></div><input class="input hero-search" placeholder="搜名字，如 阿狸 / 佛耶戈"><div class="unit-grid">';
+    d.heroList.forEach(function(u){
+      h += '<div class="unit-tile"><div class="av unit-av '+u.costClass+'"><span class="ph">'+u.initial+'</span><img src="'+u.icon+'" onerror="this.style.display=\'none\'"></div><div class="unit-name ellipsis">'+u.name+'</div></div>';
+    });
+    h += '</div>';
+  } else if(boardTab === 'item'){
+    h += '<div class="section-title">散件（拖到棋子身上，两件自动合成）</div><div class="item-grid">';
+    d.components.forEach(function(it){
+      h += '<div class="item-tile"><div class="item-tile-ic"><span class="ph">'+it.initial+'</span><img src="'+it.icon+'" onerror="this.style.display=\'none\'"></div><div class="tiny ellipsis">'+it.name+'</div></div>';
+    });
+    h += '</div><div class="section-title">成装（拖到棋子身上）</div><input class="input" placeholder="搜索成装"><div class="item-grid">';
+    d.completed.forEach(function(it){
+      h += '<div class="item-tile"><div class="item-tile-ic"><span class="ph">'+it.initial+'</span><img src="'+it.icon+'" onerror="this.style.display=\'none\'"></div><div class="tiny ellipsis">'+it.name+'</div><div class="recipe">'+it.recipe+'</div></div>';
+    });
+    h += '</div>';
+  } else if(boardTab === 'aug'){
+    h += '<div class="pane-filter"><span class="chip on">全部</span><span class="chip">经济</span><span class="chip">战力</span><span class="chip">装备</span><span class="chip">羁绊</span><span class="chip">其它</span></div>'+
+      '<div class="pane-filter"><span class="chip on">全部阶位</span><span class="chip">银</span><span class="chip">金</span><span class="chip">棱彩</span></div><div class="aug-grid">';
+    d.augList.forEach(function(a){
+      h += '<div class="aug-tile '+a.tier+'"><span class="ic aug-ic"><span class="ph">'+a.initial+'</span><img src="'+a.icon+'" onerror="this.style.display=\'none\'"></span><span class="grow"><span class="nm">'+a.name+'</span><br><span class="tier">'+a.tierZh+'</span></span></div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="trait-grid">';
+    d.traitsAll.forEach(function(t){
+      h += '<div class="trait-cell '+(t.active?'on':'')+'"><div class="trait-badge"><span class="ic"><span class="ph">'+t.initial+'</span><img src="'+t.icon+'" onerror="this.style.display=\'none\'"></span><span class="trait-count">'+t.count+'</span></div><div class="trait-name ellipsis">'+t.name+'</div></div>';
+    });
+    h += '</div>';
+  }
+  return h;
+}
+function pageBoard(){
+  const d = DATA.board;
+  let h = '<div class="board-wrap" style="position:relative">'+boardHtml(d.rows)+
+    '<div class="trash show"><div class="trash-bin"><div class="trash-handle"></div><div class="trash-lid"></div><div class="trash-can"></div></div></div></div>';
+  h += '<div class="board-tip"><span class="tip-text">'+d.dragTip+'</span><span class="clear-btn">一键清空</span></div>';
+  h += '<div class="trait-strip-wrap"><div class="between"><span class="tiny">场上羁绊</span><span class="tiny link">全部 ›</span></div><div class="trait-strip">';
+  d.activeTraits.forEach(function(t){
+    h += '<div class="trait-pill '+(t.active?'on':'')+'"><span class="trait-ic"><span class="ph">'+t.initial+'</span><img src="'+t.icon+'" onerror="this.style.display=\'none\'"></span><span class="trait-label">'+t.name+' '+t.count+'</span></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="panel"><div class="panel-head"><div class="grow"><div class="panel-title">'+d.panelTitles[boardTab]+'</div>'+
+    (d.panelHints[boardTab]?'<div class="tiny">'+d.panelHints[boardTab]+'</div>':'')+'</div></div>'+
+    '<div class="panel-body">'+boardPane()+'</div></div>';
+
+  h += '<div class="bottom-bar" id="boardBar">';
+  d.tabs.forEach(function(t){ h += '<span class="bar-btn '+(boardTab===t.key?'on':'')+'" data-tab="'+t.key+'">'+t.label+'</span>'; });
+  h += '<span class="bar-cta">生成推荐</span></div>';
+  return h;
+}
+
+/* ---------- ④ 生成推荐 ---------- */
+function pageRecommend(){
+  const d = DATA.recommend;
+  let h = '<div class="card"><div class="card-head"><span class="card-title">当前局面</span><span class="tiny">'+d.summary+'</span></div><div class="wrap">';
+  if(d.currentTraits.length){ d.currentTraits.forEach(function(t){ h += '<span class="chip '+(t.active?'on':'')+'">'+t.name+' '+t.count+(t.active?' · 已激活':'')+'</span>'; }); }
+  else h += '<span class="tiny muted">场上还没有成型的羁绊（≥2 人）</span>';
+  h += '</div></div>';
+
+  d.matches.forEach(function(m, i){
+    h += '<div class="match-card"><div class="match-head"><span class="tier '+m.tierClass+'">'+m.tier+'</span>'+
+      '<div class="grow"><div class="match-name ellipsis">#'+(i+1)+' '+m.name+'</div><div class="tiny ellipsis">核心：'+m.coreText+'</div></div>'+
+      '<span class="match-score">'+m.scorePct+'%</span></div><div class="bd-list">';
+    m.breakdown.forEach(function(b){
+      h += '<div class="bd-item"><span class="bd-label">'+b.label+'</span><span class="bd-track"><span class="bd-fill '+(b.negative?'neg':'')+'" style="width:'+b.pct+'%"></span></span><span class="bd-val">'+b.pct+'%</span></div>';
+    });
+    h += '</div><div class="reasons">';
+    m.reasons.forEach(function(r){ h += '<div class="reason">· '+r+'</div>'; });
+    h += '</div><div class="match-meta">缺核心：'+m.missing+' · 转型成本约 '+m.pivot+' 金</div><div class="wrap checks">';
+    m.checks.forEach(function(c){ h += '<span class="badge '+c.cls+'">'+c.name+' '+c.mark+'</span>'; });
+    h += '</div><div class="btn primary block apply">摆到棋盘</div></div>';
+  });
+
+  const a = d.advice;
+  h += '<div class="card"><div class="card-head"><span class="card-title">后续玩法建议</span></div>'+
+    '<div class="advice-block"><div class="advice-label">下一步决策</div><div class="advice-value">'+a.dOrLevel+'</div><div class="tiny">'+a.reason+'</div></div>';
+  if(a.itemPriority.length){ h += '<div class="advice-block"><div class="advice-label">装备合成优先级</div>'; a.itemPriority.forEach(function(x){ h += '<div class="advice-line">· '+x+'</div>'; }); h += '</div>'; }
+  if(a.tempo.length){ h += '<div class="advice-block"><div class="advice-label">节奏点</div>'; a.tempo.forEach(function(x){ h += '<div class="advice-line">· '+x+'</div>'; }); h += '</div>'; }
+  h += '<div class="advice-block"><div class="advice-label">海克斯联动</div>';
+  if(a.augments.length){ a.augments.forEach(function(x){ h += '<div class="advice-line">· '+x+'</div>'; }); } else h += '<div class="tiny">还没有填海克斯</div>';
+  h += '</div>';
+  if(a.pivots.length){ h += '<div class="advice-block"><div class="advice-label">转型方向</div>'; a.pivots.forEach(function(p){ h += '<div class="advice-line">· '+p.name+' — '+p.why+'，约 '+p.cost+' 金</div>'; }); h += '</div>'; }
+  h += '</div>';
+  d.notes.forEach(function(n){ h += '<div class="card tiny">· '+n+'</div>'; });
+  h += '<div class="foot">分数 = 核心就位 28% + 羁绊契合 22% + 装备可复用 16% + 榜单强度 16% + 海克斯契合 8% + 等级匹配 6% − 转型成本 12%。任一项核验 error 直接过滤，warn 总分 ×0.75。</div>';
+  h += '<div class="btn ghost block" style="border-color:var(--line)">回棋盘继续调整</div>';
+  return h;
+}
+
+/* ---------- 切换 ---------- */
+const PAGES = {
+  index:{ title:'阵容个性化推荐', render:pageIndex },
+  comp:{ title:'阵容详情', render:pageComp },
+  board:{ title:'你的阵容', render:pageBoard },
+  recommend:{ title:'生成推荐', render:pageRecommend },
+};
+function show(key){
+  const p = PAGES[key];
+  document.getElementById('navTitle').textContent = p.title;
+  const sc = document.getElementById('screen');
+  sc.className = 'screen' + (key==='board' ? ' board' : '');
+  sc.innerHTML = p.render();
+  sc.scrollTop = 0;
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.p===key); });
+  // 棋盘页底栏：切换弈子池 / 装备 / 海克斯 / 羁绊
+  const bar = document.getElementById('boardBar');
+  if(bar){
+    bar.addEventListener('click', function(e){
+      const b = e.target.closest('.bar-btn'); if(!b) return;
+      const body = this.parentElement.querySelector('.panel-body');
+      boardTab = b.dataset.tab;
+      this.parentElement.querySelectorAll('.bar-btn').forEach(function(x){ x.classList.toggle('on', x===b); });
+      const head = this.parentElement.querySelector('.panel');
+      head.querySelector('.panel-title').textContent = DATA.board.panelTitles[boardTab];
+      const hint = head.querySelector('.panel-head .tiny');
+      const ht = DATA.board.panelHints[boardTab];
+      if(hint) hint.textContent = ht;
+      else if(ht){ const el=document.createElement('div'); el.className='tiny'; el.textContent=ht; head.querySelector('.grow').appendChild(el); }
+      body.innerHTML = boardPane();
+      body.scrollTop = 0;
+    });
+  }
+}
+document.getElementById('tabs').addEventListener('click', function(e){
+  const b = e.target.closest('.tab'); if(b){ show(b.dataset.p); history.replaceState(null,'','#'+b.dataset.p); }
+});
+const hash = location.hash.replace('#','');
+show(PAGES[hash] ? hash : 'index');
+</script>
+</body>
+</html>

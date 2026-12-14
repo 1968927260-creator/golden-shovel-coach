@@ -1,0 +1,65 @@
+name: tierlist
+
+# 每天 08:30（北京时间）刷一次 S19 强度榜：
+# 抓 tftnotes -> 写 data/tierlist/S19/latest.json + history -> 导出 season.js -> 重新打包小工具 zip。
+# 榜单变了就提交到仓库；线上版本按「变化幅度」提审（脚本会打印建议）。
+
+on:
+  schedule:
+    - cron: "30 0 * * *"      # UTC 00:30 = 北京 08:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tierlist
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖（含 Pillow，否则图标退回 PNG、包体涨到 3MB）
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pillow
+
+      - name: 刷新榜单 + 导出 + 打包
+        run: python scripts/refresh_tierlist.py
+
+      - name: 记录变化摘要
+        run: |
+          python - <<'PY'
+          import json
+          m = json.load(open('data/tierlist/S19/latest.json', encoding='utf-8'))['meta']
+          print('榜单时间:', m['fetchedAt'], '共', m['count'], '套')
+          for r in m['diff']['reasons']:
+              print('-', r)
+          print('建议提审:', '是' if m['diff']['significant'] else '否')
+          PY
+
+      - name: 提交榜单快照与导出数据
+        run: |
+          git config user.name "tierlist-bot"
+          git config user.email "tierlist-bot@users.noreply.github.com"
+          git add data/tierlist miniprogram/data/season.js
+          if git diff --cached --quiet; then
+            echo "榜单无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "榜单日更：$(date -u +%Y-%m-%d)（自动抓取 tftnotes）"
+          git push
+
+      - name: 上传小工具 zip（待人工提审）
+        uses: actions/upload-artifact@v4
+        with:
+          name: xhs-minitool-zip
+          path: 小红书小工具-金铲铲阵容教练.zip
+          if-no-files-found: warn

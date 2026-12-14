@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import math
+
 from . import rules
 
 WEIGHTS = {
     "core_units": 0.28,      # 核心弈子已就位比例
     "trait_fit": 0.22,       # 羁绊契合度（已凑到 / 目标需要）
     "item_reuse": 0.16,      # 装备可复用性（含手里没装上的散件/成装）
-    "strength": 0.16,        # 阵容强度（来自强度榜，与推荐逻辑解耦后的标准字段）
+    "strength": 0.20,        # 阵容强度（每日榜单的梯队 + 均名/前四/夺冠，随榜单一起变）
     "augment_fit": 0.08,     # 已选海克斯与该体系的契合度
     "level_fit": 0.06,       # 等级/费用匹配
     "pivot": -0.12,          # 转型成本（负向）
@@ -62,10 +64,36 @@ def _augment_score(board: dict, comp: dict, ctx: dict) -> tuple[float, list[str]
     return round(min(1.0, score), 3), hits
 
 
-def _strength_norm(avg: float | None) -> float:
-    if avg is None:
-        return 0.5
-    return max(0.0, min(1.0, 1.0 - (avg - 2.0) / 3.0))
+# 梯队粗档 -> 强度基分（每日榜单刷新后，梯队变化会直接反映到推荐排序）
+GRADE_SCORE = {"S": 1.0, "A": 0.82, "B": 0.62, "C": 0.45, "D": 0.35}
+
+
+def _strength_norm(comp: dict) -> float:
+    """强度 = 梯队基分(55%) + 真实统计(45%)。
+
+    梯队来自每日刷新的榜单；统计口径是体系均名 / 前四率 / 夺冠率（有则算，无则只用梯队）。
+    和 miniprogram/utils/engine.js 的 strengthNorm 必须逐位一致（对拍测试会检查）。
+    """
+    grade = str(comp.get("tier") or comp.get("grade") or "").strip().upper()[:1]
+    base = GRADE_SCORE.get(grade, 0.6)
+    parts: list[float] = []
+    avg = comp.get("avg_placement")
+    if avg is not None:
+        parts.append(max(0.0, min(1.0, 1.0 - (avg - 3.8) / 1.2)))
+    top4 = comp.get("top4_rate")
+    if top4 is not None:
+        parts.append(max(0.0, min(1.0, (top4 - 0.45) / 0.15)))
+    win = comp.get("win_rate")
+    if win is not None:
+        parts.append(max(0.0, min(1.0, (win - 0.06) / 0.16)))
+    if parts:
+        base = 0.55 * base + 0.45 * (sum(parts) / len(parts))
+    return max(0.0, min(1.0, base))
+
+
+def _round3(v: float) -> float:
+    """四舍五入到 3 位（和 JS 的 round3 一致；Python round 是银行家舍入，末位会和前端对不上）。"""
+    return math.floor(v * 1000 + 0.5) / 1000
 
 
 def score_comp(board: dict, comp: dict, ctx: dict) -> dict:
@@ -120,7 +148,7 @@ def score_comp(board: dict, comp: dict, ctx: dict) -> dict:
         "core_units": round(core_ratio, 3),
         "trait_fit": round(trait_score, 3),
         "item_reuse": round(item_score, 3),
-        "strength": round(_strength_norm(comp.get("avg_placement")), 3),
+        "strength": _round3(_strength_norm(comp)),
         "augment_fit": augment_score,
         "level_fit": round(level_score, 3),
         "pivot": round(1.0 - min(1.0, pivot_cost / 40.0), 3),

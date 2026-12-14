@@ -717,3 +717,67 @@ button:active { transform: scale(.97); }
   color: var(--gold);
   font-size: 14px;
 }
+
+/* ---------- 每日榜单（榜单条 + 今日最强 + T 档徽章） ---------- */
+.rank-line {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 12px 6px; padding: 5px 9px;
+  border-radius: 9px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, #161d28, #121821);
+  font-size: 11px; color: var(--muted); overflow: hidden;
+}
+.rank-line .rk-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto;
+  background: #57d7a0; box-shadow: 0 0 6px rgba(87, 215, 160, 0.8);
+}
+.rank-line b { color: #e6c583; font-weight: 600; flex: 0 0 auto; }
+.rk-top {
+  flex: 1 1 auto; min-width: 0; color: #c7d3e3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rk-diff { flex: 0 0 auto; color: #8fb3d9; font-variant-numeric: tabular-nums; }
+
+.rank-block {
+  background: linear-gradient(180deg, #161c26, #111823);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 10px; margin-bottom: 9px;
+}
+.rank-block-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 10px; color: var(--muted); margin-bottom: 2px;
+}
+.rank-block-head b { font-size: 12px; color: #f0c05a; }
+.rank-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-top: 1px dashed #1e2836;
+}
+.rank-row:first-of-type { border-top: 0; }
+.rk-no {
+  flex: 0 0 18px; height: 18px; border-radius: 6px;
+  background: #1c2634; color: #8ea2bb; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.rk-main { flex: 1 1 auto; min-width: 0; }
+.rk-title { display: flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; }
+.rk-title b { overflow: hidden; text-overflow: ellipsis; }
+.rk-meta { font-size: 10px; color: var(--muted); margin-top: 1px; }
+.apply.sm {
+  width: auto; flex: 0 0 auto; margin: 0; padding: 4px 9px;
+  font-size: 11px; border-radius: 8px;
+}
+
+.tier {
+  font-size: 10px; padding: 1px 5px; border-radius: 5px; flex: 0 0 auto;
+  border: 1px solid #33415a; background: #1a2230; color: #a9b8cc;
+}
+.tier.t0 { color: #ffe0a3; border-color: #7a5a1e; background: #241b0d; }
+.tier.t05 { color: #ffcf87; border-color: #6d5120; background: #221a0e; }
+.tier.t1 { color: #f6c9b0; border-color: #6a3f2c; background: #241611; }
+.tier.t15 { color: #e9c3a9; border-color: #5d3a29; background: #20140f; }
+.tier.t2 { color: #b9d6f2; border-color: #33506f; background: #131d2a; }
+.tier.t25, .tier.t3, .tier.t35, .tier.t4 { color: #93a6bd; }
+.trend { font-size: 10px; flex: 0 0 auto; }
+.trend.up { color: #5fd6a4; }
+.trend.down { color: #e88a8a; }
+.trend.new { color: #ffcf87; }

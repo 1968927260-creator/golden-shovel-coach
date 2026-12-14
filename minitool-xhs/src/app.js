@@ -449,6 +449,83 @@
     else if (state.tab === 'traits') renderTraitsPane();
   }
 
+  /* ---------------- 每日榜单 ---------------- */
+
+  function rankInfo() {
+    try {
+      var info = Engine.tierlist ? Engine.tierlist() : null;
+      if (info && info.comps) return info;
+    } catch (e) {}
+    return { comps: [], date: '', updatedAt: '', diff: {} };
+  }
+
+  function renderRankLine() {
+    var info = rankInfo();
+    var d = $('rank-date');
+    if (d) {
+      var date = (info.date || '').slice(5).replace('-', '/');
+      d.textContent = date ? ('榜单 ' + date + ' 更新') : '榜单';
+    }
+    var top = $('rank-top');
+    if (top) top.textContent = info.comps.slice(0, 3).map(function (c) { return c.name; }).join(' · ');
+    var diff = info.diff || {};
+    var bits = [];
+    if (diff.new) bits.push('新 ' + diff.new);
+    if (diff.up) bits.push('↑' + diff.up);
+    if (diff.down) bits.push('↓' + diff.down);
+    var df = $('rank-diff');
+    if (df) df.textContent = bits.join(' ');
+  }
+
+  function statText(c) {
+    var bits = [];
+    if (c.top4_rate !== null && c.top4_rate !== undefined) bits.push('前四 ' + Math.round(c.top4_rate * 100) + '%');
+    if (c.avg_placement !== null && c.avg_placement !== undefined) bits.push('均名 ' + Number(c.avg_placement).toFixed(2));
+    if (c.sample_size) bits.push((c.sample_size >= 10000 ? Math.round(c.sample_size / 10000) + '万' : c.sample_size) + ' 场');
+    return bits.join(' · ');
+  }
+
+  function rankRow(c, idx) {
+    var t = Engine.tierOf ? Engine.tierOf(c) : { label: c.tierLabel || '', cls: '' };
+    var tr = Engine.trendOf ? Engine.trendOf(c) : { arrow: '', cls: '' };
+    var stats = statText(c);
+    return '<div class="rank-row">' +
+      '<span class="rk-no">' + (c.rank || idx + 1) + '</span>' +
+      '<div class="rk-main">' +
+        '<div class="rk-title"><b>' + esc(c.name) + '</b>' +
+        '<span class="tier ' + t.cls + '">' + esc(t.label) + '</span>' +
+        (tr.arrow ? '<span class="trend ' + tr.cls + '">' + tr.arrow + '</span>' : '') +
+        '</div>' +
+        '<div class="rk-meta">' + esc(stats || '该体系暂无逐局统计') + '</div>' +
+      '</div>' +
+      '<button type="button" class="apply sm" data-apply="' + esc(c.id) + '">摆上</button>' +
+    '</div>';
+  }
+
+  function rankBlock(limit) {
+    var info = rankInfo();
+    var rows = info.comps.slice(0, limit).map(rankRow).join('');
+    if (!rows) return '';
+    var stamp = (info.updatedAt || info.date || '').slice(0, 16);
+    return '<div class="rank-block">' +
+      '<div class="rank-block-head"><b>今日最强</b><span>' + esc(stamp) + ' 更新</span></div>' +
+      rows + '</div>';
+  }
+
+  function openRankSheet() {
+    var info = rankInfo();
+    var diff = info.diff || {};
+    var reasons = (diff.reasons || []).slice(0, 2);
+    el.sheet.hidden = false;
+    el.sheetHint.textContent = '每日榜单 · 按梯队与统计排序';
+    el.sheetBody.innerHTML = rankBlock(8) +
+      (reasons.length ? '<div class="hint" style="margin-top:8px">' + esc(reasons.join('；')) + '</div>' : '') +
+      '<div class="hint" style="margin-top:6px">榜单每天刷新，推荐排序会跟着最新版本走</div>';
+    el.sheetBody._matches = [];
+    state.lastRank = info;
+    track('rank_open', { count: (info.comps || []).length, date: info.date || '' });
+  }
+
   /* ---------------- 推荐 ---------------- */
 
   function openRec() {
@@ -456,7 +533,7 @@
     track('recommend_click', { units: payload.units.length, level: payload.level,
                                augments: payload.augments.length });
     if (!payload.units.length) {
-      toast('先摆两三个弈子再推荐');
+      openRankSheet();
       return;
     }
     var res;
@@ -468,7 +545,7 @@
     }
     el.sheet.hidden = false;
     el.sheetHint.textContent = '当前 ' + payload.units.length + ' 人 · ' + (res.current_traits || []).filter(function (t) { return t.tier_index !== null; }).length + ' 个激活羁绊';
-    var html = '';
+    var html = rankBlock(3);
     if (!res.matches.length) {
       html += '<div class="empty-tip">当前局面和榜单阵容差距过大，先把主 C 定下来</div>';
     }
@@ -483,10 +560,12 @@
       var missing = (m.missing_units || []);
       html += '<div class="match' + (idx === 0 ? ' top' : '') + '">' +
         '<div class="match-head"><b>' + esc(m.name) + '</b>' +
-        '<span class="badge">' + esc(m.tier || '') + '</span>' +
+        '<span class="tier ' + esc(m.tier_cls || '') + '">' + esc(m.tier_label || m.tier || '') + '</span>' +
+        (Engine.trendOf && Engine.trendOf(m).arrow ? '<span class="trend ' + Engine.trendOf(m).cls + '">' + Engine.trendOf(m).arrow + '</span>' : '') +
         '<span class="score">' + pct + '%</span></div>' +
         '<div class="match-meta">' + (missing.length ? '缺核心：<b>' + esc(missing.join('、')) + '</b>' : '核心已齐') +
         ' · ' + (v.status === 'pass' ? '核验通过' : (v.status === 'warn' ? '核验有提醒' : '未通过')) +
+        (statText(m) ? ' · ' + esc(statText(m)) : '') +
         (m.pivot_cost ? ' · 转型花费约 ' + m.pivot_cost : '') + '</div>' +
         '<div class="bars">' + bars + '</div>' +
         '<div class="match-reasons">' + (m.reasons || []).slice(0, 2).map(function (x) { return '<span>· ' + esc(x) + '</span>'; }).join('') + '</div>' +
@@ -512,11 +591,11 @@
     var matches = el.sheetBody._matches || [];
     var m = null;
     matches.forEach(function (x) { if (x.comp_id === compId) m = x; });
-    if (!m) return;
     // matches 里可能不带 board，回退到榜单原始阵容
     var comp = null;
     season.comps.forEach(function (c) { if (c.id === compId) comp = c; });
-    var srcBoard = (m.board && m.board.length) ? m.board : ((comp && comp.board) || []);
+    if (!m && !comp) return;
+    var srcBoard = (m && m.board && m.board.length) ? m.board : ((comp && comp.board) || []);
     var seats = Engine.layoutBoard(srcBoard.map(function (b) {
       return { name: b.name, star: b.star || STAR_DEFAULT, items: (b.items || []).slice() };
     }));
@@ -527,8 +606,9 @@
     state.sel = null;
     el.sheet.hidden = true;
     renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
-    track('apply_comp', { comp: m.name, tier: m.tier || '', size: seats.length });
-    toast('已摆上「' + m.name + '」');
+    var name = (m && m.name) || (comp && comp.name) || '这套阵容';
+    track('apply_comp', { comp: name, tier: (m && m.tier) || (comp && comp.tier) || '', size: seats.length });
+    toast('已摆上「' + name + '」');
   }
 
   /* ---------------- 战绩分享卡（Canvas 2D，纯本地绘制） ---------------- */
@@ -1064,6 +1144,7 @@
     var tab = t.closest('.tab');
     if (tab && tab.dataset.tab) { setTab(tab.dataset.tab); return; }
     if (t.closest('#rec-btn')) { openRec(); return; }
+    if (t.closest('[data-rank-open]')) { openRankSheet(); return; }
     if (t.closest('[data-sheet-close]')) { el.sheet.hidden = true; return; }
     if (t.closest('[data-modal-close]')) { el.modal.hidden = true; return; }
     if (t.id === 'clear-btn') {
@@ -1261,6 +1342,7 @@
     el.stage.value = state.stage;
     var label = $('season-label');
     if (label) label.textContent = (season.meta && season.meta.season) ? season.meta.season : 'S19';
+    renderRankLine();
     renderBoard();
     renderPop();
     renderUnitBar();

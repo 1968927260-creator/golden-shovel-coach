@@ -188,15 +188,43 @@ Page({
         this.setData({ traitOptions: ['全部羁绊'].concat(names) });
     },
 
-    /** 缓存 28 个格子的屏幕矩形，拖拽落点靠它判定（棋盘固定在页面上半屏，坐标稳定）。 */
+    /**
+     * 缓存 28 个格子 + 垃圾桶的屏幕矩形，拖拽落点靠它判定。
+     * 注意：棋盘节点都在页面根节点下（不是自定义组件），所以查询不要 .in(this)——
+     * .in() 只接受自定义组件实例，传 Page 实例会让部分基础库选不到节点，
+     * 结果就是 trashRect 恒为 null、垃圾桶怎么拖都进不去。
+     */
     measureBoard() {
         if (!wx.createSelectorQuery) return;
         const self = this;
-        const query = wx.createSelectorQuery().in(this);
+        const query = wx.createSelectorQuery();
         query.select('#trash').boundingClientRect(function (r) {
-            self.trashRect = r
-                ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }
+            self.trashRect = (r && r.width > 0 && r.height > 0)
+                ? {
+                    left: r.left, top: r.top, right: r.right, bottom: r.bottom,
+                    cx: r.left + r.width / 2, cy: r.top + r.height / 2,
+                    w: r.width, h: r.height,
+                }
                 : null;
+        });
+        // 用棋盘容器做垃圾桶位置的兜底：即使 #trash 因兼容问题没测到，
+        // 也能按容器左下角推算出命中区，避免"怎么拖都进不去"。
+        query.select('.board-wrap').boundingClientRect(function (bw) {
+            self.boardWrapRect = bw && bw.width > 0 ? bw : null;
+            const t = self.trashRect;
+            if ((!t || !t.w) && bw && bw.width > 0) {
+                const size = Math.min(bw.width, 52);
+                self.trashRect = {
+                    left: bw.left + 3,
+                    top: bw.bottom - size - 3,
+                    right: bw.left + 3 + size,
+                    bottom: bw.bottom - 3,
+                    cx: bw.left + 3 + size / 2,
+                    cy: bw.bottom - 3 - size / 2,
+                    w: size,
+                    h: size,
+                };
+            }
         });
         query.selectAll('.hex').boundingClientRect(function (rects) {
             if (!rects || rects.length !== engine.HEX_COUNT) return;
@@ -470,6 +498,9 @@ Page({
         this.dragMoved = false;
         this.pressMoved = false;
         this.lastDragPos = null;
+        // 每次开始拖棋盘棋子都重测一次坐标：布局/滚动变化的兜底。
+        // 测量是异步的，pushDrag 里还有"未测到就重测"的二次保险。
+        if (kind === 'board' && this.measureBoard) this.measureBoard();
     },
 
     tapFeedback() {
@@ -483,7 +514,7 @@ Page({
     /** 超过 10px 才算拖动，否则按点击处理；落点每帧最多更新一次。 */
     pushDrag(x, y, force) {
         if (!this.dragInfo) return;
-        if (!this.hexRects || !this.hexRects.length) this.measureBoard();
+        if (!this.hexRects || !this.hexRects.length || !this.trashRect) this.measureBoard();
         if (!this.dragMoved) {
             const dx = x - this.dragOrigin.x;
             const dy = y - this.dragOrigin.y;
@@ -537,10 +568,31 @@ Page({
 
     /** 指针是否落在垃圾桶上（只在拖动棋盘棋子时参与判定）。 */
     hitTrash(x, y) {
-        const r = this.trashRect;
-        if (!r || x === undefined || y === undefined) return false;
-        // 稍微放宽 8px，手指不必精准压在图标上
-        return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+        if (x === undefined || x === null || y === undefined || y === null) return false;
+        let r = this.trashRect;
+        // 首帧可能还没测到（异步回调未回），这里再兜一次，避免第一次拖就失败
+        if (!r) {
+            this.measureBoard();
+            r = this.trashRect;
+        }
+        if (r && r.cx !== undefined) {
+            // 圆形热区 + 更大的容差：图标 88rpx≈44px，半径取半宽再放宽 26px，
+            // 手指只要拖到垃圾桶附近就命中，不必精准压在图标中心。
+            const dx = x - r.cx;
+            const dy = y - r.cy;
+            const hitR = Math.max(r.w || (r.right - r.left), r.h || (r.bottom - r.top)) / 2 + 26;
+            if (dx * dx + dy * dy <= hitR * hitR) return true;
+        }
+        // 终极兜底：拖到棋盘容器的左下角象限也算丢进垃圾桶。
+        // 这样即便垃圾桶节点因任何兼容问题测不到，用户仍能"往左下角一拖就删"，
+        // 不会出现怎么拖都没反应的死局。
+        const bw = this.boardWrapRect;
+        if (bw && bw.width > 0) {
+            const inLeft = x >= bw.left - 10 && x <= bw.left + bw.width * 0.22;
+            const inBottom = y >= bw.bottom - Math.min(bw.height * 0.34, 150);
+            if (inLeft && inBottom) return true;
+        }
+        return false;
     },
 
     /** 以格子中心找最近落点：先看落在哪个矩形里，再看咬合缝隙。 */

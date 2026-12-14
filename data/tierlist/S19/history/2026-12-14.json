@@ -1,7 +1,7 @@
 {
  "meta": {
   "season": "S19",
-  "fetchedAt": "2026-12-14 14:18",
+  "fetchedAt": "2026-12-14 14:19",
   "date": "2026-12-14",
   "source": "tftnotes",
   "count": 16,
@@ -14,12 +14,16 @@
   "diff": {
    "up": 8,
    "down": 5,
-   "new": 0,
-   "gone": 0,
+   "new": 3,
+   "gone": 4,
    "significant": true,
    "reasons": [
+    "新上榜：骑熊安妮、主宰寒冰、四国风霞",
+    "掉榜：四主宰花式薇恩、冰露、天才蚂蚱大龙 · 9级 · 两星蚂蚱开大龙、爵士金克丝",
+    "前三换位：双电子泽丽→爵士派克兔牛→爵士乐天使史密奇",
     "上升：双电子泽丽(+1)、爵士派克兔牛(+5)、爵士乐天使史密奇(+3)、武器芬妮(+1)",
-    "下降：主宰塔莉垭&悠米(-6)、四主宰男枪(-1)、四古典烬(-9)、救生员鳄鱼 · 扎克三追(-2)"
+    "下降：主宰塔莉垭&悠米(-6)、四主宰男枪(-1)、四古典烬(-9)、救生员鳄鱼 · 扎克三追(-2)",
+    "均名波动：双电子泽丽(+0.17)、主宰塔莉垭&悠米(-0.15)、高能流行芬妮&炸弹(-0.16)"
    ]
   },
   "errors": []
@@ -54,7 +58,7 @@
    "rank": 1,
    "prevRank": 2,
    "rankDelta": 1,
-   "avgDelta": 0.0,
+   "avgDelta": 0.17,
    "trend": "up"
   },
   {
@@ -86,7 +90,7 @@
    "rank": 2,
    "prevRank": 7,
    "rankDelta": 5,
-   "avgDelta": 0.0,
+   "avgDelta": 0.01,
    "trend": "up"
   },
   {
@@ -117,7 +121,7 @@
    "rank": 3,
    "prevRank": 6,
    "rankDelta": 3,
-   "avgDelta": 0.0,
+   "avgDelta": -0.06,
    "trend": "up"
   },
   {
@@ -146,7 +150,7 @@
    "rank": 4,
    "prevRank": 5,
    "rankDelta": 1,
-   "avgDelta": 0.0,
+   "avgDelta": 0.05,
    "trend": "up"
   },
   {
@@ -176,7 +180,7 @@
    "rank": 5,
    "prevRank": 8,
    "rankDelta": 3,
-   "avgDelta": 0.0,
+   "avgDelta": 0.04,
    "trend": "up"
   },
   {
@@ -206,7 +210,7 @@
    "rank": 6,
    "prevRank": 9,
    "rankDelta": 3,
-   "avgDelta": 0.0,
+   "avgDelta": 0.09,
    "trend": "up"
   },
   {
@@ -238,7 +242,7 @@
    "rank": 7,
    "prevRank": 1,
    "rankDelta": -6,
-   "avgDelta": 0.0,
+   "avgDelta": -0.15,
    "trend": "down"
   },
   {
@@ -268,10 +272,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/rider-annie?team=lv8-seven-ionic&from=%2F%23guide-card-patch-sample-block-0466-41eb2d7f-98a7-4ded-b81d-2f093efb6ec5%7E41eb2d7f-98a7-4ded-b81d-2f093efb6ec5",
    "rank": 8,
-   "prevRank": 8,
-   "rankDelta": 0,
-   "avgDelta": 0.0,
-   "trend": "keep"
+   "prevRank": null,
+   "rankDelta": null,
+   "trend": "new",
+   "avgDelta": null
   },
   {
    "id": "S19-classic-wr-737f73",
@@ -301,7 +305,7 @@
    "rank": 9,
    "prevRank": 15,
    "rankDelta": 6,
-   "avgDelta": 0.0,
+   "avgDelta": -0.16,
    "trend": "up"
   },
   {
@@ -330,10 +334,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/ocean-ashe-lulu?team=lv6&from=%2F%23guide-card-patch-ocean-ashe-lulu-e2b6876c-da3d-4d8f-9561-c1e4bd502ca0%7Ee2b6876c-da3d-4d8f-9561-c1e4bd502ca0",
    "rank": 10,
-   "prevRank": 10,
-   "rankDelta": 0,
-   "avgDelta": null,
-   "trend": "keep"
+   "prevRank": null,
+   "rankDelta": null,
+   "trend": "new",
+   "avgDelta": null
   },
   {
    "id": "S19-classic-wr-e69d43",
@@ -457,10 +461,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/guofeng-xayah?team=95-lv9&from=%2F%23guide-card-patch-sample-block-0214-00000000-0000-4000-8000-000000000104%7E00000000-0000-4000-8000-000000000104",
    "rank": 14,
-   "prevRank": 14,
-   "rankDelta": 0,
-   "avgDelta": null,
-   "trend": "keep"
+   "prevRank": null,
+   "rankDelta": null,
+   "trend": "new",
+   "avgDelta": null
   },
   {
    "id": "S19-classic-wr-985e2e",

@@ -35,8 +35,9 @@
             </view>
         </view>
 
-        <!-- 右下角垃圾桶：拖动棋盘上的棋子到这里即删除（只在拖拽时露出） -->
-        <view class="trash {{drag ? 'show' : ''}} {{drag && drag.overTrash ? 'hot' : ''}}">
+        <!-- 左下角垃圾桶：拖动棋盘上的棋子到这里即删除（只在拖拽时露出）
+             id="trash" 必须保留：JS 用 select('#trash') 测量命中区域，缺它则永远拖不进去 -->
+        <view id="trash" class="trash {{drag ? 'show' : ''}} {{drag && drag.overTrash ? 'hot' : ''}}">
             <view class="trash-bin">
                 <view class="trash-handle"></view>
                 <view class="trash-lid"></view>

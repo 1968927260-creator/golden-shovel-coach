@@ -6,6 +6,9 @@
 
 输出：miniprogram/data/season.js   module.exports = { meta, units, traits, items, augments, comps }
 
+榜单口径：comps 的 rank / trend / prevRank 来自 data/tierlist/S19/latest.json
+（scripts/refresh_tierlist.py 每日生成），没有该文件时退回按梯队排序、trend 全部 keep。
+
 只在两处做加工：清理官方文本里的 HTML 标签与 %i:scaleX% 图标占位符；
 其余字段保持原样，方便与 Python 端规则逐字段对拍。
 """
@@ -185,6 +188,35 @@ def tier_label(rank: float) -> str:
     return "T%g" % rank
 
 
+TIERLIST_LATEST = ROOT / "data" / "tierlist" / SEASON / "latest.json"
+
+
+def load_tier_snapshot() -> dict:
+    """读取每日榜单快照（缺失时返回空，导出仍可用）。"""
+    if not TIERLIST_LATEST.exists():
+        return {}
+    try:
+        return json.loads(TIERLIST_LATEST.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def attach_rank(comps: list[dict], snapshot: dict) -> list[dict]:
+    """给每套阵容补上今日排名与趋势：rank / prevRank / rankDelta / trend / avgDelta。"""
+    snap_comps = snapshot.get("comps") or []
+    by_id = {c["id"]: c for c in snap_comps}
+    by_name = {c["name"]: c for c in snap_comps}
+    ordered = sorted(comps, key=lambda c: (c["tierRank"], c["name"]))
+    for i, c in enumerate(ordered, start=1):
+        s = by_id.get(c["id"]) or by_name.get(c["name"])
+        c["rank"] = s.get("rank") if s and s.get("rank") else i
+        c["prevRank"] = (s or {}).get("prevRank")
+        c["rankDelta"] = (s or {}).get("rankDelta")
+        c["trend"] = (s or {}).get("trend") or "keep"
+        c["avgDelta"] = (s or {}).get("avgDelta")
+    return sorted(ordered, key=lambda c: c["rank"])
+
+
 def build_comps(conn, unit_names: set[str]) -> list[dict]:
     out = []
     for r in conn.execute("SELECT * FROM comps WHERE season_id=? AND mode='classic'", (SEASON,)):
@@ -227,6 +259,8 @@ def main() -> int:
     items = build_items(conn, static)
     augments = build_augments(conn)
     comps = build_comps(conn, {u["name"] for u in units})
+    snapshot = load_tier_snapshot()
+    comps = attach_rank(comps, snapshot)
 
     missing_icons = [i["name"] for i in items if not i["icon"]]
     payload = {
@@ -236,6 +270,10 @@ def main() -> int:
             "clientVersion": (static.get("meta") or {}).get("client_version") or "",
             "staticSource": "game.gtimg.cn chess/race/job/equip/hex",
             "rankSource": "tftnotes 版本测评榜（转载口径）",
+            "rankUpdatedAt": (snapshot.get("meta") or {}).get("fetchedAt") or "",
+            "rankDate": (snapshot.get("meta") or {}).get("date") or "",
+            "rankDiff": (snapshot.get("meta") or {}).get("diff") or {},
+            "rankWeeklyHint": "榜单每日刷新；线上版本按变化幅度提审",
             "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "counts": {
                 "units": len(units), "traits": len(traits),

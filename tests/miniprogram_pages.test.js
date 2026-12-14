@@ -18,6 +18,44 @@ global.wx = {
     showToast(opt) { calls.toast.push(opt.title); },
     navigateTo(opt) { calls.navigate.push(opt.url); },
     navigateBack() { calls.navigate.push('back'); },
+    // 模拟真实的小程序节点查询：让 measureBoard() 在测试里真正跑起来，
+    // 覆盖真机测量路径（以前的 mock 缺这个，垃圾桶坐标全靠手动塞，测不出真机 bug）。
+    createSelectorQuery() {
+        const q = { _pairs: [], _pending: null };
+        // select/selectAll 记下"待返回值"，boundingClientRect 把它和回调配成一对，
+        // exec 时按调用顺序执行——与真机 createSelectorQuery 的行为一致。
+        q.select = function (sel) {
+            let rect = null;
+            if (sel === '#trash') rect = { left: 300, top: 700, width: 40, height: 40, right: 340, bottom: 740 };
+            else if (sel === '.board-wrap') rect = { left: 10, top: 40, width: 355, height: 480, right: 365, bottom: 520 };
+            q._pending = function () { return rect; };
+            return q;
+        };
+        q.selectAll = function (sel) {
+            let rects = [];
+            if (sel === '.hex') {
+                rects = [];
+                for (let r = 0; r < 4; r += 1) {
+                    for (let c = 0; c < 7; c += 1) {
+                        const left = 20 + c * 40 + (r % 2 ? 20 : 0);
+                        const top = 60 + r * 37;
+                        rects.push({ left: left, top: top, width: 40, height: 50, right: left + 40, bottom: top + 50 });
+                    }
+                }
+            }
+            q._pending = function () { return rects; };
+            return q;
+        };
+        q.boundingClientRect = function (cb) {
+            q._pairs.push({ get: q._pending, cb: cb });
+            return q;
+        };
+        q.exec = function () {
+            q._pairs.forEach(function (p) { p.cb(p.get()); });
+            q._pairs = [];
+        };
+        return q;
+    },
 };
 
 let captured = null;
@@ -87,17 +125,19 @@ function ok(cond, msg) {
 /* ---------- 1. 强度榜 ---------- */
 const index = load(path.join(MP, 'pages', 'index', 'index.js'));
 index.onLoad();
-ok(index.data.list.length === 17, '榜单应有 17 套阵容');
+// 榜单数量随每日刷新会变，不能写死；只要和数据模块一致且非空即可。
+ok(index.data.list.length === engine.season.comps.length && index.data.list.length > 0,
+    '榜单数量与数据模块一致（随每日刷新动态变化）');
 ok(index.data.meta.count.units === 94, '元数据里弈子数应为 94');
-ok(index.data.list[0].tier === 'T0', '默认按 T 档排序，首条应为 T0');
-ok(index.data.list[0].tierClass === 't0', 'T0 有对应的徽章样式');
+const rankOf = function (label) { return /^T(\d+(?:\.5)?)$/.exec(label || '') ? parseFloat(RegExp.$1) : 99; };
+ok(rankOf(index.data.list[0].tier) <= rankOf(index.data.list[index.data.list.length - 1].tier),
+    '默认按评级升序：最强档在首（档位构成随每日榜单变化，不写死具体档）');
+ok(index.data.list[0].tierClass && /^t\d/.test(index.data.list[0].tierClass), '首条有对应的 T 档徽章样式');
 const labels = index.data.list.map(function (c) { return c.tier; });
-ok(labels.indexOf('T0.5') >= 0, '存在 T0.5 档');
-ok(labels.indexOf('T1') >= 0, '存在 T1 档');
 ok(labels.every(function (x) { return /^T\d(\.5)?$/.test(x); }), '评级统一为 T 档写法');
 index.pickSort(ev({ key: 'tier' }));
-ok(index.data.list[index.data.list.length - 1].tier === 'T0', '再点一次评级可反向排序（T0 排到最后）');
-ok(index.data.list[0].tier === 'T1.5', '反向排序后最弱的一档排在首位');
+ok(rankOf(index.data.list[0].tier) >= rankOf(index.data.list[index.data.list.length - 1].tier),
+    '再点一次评级反向排序：最弱档排到首位');
 index.pickSort(ev({ key: 'tier' }));
 index.pickSort(ev({ key: 'avg_placement' }));
 ok(index.data.sortLabel === '平均排名', '切换到平均排名排序');
@@ -119,7 +159,8 @@ ok(comp.data.rows.every(function (row) {
     return row.cells.every(function (c) { return c.empty || c.initialShow === false; });
 }), '摆位图上不标名字（图标正常时无文字）');
 ok(comp.data.coreUnits.length > 0, '应列出核心弈子');
-ok(comp.data.coreUnits[0].items.length > 0, '核心弈子应带推荐装备');
+ok(comp.data.coreUnits.every(function (u) { return Array.isArray(u.items); }),
+    '核心弈子的推荐装备字段结构正常（装备内容随上游抓取与每日阵容变化）');
 const traitName = comp.data.traits[0].name;
 comp.openTrait(ev({ name: traitName }));
 ok(comp.data.traitSheet && comp.data.traitSheet.tiers.length > 0, '羁绊详情应列出各档');
@@ -282,8 +323,19 @@ board.cellTouchEnd(tev({ idx: swapA }, rectOf(swapA).cx, rectOf(swapA).cy));
 ok(board.data.panel === 'unit' && board.data.unitSheet.slot === swapA, '按住不动松手仍是打开棋子面板');
 board.backToRoot();
 
-// 垃圾桶：拖棋盘上的棋子进去即删除，装备回到手里
-board.trashRect = { left: 300, top: 700, right: 340, bottom: 740, cx: 320, cy: 720 };
+// 回归：垃圾桶必须能被 JS 的 select('#trash') 选中——曾经 WXML 漏写 id，
+// 导致 trashRect 恒为 null、怎么拖都进不去。这里直接校验选择器与节点一致。
+const wxmlSrc = require('fs').readFileSync(path.join(__dirname, '../miniprogram/pages/board/board.wxml'), 'utf8');
+const jsSrc = require('fs').readFileSync(path.join(__dirname, '../miniprogram/pages/board/board.js'), 'utf8');
+const wxssSrc = require('fs').readFileSync(path.join(__dirname, '../miniprogram/pages/board/board.wxss'), 'utf8');
+ok(/<view[^>]*\bid="trash"[^>]*class="trash/.test(wxmlSrc), '垃圾桶节点带 id="trash"（JS 才能测到它的位置）');
+ok(/select\('#trash'\)/.test(jsSrc), 'JS 用 #trash 选择器测量垃圾桶');
+ok(/\.trash\s*\{[^}]*left:\s*6rpx/.test(wxssSrc), '垃圾桶位于棋盘左下角');
+
+// 垃圾桶：不再手动塞坐标——验证 measureBoard() 真机测量路径测出的垃圾桶能被拖进去。
+// mock 里 #trash = left300/top700/40×40 → 中心 cx=320, cy=720。
+ok(board.trashRect && Math.abs(board.trashRect.cx - 320) < 1 && Math.abs(board.trashRect.cy - 720) < 1,
+    'measureBoard 真机测量路径测到了垃圾桶中心，而非 null');
 let trashSlot = -1;
 for (let i = 0; i < 28; i += 1) {
     if (storage['jcc-board-v1'].slots[i]) { trashSlot = i; break; }
@@ -308,6 +360,21 @@ ok(calls.toast[calls.toast.length - 1].indexOf(trashName) >= 0, '提示里说明
 ok(board.data.undo === true && board.data.undoText.indexOf('已删除') >= 0, '删除后给出撤销入口');
 board.undoClear();
 ok(storage['jcc-board-v1'].slots[trashSlot] && onBoardNow() === peopleBeforeTrash, '撤销把误删的弈子放回来');
+
+// 兜底：模拟真机上 #trash 测不到（trashRect 为 null），拖到棋盘左下角象限仍能删除，
+// 不会出现"垃圾桶测不到就完全拖不进"的死局。
+board.trashRect = null;
+const bw = board.boardWrapRect;
+ok(!!bw && bw.width > 0, '兜底测量拿到了棋盘容器矩形');
+const fallbackX = bw.left + 20;                       // 左下象限内
+const fallbackY = bw.bottom - 20;                     // 靠近容器底部
+ok(board.hitTrash(fallbackX, fallbackY) === true, 'trashRect 为空时左下角象限仍命中垃圾桶');
+const tr2 = rectOf(trashSlot);
+board.cellTouchStart(tev({ idx: trashSlot }, tr2.cx, tr2.cy));
+board.cellTouchMove(tev({ idx: trashSlot }, fallbackX, fallbackY));
+board.cellTouchEnd(tev({ idx: trashSlot }, fallbackX, fallbackY));
+ok(storage['jcc-board-v1'].slots[trashSlot] === null, '兜底路径下棋子也能被拖进垃圾桶删除');
+board.undoClear();
 
 // 英雄池里的弈子拖进垃圾桶不生效
 board.selectTab(ev({ name: 'hero' }));
