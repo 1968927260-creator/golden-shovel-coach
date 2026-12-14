@@ -8,6 +8,7 @@
   var COUNT = COLS * ROWS;
   var STORE_KEY = 'jcc-minitool-v1';
   var MAX_ITEMS = 3;
+  var STAR_DEFAULT = 1;   // 上阵默认 1 星，星级在棋子面板里手动调
 
   var unitsByName = {};
   var itemsByName = {};
@@ -55,6 +56,11 @@
     modalBody: $('modal-body'),
     ghost: $('ghost'),
     toast: $('toast'),
+    trash: $('trash'),
+    undoBar: $('undo-bar'),
+    undoText: $('undo-text'),
+    undoBtn: $('undo-btn'),
+    clearBtn: $('clear-btn'),
     level: $('f-level'),
     gold: $('f-gold'),
     stage: $('f-stage')
@@ -103,7 +109,7 @@
       if (Array.isArray(d.board) && d.board.length === COUNT) {
         state.board = d.board.map(function (u) {
           if (!u || !unitsByName[u.name]) return null;
-          return { name: u.name, star: u.star || 2, items: (u.items || []).filter(function (n) { return !!itemsByName[n]; }).slice(0, MAX_ITEMS) };
+          return { name: u.name, star: u.star || STAR_DEFAULT, items: (u.items || []).filter(function (n) { return !!itemsByName[n]; }).slice(0, MAX_ITEMS) };
         });
       }
       if (d.parts && typeof d.parts === 'object') state.parts = d.parts;
@@ -122,7 +128,7 @@
   function placedUnits() {
     var out = [];
     state.board.forEach(function (u) {
-      if (u) out.push({ name: u.name, star: u.star || 2, items: (u.items || []).slice() });
+      if (u) out.push({ name: u.name, star: u.star || STAR_DEFAULT, items: (u.items || []).slice() });
     });
     return out;
   }
@@ -155,30 +161,49 @@
   /* ---------------- 棋盘渲染 ---------------- */
 
   function renderBoard() {
+    // 用绝对定位按像素排：格子宽 = 容器宽 / 7.5，格高 = 格宽 × 104/90，
+    // 行距 = 0.75 × 格高，奇数排右移半格 —— 与微信小程序的棋盘同构。
+    var W = el.board.clientWidth || 340;
+    var stepX = W / 7.5;
+    var gap = Math.max(1, Math.round(stepX * 0.035));
+    var w = stepX - gap;
+    var h = w * (104 / 90);
+    var stepY = h * 0.75;
+    var offX = (stepX - w) / 2;
+
     var html = '';
     for (var r = 0; r < ROWS; r += 1) {
-      html += '<div class="board-row' + (r % 2 ? ' odd' : '') + '">';
       for (var c = 0; c < COLS; c += 1) {
         var i = r * COLS + c;
         var u = state.board[i];
+        var left = offX + c * stepX + (r % 2 ? stepX / 2 : 0);
+        var top = r * stepY;
         var cls = 'hex ' + (u ? 'filled' : 'empty') + (state.sel === i ? ' sel' : '');
-        html += '<div class="' + cls + '" data-i="' + i + '">';
+        html += '<div class="' + cls + '" data-i="' + i + '" style="left:' + left.toFixed(2) + 'px;top:' + top.toFixed(2) + 'px;width:' + w.toFixed(2) + 'px;height:' + h.toFixed(2) + 'px">';
+        html += '<span class="hex-bg"></span><span class="hex-fill"></span>';
         if (u) {
           var info = unitsByName[u.name] || {};
-          html += '<img class="pt" src="' + esc(info.icon || '') + '" alt="">';
-          html += '<span class="cost c' + (info.cost || 1) + '">' + (info.cost || 1) + '</span>';
-          html += '<span class="stars">' + new Array((u.star || 1) + 1).join('★') + '</span>';
           if (u.items && u.items.length) {
-            html += '<span class="dots">';
-            u.items.forEach(function (n) { html += '<i title="' + esc(n) + '"></i>'; });
+            html += '<span class="hex-items">';
+            u.items.slice(0, MAX_ITEMS).forEach(function (n) {
+              html += '<i><img src="' + esc(itemIcon(n)) + '" alt=""></i>';
+            });
             html += '</span>';
           }
+          html += '<span class="hex-face c' + (info.cost || 1) + '" style="width:' + Math.round(w * 0.72) + 'px;height:' + Math.round(h * 0.56) + 'px">' +
+            '<em>' + esc(String(u.name).slice(0, 1)) + '</em>' +
+            '<img src="' + esc(info.icon || '') + '" alt=""></span>';
+          html += '<span class="hex-dots">';
+          for (var st = 0; st < Math.min(3, Math.max(1, u.star || STAR_DEFAULT)); st += 1) {
+            html += '<i class="hex-dot"></i>';
+          }
+          html += '</span>';
         }
         html += '</div>';
       }
-      html += '</div>';
     }
     el.board.innerHTML = html;
+    el.board.style.height = (3 * stepY + h).toFixed(0) + 'px';
   }
 
   function renderPop() {
@@ -210,7 +235,7 @@
 
     var sb = '';
     [1, 2, 3].forEach(function (s) {
-      sb += '<button type="button" class="' + ((u.star || 2) === s ? 'on' : '') + '" data-star="' + s + '">' + new Array(s + 1).join('★') + '</button>';
+      sb += '<button type="button" class="' + ((u.star || STAR_DEFAULT) === s ? 'on' : '') + '" data-star="' + s + '">' + new Array(s + 1).join('★') + '</button>';
     });
     $('ub-stars').innerHTML = sb;
 
@@ -224,6 +249,21 @@
       }
     }
     $('ub-items').innerHTML = sl;
+
+    // 推荐出装：榜单里这套棋子的出装，点一下就直接装到它身上
+    var rec = [];
+    try { rec = Engine.recommendedItems(u.name) || []; } catch (e) { rec = []; }
+    var recRow = $('ub-rec-row');
+    if (rec.length) {
+      recRow.hidden = false;
+      $('ub-rec').innerHTML = rec.slice(0, 6).map(function (it) {
+        var on = (u.items || []).indexOf(it.name) >= 0;
+        return '<button type="button" class="rec-chip' + (on ? ' on' : '') + '" data-rec="' + esc(it.name) + '">' +
+          '<img src="' + esc(it.icon || itemIcon(it.name)) + '" alt=""><b>' + esc(it.name) + (on ? ' ✓' : '') + '</b></button>';
+      }).join('');
+    } else {
+      recRow.hidden = true;
+    }
   }
 
   /* ---------------- 抽屉：英雄池 ---------------- */
@@ -231,7 +271,7 @@
   function renderUnitsPane() {
     el.drawerTitle.textContent = '英雄池';
     el.drawerHint.textContent = '点一下上阵，或拖到棋盘';
-    var costs = [0, 1, 2, 3, 4, 5];
+    var costs = [0, 1, 2, 3, 4, 5, 7];
     var html = '<div class="filters">';
     costs.forEach(function (c) {
       html += '<button type="button" class="chip ' + (state.costFilter === c ? 'on' : '') + '" data-cost="' + c + '">' + (c ? c + ' 费' : '全部') + '</button>';
@@ -264,9 +304,59 @@
 
   function renderItemsPane() {
     el.drawerTitle.textContent = '装备';
-    el.drawerHint.textContent = '散件点一下加一件';
+    el.drawerHint.textContent = '散件两件合成，成装点一下选中再点棋子';
     var html = '';
 
+    // ① 推荐出装：只在选中了棋子时出现，点一下直接装
+    var selUnit = state.sel === null ? null : state.board[state.sel];
+    html += '<div class="sec-title">推荐出装<span>（榜单里这套的出装，点一下直接装）</span></div>';
+    if (selUnit) {
+      var rec = [];
+      try { rec = Engine.recommendedItems(selUnit.name) || []; } catch (e) { rec = []; }
+      if (rec.length) {
+        html += '<div class="grid-chips">';
+        rec.forEach(function (it) {
+          var on = (selUnit.items || []).indexOf(it.name) >= 0;
+          html += '<button type="button" class="ico-chip' + (on ? ' on' : '') + '" data-rec="' + esc(it.name) + '">' +
+            '<img src="' + esc(it.icon || itemIcon(it.name)) + '" alt="">' + esc(it.name) + (on ? ' <em>✓</em>' : '') + '</button>';
+        });
+        html += '</div>';
+      } else {
+        html += '<span class="hint">榜单里还没有「' + esc(selUnit.name) + '」的出装，用下面的全部成装</span>';
+      }
+    } else {
+      html += '<span class="hint">先在棋盘上点一个棋子，这里会显示它的推荐出装</span>';
+    }
+
+    // ② 全部成装（54 件），搜索 + 直接选中装上
+    html += '<div class="sec-title">全部成装<span>（' + season.items.filter(function (i) { return i.type === 'completed'; }).length + '）</span></div>';
+    html += '<input id="item-q" class="search" type="search" placeholder="搜成装名，如 无尽 / 狂徒" value="' + esc(state.itemQuery) + '">';
+    var q = state.itemQuery.trim();
+    var completed = season.items.filter(function (i) {
+      return i.type === 'completed' && (!q || i.name.indexOf(q) >= 0);
+    });
+    html += '<div class="item-grid">';
+    completed.forEach(function (it) {
+      var on = state.itemSel === it.name;
+      html += '<div class="item-tile' + (on ? ' on' : '') + '" data-completed="' + esc(it.name) + '">' +
+        '<span class="item-tile-ic"><em>' + esc(it.name.slice(0, 1)) + '</em><img src="' + esc(it.icon || '') + '" alt=""></span>' +
+        '<b>' + esc(it.name) + '</b>' +
+        '<span class="recipe">' + esc((it.composition || []).join('+')) + '</span>' +
+        '</div>';
+    });
+    html += '</div>';
+    if (!completed.length) html += '<div class="empty-tip">没有匹配的成装</div>';
+
+    // ③ 散件能合成
+    var craft = Engine.craftableList(partPool());
+    html += '<div class="sec-title">散件能合成<span>（点一下合成到手里）</span></div><div class="grid-chips">';
+    if (!craft.length) html += '<span class="hint">先加两件散件</span>';
+    craft.slice(0, 24).forEach(function (n) {
+      html += '<button type="button" class="ico-chip" data-craft="' + esc(n) + '"><img src="' + esc(itemIcon(n)) + '" alt="">' + esc(n) + '</button>';
+    });
+    html += '</div>';
+
+    // ④ 手里散件
     html += '<div class="sec-title">手里的散件<span>（' + partCount() + '）</span></div><div class="grid-chips">';
     PARTS.forEach(function (n) {
       var c = state.parts[n] || 0;
@@ -276,26 +366,19 @@
     html += '</div>';
     if (partCount()) html += '<div style="margin-top:6px"><button type="button" class="ghost sm" id="parts-clear">清空散件</button></div>';
 
-    var craft = Engine.craftableList(partPool());
-    html += '<div class="sec-title">能做的成装<span>（点一下合成）</span></div><div class="grid-chips">';
-    if (!craft.length) html += '<span class="hint">先加两件散件</span>';
-    craft.slice(0, 24).forEach(function (n) {
-      html += '<button type="button" class="ico-chip" data-craft="' + esc(n) + '"><img src="' + esc(itemIcon(n)) + '" alt="">' + esc(n) + '</button>';
-    });
-    html += '</div>';
-
+    // ⑤ 手里的成装
     html += '<div class="sec-title">手里的成装<span>（' + state.owned.length + '）</span></div>';
-    html += '<input id="item-q" class="search" type="search" placeholder="搜成装名" value="' + esc(state.itemQuery) + '">';
-    html += '<div class="grid-chips">';
-    var owned = state.owned;
-    if (!owned.length) html += '<span class="hint">还没有成装，先合成或直接装散件</span>';
-    owned.forEach(function (n, idx) {
-      var q = state.itemQuery.trim();
-      if (q && n.indexOf(q) < 0) return;
-      html += '<button type="button" class="ico-chip' + (state.itemSel === n ? ' on' : '') + '" data-owned="' + idx + '">' +
-        '<img src="' + esc(itemIcon(n)) + '" alt="">' + esc(n) + '</button>';
-    });
-    html += '</div>';
+    if (state.owned.length) {
+      html += '<div class="grid-chips">';
+      state.owned.forEach(function (n, idx) {
+        html += '<button type="button" class="ico-chip' + (state.itemSel === n ? ' on' : '') + '" data-owned="' + idx + '">' +
+          '<img src="' + esc(itemIcon(n)) + '" alt="">' + esc(n) + '</button>';
+      });
+      html += '</div>';
+    } else {
+      html += '<span class="hint">还没有成装，合一件或者直接从下面全部成装里挑</span>';
+    }
+
     if (state.itemSel) {
       html += '<div class="sec-title">已选：' + esc(state.itemSel) + '<span>（点棋盘上的棋子装上）</span></div>';
     }
@@ -435,11 +518,11 @@
     season.comps.forEach(function (c) { if (c.id === compId) comp = c; });
     var srcBoard = (m.board && m.board.length) ? m.board : ((comp && comp.board) || []);
     var seats = Engine.layoutBoard(srcBoard.map(function (b) {
-      return { name: b.name, star: b.star || 2, items: (b.items || []).slice() };
+      return { name: b.name, star: b.star || STAR_DEFAULT, items: (b.items || []).slice() };
     }));
     state.board = new Array(COUNT).fill(null);
     seats.forEach(function (s) {
-      if (s.idx >= 0 && s.idx < COUNT) state.board[s.idx] = { name: s.unit.name, star: s.unit.star || 2, items: (s.unit.items || []).slice() };
+      if (s.idx >= 0 && s.idx < COUNT) state.board[s.idx] = { name: s.unit.name, star: s.unit.star || STAR_DEFAULT, items: (s.unit.items || []).slice() };
     });
     state.sel = null;
     el.sheet.hidden = true;
@@ -546,7 +629,7 @@
         img: unitIcon(u.name),
         cx: left + r + cc * dx + (rr % 2 ? dx / 2 : 0),
         cy: top + r + rr * (dy * 0.86),
-        star: u.star || 2,
+        star: u.star || STAR_DEFAULT,
       });
     }
 
@@ -568,10 +651,13 @@
         ctx.strokeStyle = 'rgba(240,192,64,0.55)';
         ctx.lineWidth = 3;
         ctx.stroke();
-        if (sl.star > 1) {   // 星级小角标
+        // 星级：格子上沿的小圆点，和棋盘上的表示一致
+        var n = Math.max(1, Math.min(3, sl.star || 1));
+        for (var q = 0; q < n; q += 1) {
+          ctx.beginPath();
+          ctx.arc(sl.cx - (n - 1) * 6 + q * 12, sl.cy - r + 10, 4, 0, Math.PI * 2);
           ctx.fillStyle = '#f0c040';
-          ctx.font = 'bold 22px -apple-system, sans-serif';
-          ctx.fillText(new Array(sl.star + 1).join('★'), sl.cx - 8 * sl.star, sl.cy + r + 6);
+          ctx.fill();
         }
       });
 
@@ -754,6 +840,21 @@
     });
     html += '</div>';
     if (!keys.length) html += '<div class="empty-tip">这个羁绊没有分档数据</div>';
+
+    // 池里还能补谁：点了直接上阵，和微信版一致
+    var onBoard = {};
+    placedUnits().forEach(function (u) { onBoard[u.name] = 1; });
+    var cands = season.units.filter(function (u) {
+      return (u.traits || []).indexOf(name) >= 0 && !onBoard[u.name];
+    });
+    if (cands.length) {
+      html += '<div class="sec-title">池里还能补（点一下上场）</div><div class="grid-chips">';
+      cands.forEach(function (u) {
+        html += '<button type="button" class="ico-chip c' + u.cost + '" data-cand="' + esc(u.name) + '">' +
+          '<img src="' + esc(u.icon) + '" alt="">' + esc(u.name) + ' <em>' + (u.cost || 1) + '费</em></button>';
+      });
+      html += '</div>';
+    }
     el.modalBody.innerHTML = html;
   }
 
@@ -793,7 +894,7 @@
   function addFromPool(name) {
     var slot = firstEmpty();
     if (slot < 0) { toast('棋盘满了，先下阵一个'); return; }
-    state.board[slot] = { name: name, star: 2, items: [] };
+    state.board[slot] = { name: name, star: STAR_DEFAULT, items: [] };
     var cap = Engine.popCap(state.level || 7);
     renderBoard(); renderPop(); renderUnitBar(); save();
     if (placedUnits().length > cap) toast('超过 ' + state.level + ' 级人口上限，先下阵');
@@ -813,7 +914,58 @@
     toast('装上 ' + itemName);
   }
 
-  /* 指针拖拽：英雄池 → 棋盘，棋盘内换位 */
+  /* 撤销：清空 / 拖到垃圾桶删除都给 4 秒反悔窗口 */
+  var undoSnap = null;
+  var undoTimer = null;
+  function snapshot() {
+    undoSnap = {
+      board: state.board.map(function (u) { return u ? { name: u.name, star: u.star, items: (u.items || []).slice() } : null; }),
+      owned: state.owned.slice()
+    };
+  }
+  function showUndo(text) {
+    if (!el.undoBar) return;
+    el.undoText.textContent = text + ' · 4 秒内可撤销';
+    el.undoBar.hidden = false;
+    el.clearBtn.hidden = true;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () {
+      undoSnap = null;
+      undoTimer = null;
+      el.undoBar.hidden = true;
+      el.clearBtn.hidden = false;
+    }, 4000);
+  }
+  function doUndo() {
+    if (!undoSnap) return;
+    state.board = undoSnap.board;
+    state.owned = undoSnap.owned;
+    undoSnap = null;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = null;
+    el.undoBar.hidden = true;
+    el.clearBtn.hidden = false;
+    state.sel = null;
+    renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
+    toast('已撤销');
+  }
+
+  function trashRect() {
+    return el.trash ? el.trash.getBoundingClientRect() : null;
+  }
+  function overTrash(x, y) {
+    var r = trashRect();
+    if (!r || !r.width) return false;
+    // 按圆判断而不是方框，减少误删相邻格子
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var rad = r.width / 2 + 4;
+    var dx = x - cx;
+    var dy = y - cy;
+    return dx * dx + dy * dy <= rad * rad;
+  }
+
+  /* 指针拖拽：英雄池 → 棋盘，棋盘内换位，棋盘 → 垃圾桶删除 */
   var drag = null;
   document.addEventListener('pointerdown', function (e) {
     var poolItem = e.target.closest ? e.target.closest('.pool-item') : null;
@@ -843,6 +995,16 @@
     el.ghost.style.left = e.clientX + 'px';
     el.ghost.style.top = e.clientY + 'px';
     document.querySelectorAll('.hex.drop').forEach(function (h) { h.classList.remove('drop'); });
+
+    // 只有从棋盘上拖起来的棋子能丢垃圾桶
+    var canTrash = drag.from !== null && drag.from !== undefined;
+    var hot = canTrash && overTrash(e.clientX, e.clientY);
+    if (el.trash) {
+      el.trash.classList.toggle('show', !!canTrash);
+      el.trash.classList.toggle('hot', !!hot);
+      if (drag.moved) drag.overTrash = hot;
+    }
+    if (hot) return;
     var hit = document.elementFromPoint(e.clientX, e.clientY);
     var h = hit && hit.closest ? hit.closest('.hex') : null;
     if (h) h.classList.add('drop');
@@ -854,13 +1016,24 @@
     drag = null;
     el.ghost.hidden = true;
     document.querySelectorAll('.hex.drop').forEach(function (h) { h.classList.remove('drop'); });
+    if (el.trash) { el.trash.classList.remove('show'); el.trash.classList.remove('hot'); }
     if (d.moved) {
+      if (d.from !== null && d.from !== undefined && overTrash(e.clientX, e.clientY)) {
+        var gone = state.board[d.from];
+        snapshot();
+        state.board[d.from] = null;
+        state.sel = null;
+        renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
+        showUndo('已删除 ' + (gone ? gone.name : '棋子'));
+        track('remove_unit', { unit: gone ? gone.name : '' });
+        return;
+      }
       var hit = document.elementFromPoint(e.clientX, e.clientY);
       var h = hit && hit.closest ? hit.closest('.hex') : null;
       if (h) {
         var idx = Number(h.dataset.i);
         var src = d.from !== null && d.from !== undefined ? state.board[d.from] : null;
-        placeAt(idx, { name: d.name, star: (src && src.star) || 2, items: (src && src.items) || [] }, d.from);
+        placeAt(idx, { name: d.name, star: (src && src.star) || STAR_DEFAULT, items: (src && src.items) || [] }, d.from);
         state.sel = idx;
         renderBoard(); renderUnitBar();
       }
@@ -881,16 +1054,18 @@
     var t = e.target;
     var tab = t.closest('.tab');
     if (tab && tab.dataset.tab) { setTab(tab.dataset.tab); return; }
-    if (t.id === 'rec-btn') { openRec(); return; }
+    if (t.closest('#rec-btn')) { openRec(); return; }
     if (t.closest('[data-sheet-close]')) { el.sheet.hidden = true; return; }
     if (t.closest('[data-modal-close]')) { el.modal.hidden = true; return; }
     if (t.id === 'clear-btn') {
+      snapshot();
       state.board = new Array(COUNT).fill(null);
       state.sel = null; state.itemSel = null;
       renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
-      toast('棋盘已清空');
+      showUndo('棋盘已清空');
       return;
     }
+    if (t.id === 'undo-btn') { doUndo(); return; }
 
     // 英雄池筛选
     var cost = t.closest('[data-cost]');
@@ -954,6 +1129,31 @@
       return;
     }
 
+    // 全部成装：点一下选中，再点棋子装上（不必先合成）
+    var comp2 = t.closest('[data-completed]');
+    if (comp2) {
+      var cn2 = comp2.dataset.completed;
+      state.itemSel = state.itemSel === cn2 ? null : cn2;
+      renderItemsPane();
+      if (state.itemSel) toast('已选 ' + cn2 + '，点棋盘上的棋子装上');
+      return;
+    }
+
+    // 推荐出装：直接装到当前选中的棋子上
+    var recChip = t.closest('[data-rec]');
+    if (recChip && state.sel !== null) {
+      equip(state.sel, recChip.dataset.rec);
+      return;
+    }
+
+    // 羁绊详情里的候选：点一下上阵
+    var cand = t.closest('[data-cand]');
+    if (cand) {
+      addFromPool(cand.dataset.cand);
+      el.modal.hidden = true;
+      return;
+    }
+
     var star = t.closest('[data-star]');
     if (star && state.sel !== null) {
       state.board[state.sel].star = Number(star.dataset.star);
@@ -970,9 +1170,13 @@
       return;
     }
     if (t.id === 'ub-remove' && state.sel !== null) {
+      var removed = state.board[state.sel];
+      snapshot();
       state.board[state.sel] = null;
       state.sel = null;
-      renderBoard(); renderPop(); renderUnitBar(); save();
+      renderBoard(); renderPop(); renderUnitBar(); renderDrawer(); save();
+      showUndo('已下阵 ' + (removed ? removed.name : ''));
+      track('remove_unit', { unit: removed ? removed.name : '' });
       return;
     }
     if (t.id === 'ub-equip' && state.sel !== null) {
@@ -990,9 +1194,18 @@
     }
   });
 
+  /* 图标加载失败：藏掉图，露出背后的首字兜底（不写内联事件，避免安全检测报错） */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var face = img.closest && img.closest('.hex-face');
+    if (face) face.classList.add('imgerr');
+    var tile = img.closest && img.closest('.item-tile');
+    if (tile) tile.classList.add('imgerr');
+  }, true);
+
   /* 输入 */
-  el.level.addEventListener('input', function () {
-    var v = parseInt(el.level.value, 10);
+  el.level.addEventListener('input', function () {    var v = parseInt(el.level.value, 10);
     state.level = isNaN(v) ? 7 : Math.max(1, Math.min(10, v));
     renderPop(); save();
   });
@@ -1049,7 +1262,7 @@
       demo.forEach(function (n) {
         if (!unitsByName[n]) return;
         var slot = firstEmpty();
-        if (slot >= 0) state.board[slot] = { name: n, star: 2, items: [] };
+        if (slot >= 0) state.board[slot] = { name: n, star: STAR_DEFAULT, items: [] };
       });
       renderBoard(); renderPop(); save();
     }

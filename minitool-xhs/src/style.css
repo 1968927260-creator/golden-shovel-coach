@@ -113,57 +113,183 @@ button:active { transform: scale(.97); }
 }
 .popline .ghost { font-size: 11px; padding: 2px 8px; color: var(--muted); }
 
+/* 清空 / 删除后的撤销条，占同一行，不遮棋盘 */
+.undo-bar {
+  flex: 1;
+  display: flex; align-items: center; gap: 6px;
+  min-width: 0;
+}
+.undo-bar span {
+  font-size: 11px; color: var(--gold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.undo-btn {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(240, 192, 90, .18);
+  border: 1px solid rgba(240, 192, 90, .55);
+  color: var(--gold);
+  font-size: 11px;
+}
+
 /* ---------- 棋盘 ---------- */
 .board-wrap {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 10px;
+  margin: 4px 10px 0;
+  padding: 6px 10px;
+  border: 1px solid #232c3b;
+  border-radius: 12px;
+  background: radial-gradient(120% 80% at 50% 0%, #1a2433 0%, #10151d 70%);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .45);
 }
-.hex-board { width: 100%; display: flex; flex-direction: column; gap: 5px; }
-.board-row { display: flex; gap: 5px; justify-content: flex-start; }
-.board-row.odd { padding-left: calc((100% - 32px) / 15); }
-.hex {
-  position: relative;
-  flex: 0 0 auto;
-  width: calc((100% - 32px) / 7.5);
-  min-width: 0;
-  aspect-ratio: 1 / 1.12;
-  background: linear-gradient(165deg, #232c3d, #171e2b);
+.hex-board {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0 2px;
+}
+/*
+ * 与微信小程序同构：7 格 × 4 排，格宽 = 容器宽 / 7.5（给奇数排的右移半格留位置），
+ * 格高 = 格宽 × 104/90，行距 = 0.75 × 格高（用负 margin 让上下排咬合成蜂窝）。
+ * 偶数排左移半格的 1/4、奇数排右移同样距离，两排合起来整体居中。
+ */
+.hex-board { position: relative; width: 100%; }
+/* 格子的 left/top/width/height 由 JS 按容器宽算好，绝对定位，像素级对齐 */
+.hex { position: absolute; }
+/* 外层 = 描边，内层内缩 = 填充，中间露出的就是六边形边线 */
+.hex-bg, .hex-fill {
+  position: absolute;
+  inset: 0;
   clip-path: var(--hex);
+  transition: background .15s;
+}
+.hex-bg { background: #2a3342; }
+.hex-fill { inset: 2px; background: #1a2130; }
+.hex.filled .hex-bg { background: #3d4d66; }
+.hex.filled .hex-fill { background: #232c3b; }
+.hex.sel .hex-bg { background: var(--gold); }
+.hex.sel .hex-fill { inset: 3px; background: #3a3320; }
+.hex.drop .hex-bg { background: #ffd76a; }
+.hex.drop .hex-fill { inset: 3px; background: #5a4a1e; }
+
+/* 棋子头像：格子中部方形内嵌，避开六边形尖角；边框颜色 = 费用 */
+.hex-face {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #1b222c;
+  border: 2px solid #6b7889;
   display: grid;
   place-items: center;
-  transition: background .15s, opacity .15s;
 }
-.hex.empty { background: linear-gradient(165deg, #1c2431, #141a25); opacity: .92; }
-.hex.drop { background: linear-gradient(165deg, #4b3f6b, #2a2440); }
-.hex.sel { background: linear-gradient(165deg, #6a5320, #3a2c11); }
-.hex .pt { position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; object-fit: contain; display: block; }
-.hex .cost {
-  position: absolute; left: 3px; top: 3px;
-  font-size: 8px; color: #0b0e14; font-weight: 700;
-  width: 12px; height: 12px; border-radius: 50%;
+.hex-face.c1 { border-color: #6b7889; }
+.hex-face.c2 { border-color: #63c8a1; }
+.hex-face.c3 { border-color: #6fb7ff; }
+.hex-face.c4 { border-color: #c084fc; }
+.hex-face.c5 { border-color: #f0c05a; }
+/* 7 费：金边 + 紫圈，和 5 费区分开 */
+.hex-face.c7 {
+  border-color: #ffd76a;
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, .55), 0 0 10px rgba(192, 132, 252, .6);
+}
+.hex-face em {
+  position: absolute; inset: 0;
   display: grid; place-items: center;
-  background: var(--muted);
+  font-style: normal; font-size: 9px; color: #6b7889;
 }
-.hex .cost.c1 { background: #9aa4b2; }
-.hex .cost.c2 { background: #63c8a1; }
-.hex .cost.c3 { background: #6fb7ff; }
-.hex .cost.c4 { background: #c48cff; }
-.hex .cost.c5 { background: #f0c05a; }
-.hex .stars {
-  position: absolute; bottom: 1px; left: 0; right: 0;
-  text-align: center; font-size: 8px; line-height: 1;
-  color: var(--gold); letter-spacing: -1px;
-  text-shadow: 0 1px 2px #000;
+.hex-face img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hex-face.imgerr img { display: none; }
+
+/* 星级：格子顶部 1~3 颗小圆点 */
+.hex-dots {
+  position: absolute;
+  z-index: 3;
+  top: 4%;
+  left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
 }
-.hex .dots {
-  position: absolute; top: 3px; right: 3px;
-  display: flex; flex-direction: column; gap: 1px;
+.hex-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 3px rgba(240, 192, 90, .85);
 }
-.hex .dots i { width: 4px; height: 4px; border-radius: 1px; background: var(--gold); display: block; }
+
+/* 携带的装备：格子底部一排小图标（尖角区留白，不压到下一排） */
+.hex-items {
+  position: absolute;
+  z-index: 2;
+  bottom: 9%;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+}
+.hex-items i {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #2a3342;
+  display: block;
+}
+.hex-items img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---------- 垃圾桶（只在拖动棋盘棋子时露出） ---------- */
+.trash {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(18, 24, 33, .94);
+  border: 2px dashed rgba(255, 107, 107, .55);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s, background .12s;
+}
+.trash.show { opacity: 1; }
+.trash.hot {
+  background: rgba(255, 107, 107, .24);
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, .22), 0 4px 14px rgba(0, 0, 0, .55);
+}
+.trash-bin { position: relative; width: 19px; height: 22px; display: block; }
+.trash-handle {
+  position: absolute; top: 0; left: 50%; margin-left: -4px;
+  width: 8px; height: 2px; border-radius: 1px 1px 0 0;
+  background: #ff8f8f;
+}
+.trash-lid {
+  position: absolute; top: 2px; left: 0; right: 0; height: 2px;
+  border-radius: 1px; background: #ff8f8f;
+}
+.trash-can {
+  position: absolute; top: 6px; left: 2px; right: 2px; bottom: 0;
+  border: 2px solid #ff8f8f; border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+.trash.hot .trash-can, .trash.hot .trash-lid, .trash.hot .trash-handle {
+  border-color: #ff6b6b; background-color: #ff6b6b;
+}
 
 /* ---------- 棋子操作条 ---------- */
 .unit-bar {
@@ -199,11 +325,30 @@ button:active { transform: scale(.97); }
 .item-slots .slot.filled { border-style: solid; border-color: #4a3a1f; background: #1c1710; }
 .item-slots .slot img { width: 100%; height: 100%; object-fit: contain; }
 
+/* 棋子操作条里的推荐出装：点一下直接装 */
+.rec-chips { display: flex; gap: 5px; flex: 1; overflow-x: auto; }
+.rec-chips::-webkit-scrollbar { display: none; }
+.rec-chip {
+  flex: none;
+  display: flex; align-items: center; gap: 4px;
+  padding: 2px 7px 2px 3px;
+  border-radius: 7px;
+  background: #101724;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  color: #cfd8e6;
+  max-width: 108px;
+}
+.rec-chip img { width: 16px; height: 16px; object-fit: contain; }
+.rec-chip.on { border-color: var(--gold); color: var(--gold); background: #1c1710; }
+.rec-chip b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 /* ---------- 底部抽屉 ---------- */
 .drawer {
   flex: 0 0 auto;
-  height: 34vh;
-  min-height: 190px;
+  height: 42vh;
+  min-height: 250px;
+  max-height: 460px;
   margin-top: auto;
   background: linear-gradient(180deg, #151b27, #10151f);
   border-top: 1px solid var(--line);
@@ -269,6 +414,7 @@ button:active { transform: scale(.97); }
 .pool-item.c3 { border-color: #2f5a80; }
 .pool-item.c4 { border-color: #5a3f80; }
 .pool-item.c5 { border-color: #7a5c22; }
+.pool-item.c7 { border-color: #ffd76a; box-shadow: 0 0 0 1px rgba(192, 132, 252, .5); }
 
 /* 装备面板 */
 .sec-title { font-size: 11px; color: var(--muted); margin: 8px 0 6px; display: flex; align-items: center; gap: 6px; }
@@ -286,6 +432,34 @@ button:active { transform: scale(.97); }
 .ico-chip img { width: 20px; height: 20px; object-fit: contain; }
 .ico-chip.on { border-color: var(--gold); background: #1c1710; color: var(--gold); }
 .ico-chip em { font-style: normal; color: var(--muted); font-size: 10px; }
+
+/* 成装网格：图标 + 名字 + 配方 */
+.item-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.item-tile {
+  border-radius: 8px;
+  background: #101724;
+  border: 1px solid var(--line);
+  padding: 5px 4px 4px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  touch-action: none;
+}
+.item-tile.on { border-color: var(--gold); background: #1c1710; }
+.item-tile-ic {
+  position: relative;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+}
+.item-tile-ic img { width: 100%; height: 100%; object-fit: contain; position: relative; }
+.item-tile-ic em {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-style: normal; font-size: 10px; color: #8d9bb0;
+}
+.item-tile.imgerr .item-tile-ic img { display: none; }
+.item-tile b { font-size: 10px; font-weight: 500; color: #cfd8e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.item-tile .recipe { font-size: 9px; color: #5d6b80; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.item-tile .cnt { position: absolute; right: 0; bottom: 0; font-size: 9px; color: var(--gold); }
 
 /* 海克斯槽 */
 .aug-slots { display: flex; gap: 8px; }

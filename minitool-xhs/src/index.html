@@ -28,11 +28,19 @@
   <div class="popline">
     <span id="pop-count" class="pop">场上 0/7</span>
     <span id="trait-peek" class="peek"></span>
+    <span id="undo-bar" class="undo-bar" hidden>
+      <span id="undo-text">已删除 · 4 秒内可撤销</span>
+      <button id="undo-btn" class="undo-btn" type="button">撤销</button>
+    </span>
     <button id="clear-btn" class="ghost" type="button">清空</button>
   </div>
 
   <div class="board-wrap">
     <div id="hex-board" class="hex-board"></div>
+    <!-- 右下角垃圾桶：拖动棋盘棋子到这里即删除，只在拖拽时露出 -->
+    <div id="trash" class="trash">
+      <span class="trash-bin"><span class="trash-handle"></span><span class="trash-lid"></span><span class="trash-can"></span></span>
+    </div>
   </div>
 
   <div id="drawer" class="drawer" hidden>
@@ -53,6 +61,10 @@
       <span class="ub-label">装备</span>
       <div class="item-slots" id="ub-items"></div>
       <button class="ghost sm" id="ub-equip" type="button">装装备</button>
+    </div>
+    <div class="ub-row" id="ub-rec-row" hidden>
+      <span class="ub-label">推荐</span>
+      <div class="rec-chips" id="ub-rec"></div>
     </div>
   </div>
 
