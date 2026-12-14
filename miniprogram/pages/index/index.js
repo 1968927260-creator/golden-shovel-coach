@@ -38,7 +38,21 @@ Page({
     },
 
     onLoad() {
+        this.renderMeta();
+        this.render();
+    },
+
+    // 榜单热更新是异步的（app.onLaunch 里联网拉取），每次切回本页都用引擎最新数据重绘。
+    onShow() {
+        this.renderMeta();
+        this.render();
+    },
+
+    renderMeta() {
         const meta = engine.season.meta;
+        const app = getApp();
+        const mode = app && app.globalData ? app.globalData.rankMode : 'builtin';
+        const modeText = mode === 'live' ? '已更新至今日' : (mode === 'cache' ? '本地缓存' : '内置榜单');
         this.setData({
             meta: {
                 label: meta.label,
@@ -46,9 +60,11 @@ Page({
                 count: meta.counts,
                 generatedAt: meta.generatedAt,
                 rankSource: meta.rankSource,
+                rankDate: meta.rankDate || '',
+                rankUpdatedAt: meta.rankUpdatedAt || '',
+                rankModeText: modeText,
             },
         });
-        this.render();
     },
 
     pickSort(event) {
@@ -90,6 +106,7 @@ Page({
         const list = comps.map(function (c) {
             const core = (c.core_units || []).map(function (u) { return u.name; });
             const tier = engine.tierOf(c);
+            const trend = engine.trendOf(c);
             return {
                 id: c.id,
                 name: c.name,
@@ -102,6 +119,10 @@ Page({
                 win: fmt.pct(c.win_rate),
                 sample: fmt.sample(c.sample_size),
                 source: fmt.sourceLabel(c.source),
+                rank: c.rank || '',
+                trendArrow: trend.arrow,
+                trendClass: trend.cls,
+                trendText: trend.text,
             };
         });
 

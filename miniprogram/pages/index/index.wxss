@@ -94,3 +94,29 @@
 .foot-note view + view {
     margin-top: 6rpx;
 }
+
+/* 每日榜单：更新状态 / 排名 / 升降趋势（红升绿跌，符合国内习惯） */
+.rank-status {
+    display: inline-block;
+    margin-top: 6rpx;
+    padding: 2rpx 12rpx;
+    border: 1rpx solid #2f6d4f;
+    border-radius: 20rpx;
+    color: #7fd6a6;
+    background: rgba(47, 109, 79, .16);
+}
+
+.rank-no {
+    color: #f0c05a;
+    font-weight: 700;
+    margin-right: 8rpx;
+}
+
+.trend {
+    font-weight: 700;
+    font-size: 22rpx;
+}
+
+.trend.up { color: #ff6b6b; }     /* 排名上升：红 */
+.trend.down { color: #5fd08a; }   /* 排名下降：绿 */
+.trend.new { color: #f0c05a; }    /* 新上榜：金 */

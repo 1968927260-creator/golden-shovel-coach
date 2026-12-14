@@ -39,6 +39,8 @@ jobs:
         run: node tests/engine_contract.test.js
       - name: 微信小程序页面
         run: node tests/miniprogram_pages.test.js
+      - name: 每日榜单热更新链路
+        run: node tests/rank_sync.test.js
       - name: 小红书小程序页面
         run: node tests/xhs_miniprogram_pages.test.js
       - name: 小红书小组件

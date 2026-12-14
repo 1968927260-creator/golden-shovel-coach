@@ -15,6 +15,7 @@
             <view>
                 <view class="card-title">强度榜</view>
                 <view class="muted">{{statLine}}</view>
+                <view class="tiny rank-status">{{meta.rankModeText}}<text wx:if="{{meta.rankDate}}"> · {{meta.rankDate}}</text></view>
             </view>
             <view class="btn primary" bindtap="goBoard">看你的阵容 →</view>
         </view>
@@ -43,7 +44,9 @@
         <view class="comp-row">
             <view class="tier {{item.tierClass}}">{{item.tier}}</view>
             <view class="grow">
-                <view class="comp-name ellipsis">{{item.name}}</view>
+                <view class="comp-name ellipsis">
+                    <text class="rank-no" wx:if="{{item.rank}}">#{{item.rank}}</text>{{item.name}}<text class="trend {{item.trendClass}}" wx:if="{{item.trendArrow}}"> {{item.trendArrow}}</text>
+                </view>
                 <view class="tiny ellipsis">核心：{{item.core}}</view>
             </view>
             <view class="metric">

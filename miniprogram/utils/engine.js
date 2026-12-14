@@ -864,6 +864,87 @@ function augmentFit(name, board) {
   return score;
 }
 
+/**
+ * 用每日榜单数据覆盖引擎内的阵容与榜单元信息（供 rankSync 热更新调用）。
+ * 采用「按 id 就地更新」而不是整体替换：云端的 ranking 字段覆盖到包内阵容上，
+ * 包内已有的装备/变体等静态内容得以保留，避免热更新把出装弄丢。
+ * 返回实际更新的阵容条数。
+ */
+function applyRankData(payload) {
+  if (!payload || !Array.isArray(payload.comps)) return 0;
+  const incoming = payload.comps;
+  const byId = {};
+  incoming.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+
+  // 旧榜单里已下架的阵容：从数据里移除，避免推荐到过时的阵容
+  const next = [];
+  season.comps.forEach(function (c) {
+    const fresh = byId[c.id];
+    if (!fresh) return;
+    // 只覆盖榜单相关字段，静态内容（core_units.items / items / variants）保留包内版本，
+    // 但若云端带了更完整的装备也一并吸收。
+    const merged = Object.assign({}, c, {
+      rank: fresh.rank,
+      prevRank: fresh.prevRank,
+      rankDelta: fresh.rankDelta,
+      avgDelta: fresh.avgDelta,
+      trend: fresh.trend,
+      grade: fresh.grade || c.grade,
+      tier: fresh.tier || c.tier,
+      avg_placement: fresh.avgPlacement !== undefined ? fresh.avgPlacement
+        : (fresh.avg_placement !== undefined ? fresh.avg_placement : c.avg_placement),
+      top4_rate: fresh.top4Rate !== undefined ? fresh.top4Rate
+        : (fresh.top4_rate !== undefined ? fresh.top4_rate : c.top4_rate),
+      win_rate: fresh.winRate !== undefined ? fresh.winRate
+        : (fresh.win_rate !== undefined ? fresh.win_rate : c.win_rate),
+      sample_size: fresh.sampleSize !== undefined ? fresh.sampleSize
+        : (fresh.sample_size !== undefined ? fresh.sample_size : c.sample_size),
+    });
+    // 云端 brief 只带核心/棋盘名字，若包内缺装备而云端给了，则补上
+    if (!c.core_units || !c.core_units.some(function (u) { return (u.items || []).length; })) {
+      if (Array.isArray(fresh.core)) {
+        merged.core_units = fresh.core.map(function (n) {
+          const old = (c.core_units || []).filter(function (u) { return u.name === n; })[0];
+          return Object.assign({ name: n, star: 2, items: [] }, old || {});
+        });
+      }
+    }
+    next.push(merged);
+  });
+
+  // 云端有而包内没有的新阵容：直接收下（字段尽量补全）
+  const existingIds = {};
+  season.comps.forEach(function (c) { existingIds[c.id] = true; });
+  incoming.forEach(function (fresh) {
+    if (!fresh || !fresh.id || existingIds[fresh.id]) return;
+    next.push(Object.assign({}, fresh, {
+      core_units: (fresh.core || []).map(function (n) { return { name: n, star: 2, items: [] }; }),
+      board: (fresh.board || []).map(function (n) { return { name: n, star: 2, items: [] }; }),
+      items: {}, traits: [], variants: [],
+    }));
+  });
+
+  // 保留 tierRank/tierLabel 的确定性派生，保证 tierOf 仍可用
+  next.forEach(function (c) {
+    if (typeof c.tierRank !== 'number') {
+      c.tierRank = TIER_FALLBACK[c.grade || c.tier] !== undefined
+        ? TIER_FALLBACK[c.grade || c.tier] : 3;
+    }
+    if (!c.tierLabel) c.tierLabel = 'T' + c.tierRank;
+  });
+
+  season.comps = next;
+  // 重建 id 索引（const 对象，属性可变）
+  Object.keys(compsById).forEach(function (k) { delete compsById[k]; });
+  next.forEach(function (c) { compsById[c.id] = c; });
+
+  const meta = payload.meta || {};
+  if (meta.fetchedAt) season.meta.rankUpdatedAt = meta.fetchedAt;
+  if (meta.date || meta.rankDate) season.meta.rankDate = meta.date || meta.rankDate;
+  if (meta.diff) season.meta.rankDiff = meta.diff;
+  return next.length;
+}
+
 function tierlist(limit) {
   const list = season.comps.slice();
   list.sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
@@ -887,6 +968,7 @@ function trendOf(comp) {
 
 module.exports = {
   season: season,
+  applyRankData: applyRankData,
   tierlist: tierlist,
   trendOf: trendOf,
   unitsByName: unitsByName,

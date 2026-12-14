@@ -61,6 +61,10 @@ global.wx = {
 let captured = null;
 global.Page = function (cfg) { captured = cfg; };
 global.App = function () {};
+// 页面 onShow 里读 getApp().globalData.rankMode，给个轻量 mock
+global.getApp = function () {
+    return { globalData: { rankMode: 'builtin', rankDate: '', rankUpdatedAt: '' } };
+};
 
 /** 按小程序 setData 的路径语义解析 "rows[1].cells[3].over" */
 function parsePath(key) {

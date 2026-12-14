@@ -23,7 +23,7 @@ function isValid(payload) {
     if (!Array.isArray(comps) || comps.length === 0) return false;
     const okComps = comps.every(function (c) {
         return c && typeof c.id === 'string' && typeof c.name === 'string'
-            && Array.isArray(c.core_units);
+            && (Array.isArray(c.core_units) || Array.isArray(c.core));
     });
     if (!okComps) return false;
     // 至少要有榜单日期或 fetcheAt 之一，避免误把无关 JSON 当成榜单

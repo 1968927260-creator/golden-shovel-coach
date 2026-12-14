@@ -1,0 +1,51 @@
+name: daily-tierlist
+
+# 每日刷新 S19 强度榜：抓取真实榜单 -> 生成当日快照/diff -> 导出 season.js -> 提交回仓库。
+# 小程序启动联网拉取 data/tierlist/S19/latest.json（发布到公网后）即可拿到当天榜单，
+# 推荐引擎因「榜单强度」是评分维度，会同步推荐当前最强阵容。
+#
+# 抓取失败不降级：脚本返回非 0，本 workflow 失败，绝不写入伪造数据。
+
+on:
+  schedule:
+    # 每天北京时间 09:00（UTC 01:00）自动刷新
+    - cron: '0 1 * * *'
+  workflow_dispatch:  # 也可在 Actions 页面手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-tierlist
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: 安装抓取依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install httpx beautifulsoup4
+
+      - name: 刷新榜单（抓取 -> 快照 -> diff -> 导出 season.js）
+        run: python3 scripts/refresh_tierlist.py --no-build
+
+      - name: 提交当日榜单与导出数据
+        run: |
+          git config user.name "daily-tierlist-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/tierlist/S19 miniprogram/data/season.js
+          if git diff --cached --quiet; then
+            echo "榜单无变化，跳过提交"
+          else
+            git commit -m "chore(tierlist): 每日榜单刷新 $(date -u +%Y-%m-%d)"
+            git push
+          fi
