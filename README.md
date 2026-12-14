@@ -1,5 +1,10 @@
 # 金铲铲阵容教练（JCC Comp Coach）
 
+![ci](https://github.com/1968927260-creator/golden-shovel-coach/actions/workflows/ci.yml/badge.svg)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![tests](https://img.shields.io/badge/tests-300%2B%20assertions-brightgreen)
+![endpoints](https://img.shields.io/badge/%E7%AB%AF-5%20%E7%A7%8D-8a4aff)
+
 本地运行的金铲铲之战阵容推荐工具：**摆盘 → 拿到匹配阵容 + 后续玩法建议**，顺便看当前赛季的版本强度榜。
 
 主界面做成金铲铲「编辑阵容」的样子：4×7 六边形棋盘，左侧弈子池按 1–5 费分组，直接把弈子拖到棋盘或备战席；点棋子会在棋子正上方浮出 1★/2★/3★ 和三格装备（改星级、卸装备都在这里，右侧没有单独的「选中弈子」面板），点棋盘空白处收起。右侧实时面板把羁绊做成游戏里那种徽章图标——激活的亮金、没激活的灰，右下角标当前人数或档位，点徽章展开二级面板看各档位效果。
@@ -70,6 +75,8 @@ node tests/parity_check.js /tmp/parity_py.json  # 双端对拍（先生成 pytho
 `.github/workflows/ci.yml` 在每次 push 跑上面全部；`LICENSE` 为 MIT。
 
 产品视角的三个技能笔记（埋点 / Canvas / 共享平台，含踩坑清单和五端能力差异表）在 `docs/产品技能笔记-埋点-画布-共享平台.md`。
+
+**想按"学"的顺序读代码**，建议这条线：`frontend/analytics.js`（12 行看懂批量+兜底）→ `backend/main.py` 的 `/api/track`（服务端怎么落表）→ `minitool-xhs/src/app.js` 的 `drawShareCard`（Canvas 怎么造一张图）→ `tests/parity_check.js`（两个引擎怎么对拍）。每个文件顶部注释都写了"为什么这么写"，而不是"这是什么"。
 
 ---
 
