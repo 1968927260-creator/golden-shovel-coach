@@ -1,8 +1,8 @@
 {
  "meta": {
   "season": "S19",
-  "fetchedAt": "2026-12-16 01:56",
-  "date": "2026-12-16",
+  "fetchedAt": "2026-12-17 01:46",
+  "date": "2026-12-17",
   "source": "tftnotes",
   "count": 14,
   "tierCounts": {
@@ -12,27 +12,182 @@
    "C": 0
   },
   "diff": {
-   "up": 0,
-   "down": 0,
+   "up": 8,
+   "down": 5,
    "new": 0,
    "gone": 0,
-   "significant": false,
+   "significant": true,
    "reasons": [
-    "均名波动：双电子泽丽(+0.22)"
+    "前三换位：非主流奇亚娜伊芙琳→K/DA转芬妮→武器芬妮",
+    "上升：非主流奇亚娜伊芙琳(+5)、K/DA转芬妮(+5)、武器芬妮(+2)、主宰寒冰(+1)",
+    "下降：迅击天使(-1)、爵士派克兔牛(-3)、双电子泽丽(-5)、爵士乐天使史密奇(-3)",
+    "均名波动：非主流奇亚娜伊芙琳(+0.33)、K/DA转芬妮(+0.22)、双电子泽丽(-0.47)"
    ]
   },
   "errors": []
  },
  "comps": [
   {
+   "id": "S19-classic-wr-aefb6e",
+   "name": "非主流奇亚娜伊芙琳",
+   "tier": "S",
+   "grade": "S-",
+   "avgPlacement": 3.87,
+   "top4Rate": 0.628,
+   "winRate": 0.151,
+   "sampleSize": 853,
+   "core": [
+    "奇亚娜",
+    "古拉加斯",
+    "伊芙琳"
+   ],
+   "board": [
+    "奇亚娜",
+    "古拉加斯",
+    "奎桑提",
+    "凯南",
+    "伊芙琳",
+    "艾克",
+    "格雷福斯"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/renegade-qiyana-evelynn?team=lv6&from=%2F%23guide-card-patch-renegade-qiyana-evelynn-3ef809aa-be66-4eb0-872f-b44a9255cce0%7E3ef809aa-be66-4eb0-872f-b44a9255cce0",
+   "rank": 1,
+   "prevRank": 6,
+   "rankDelta": 5,
+   "avgDelta": 0.33,
+   "trend": "up"
+  },
+  {
+   "id": "S19-classic-wr-7ef1f2",
+   "name": "K/DA转芬妮",
+   "tier": "A",
+   "grade": "A",
+   "avgPlacement": 3.93,
+   "top4Rate": 0.603,
+   "winRate": 0.229,
+   "sampleSize": 1300,
+   "core": [
+    "萨勒芬妮",
+    "古拉加斯",
+    "妮蔻"
+   ],
+   "board": [
+    "莉莉娅",
+    "古拉加斯",
+    "伊芙琳",
+    "蕾欧娜",
+    "妮蔻",
+    "阿狸",
+    "阿卡丽"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/kda-seraphine?team=lv7&from=%2F%23guide-card-patch-sample-block-0367-00000000-0000-4000-8000-000000000094%7E00000000-0000-4000-8000-000000000094",
+   "rank": 2,
+   "prevRank": 7,
+   "rankDelta": 5,
+   "avgDelta": 0.22,
+   "trend": "up"
+  },
+  {
+   "id": "S19-classic-wr-2473f3",
+   "name": "武器芬妮",
+   "tier": "S",
+   "grade": "S",
+   "avgPlacement": 3.99,
+   "top4Rate": 0.597,
+   "winRate": 0.223,
+   "sampleSize": 1100,
+   "core": [
+    "贾克斯",
+    "内瑟斯",
+    "萨勒芬妮"
+   ],
+   "board": [
+    "内瑟斯",
+    "贾克斯",
+    "莉莉娅",
+    "凯南",
+    "奎桑提",
+    "蕾欧娜"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/bodyguard-jax-seraphine?team=lv6&from=%2F%23guide-card-patch-bodyguard-jax-seraphine-ffb93b66-c3cc-4630-8cf4-fef7a19055ee%7Effb93b66-c3cc-4630-8cf4-fef7a19055ee",
+   "rank": 3,
+   "prevRank": 5,
+   "rankDelta": 2,
+   "avgDelta": 0.13,
+   "trend": "up"
+  },
+  {
+   "id": "S19-classic-wr-d54574",
+   "name": "迅击天使",
+   "tier": "S",
+   "grade": "S-",
+   "avgPlacement": 4.27,
+   "top4Rate": 0.568,
+   "winRate": 0.08,
+   "sampleSize": 162,
+   "core": [
+    "凯尔",
+    "约里克"
+   ],
+   "board": [
+    "加里奥",
+    "约里克",
+    "斯维因",
+    "洛克",
+    "奥拉夫",
+    "凯尔",
+    "巴德",
+    "吉格斯",
+    "泽丽"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/swiftstriker-kayle?team=lv8&from=%2F%23guide-card-patch-swiftstriker-kayle-d185d4a2-479c-4b24-bfe4-9fe9493c9548%7Ed185d4a2-479c-4b24-bfe4-9fe9493c9548",
+   "rank": 4,
+   "prevRank": 3,
+   "rankDelta": -1,
+   "avgDelta": -0.02,
+   "trend": "down"
+  },
+  {
+   "id": "S19-classic-wr-0d64dc",
+   "name": "爵士派克兔牛",
+   "tier": "S",
+   "grade": "S-",
+   "avgPlacement": 4.26,
+   "top4Rate": 0.564,
+   "winRate": 0.099,
+   "sampleSize": 847,
+   "core": [
+    "阿萝拉",
+    "阿利斯塔",
+    "派克"
+   ],
+   "board": [
+    "斯维因",
+    "派克",
+    "加里奥",
+    "洛克",
+    "阿利斯塔",
+    "巴德",
+    "梅尔",
+    "阿萝拉",
+    "芮尔"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/jazz-pyke-aurora?team=lv8&from=%2F%23guide-card-patch-sample-block-1090-00000000-0000-4000-8000-000000001241%7E00000000-0000-4000-8000-000000001241",
+   "rank": 5,
+   "prevRank": 2,
+   "rankDelta": -3,
+   "avgDelta": -0.07,
+   "trend": "down"
+  },
+  {
    "id": "S19-classic-wr-367895",
    "name": "双电子泽丽",
    "tier": "S",
    "grade": "S",
-   "avgPlacement": 3.62,
-   "top4Rate": 0.631,
-   "winRate": 0.312,
-   "sampleSize": 27700,
+   "avgPlacement": 4.09,
+   "top4Rate": 0.556,
+   "winRate": 0.237,
+   "sampleSize": 717,
    "core": [
     "泽丽",
     "蒙多医生",
@@ -50,84 +205,21 @@
     "史密奇"
    ],
    "sourceUrl": "https://tftnotes.com/guides/edm-zeri?team=95-lv9&from=%2F%23guide-card-patch-sample-block-0235-00000000-0000-4000-8000-000000000105%7E00000000-0000-4000-8000-000000000105",
-   "rank": 1,
+   "rank": 6,
    "prevRank": 1,
-   "rankDelta": 0,
-   "avgDelta": 0.22,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-0d64dc",
-   "name": "爵士派克兔牛",
-   "tier": "S",
-   "grade": "S-",
-   "avgPlacement": 4.19,
-   "top4Rate": 0.575,
-   "winRate": 0.114,
-   "sampleSize": 37500,
-   "core": [
-    "阿萝拉",
-    "阿利斯塔",
-    "派克"
-   ],
-   "board": [
-    "加里奥",
-    "斯维因",
-    "阿利斯塔",
-    "派克",
-    "洛克",
-    "巴德",
-    "梅尔",
-    "阿萝拉",
-    "芮尔"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/jazz-pyke-aurora?team=lv8&from=%2F%23guide-card-patch-sample-block-1090-00000000-0000-4000-8000-000000001241%7E00000000-0000-4000-8000-000000001241",
-   "rank": 2,
-   "prevRank": 2,
-   "rankDelta": 0,
-   "avgDelta": -0.03,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-d54574",
-   "name": "迅击天使",
-   "tier": "S",
-   "grade": "S-",
-   "avgPlacement": 4.25,
-   "top4Rate": 0.575,
-   "winRate": 0.092,
-   "sampleSize": 2000,
-   "core": [
-    "凯尔",
-    "约里克"
-   ],
-   "board": [
-    "加里奥",
-    "约里克",
-    "斯维因",
-    "洛克",
-    "奥拉夫",
-    "凯尔",
-    "巴德",
-    "吉格斯",
-    "泽丽"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/swiftstriker-kayle?team=lv8&from=%2F%23guide-card-patch-swiftstriker-kayle-d185d4a2-479c-4b24-bfe4-9fe9493c9548%7Ed185d4a2-479c-4b24-bfe4-9fe9493c9548",
-   "rank": 3,
-   "prevRank": 3,
-   "rankDelta": 0,
-   "avgDelta": -0.06,
-   "trend": "keep"
+   "rankDelta": -5,
+   "avgDelta": -0.47,
+   "trend": "down"
   },
   {
    "id": "S19-classic-wr-40b34e",
    "name": "爵士乐天使史密奇",
    "tier": "S",
    "grade": "S-",
-   "avgPlacement": 4.21,
-   "top4Rate": 0.563,
-   "winRate": 0.095,
-   "sampleSize": 43500,
+   "avgPlacement": 4.35,
+   "top4Rate": 0.53,
+   "winRate": 0.077,
+   "sampleSize": 1100,
    "core": [
     "凯尔",
     "约里克"
@@ -144,163 +236,42 @@
     "史密奇"
    ],
    "sourceUrl": "https://tftnotes.com/guides/jazz-smeech?team=lv8&from=%2F%23guide-card-patch-sample-block-0275-00000000-0000-4000-8000-000000000014%7E00000000-0000-4000-8000-000000000014",
-   "rank": 4,
-   "prevRank": 4,
-   "rankDelta": 0,
-   "avgDelta": -0.03,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-2473f3",
-   "name": "武器芬妮",
-   "tier": "S",
-   "grade": "S",
-   "avgPlacement": 4.12,
-   "top4Rate": 0.558,
-   "winRate": 0.226,
-   "sampleSize": 46400,
-   "core": [
-    "贾克斯",
-    "内瑟斯",
-    "萨勒芬妮"
-   ],
-   "board": [
-    "内瑟斯",
-    "贾克斯",
-    "莉莉娅",
-    "凯南",
-    "奎桑提",
-    "蕾欧娜"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/bodyguard-jax-seraphine?team=lv6&from=%2F%23guide-card-patch-bodyguard-jax-seraphine-ffb93b66-c3cc-4630-8cf4-fef7a19055ee%7Effb93b66-c3cc-4630-8cf4-fef7a19055ee",
-   "rank": 5,
-   "prevRank": 5,
-   "rankDelta": 0,
-   "avgDelta": 0.03,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-aefb6e",
-   "name": "非主流奇亚娜伊芙琳",
-   "tier": "S",
-   "grade": "S-",
-   "avgPlacement": 4.2,
-   "top4Rate": 0.558,
-   "winRate": 0.134,
-   "sampleSize": 32200,
-   "core": [
-    "奇亚娜",
-    "古拉加斯",
-    "伊芙琳"
-   ],
-   "board": [
-    "奇亚娜",
-    "古拉加斯",
-    "奎桑提",
-    "凯南",
-    "伊芙琳",
-    "艾克",
-    "格雷福斯"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/renegade-qiyana-evelynn?team=lv6&from=%2F%23guide-card-patch-renegade-qiyana-evelynn-3ef809aa-be66-4eb0-872f-b44a9255cce0%7E3ef809aa-be66-4eb0-872f-b44a9255cce0",
-   "rank": 6,
-   "prevRank": 6,
-   "rankDelta": 0,
-   "avgDelta": 0.04,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-7ef1f2",
-   "name": "K/DA转芬妮",
-   "tier": "A",
-   "grade": "A",
-   "avgPlacement": 4.15,
-   "top4Rate": 0.556,
-   "winRate": 0.218,
-   "sampleSize": 62300,
-   "core": [
-    "萨勒芬妮",
-    "古拉加斯",
-    "妮蔻"
-   ],
-   "board": [
-    "莉莉娅",
-    "古拉加斯",
-    "伊芙琳",
-    "蕾欧娜",
-    "妮蔻",
-    "阿狸",
-    "阿卡丽（K/DA）"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/kda-seraphine?team=lv7&from=%2F%23guide-card-patch-sample-block-0367-00000000-0000-4000-8000-000000000094%7E00000000-0000-4000-8000-000000000094",
    "rank": 7,
-   "prevRank": 7,
-   "rankDelta": 0,
-   "avgDelta": 0.05,
-   "trend": "keep"
+   "prevRank": 4,
+   "rankDelta": -3,
+   "avgDelta": -0.14,
+   "trend": "down"
   },
   {
    "id": "S19-classic-wr-16bbde",
    "name": "主宰塔莉垭&悠米",
    "tier": "A",
    "grade": "A",
-   "avgPlacement": 4.48,
-   "top4Rate": 0.509,
-   "winRate": 0.124,
-   "sampleSize": 701,
+   "avgPlacement": null,
+   "top4Rate": null,
+   "winRate": null,
+   "sampleSize": null,
    "core": [
     "塔莉垭",
     "扎克",
     "悠米"
    ],
    "board": [
-    "约里克",
     "布隆",
     "扎克",
-    "塔里克",
+    "约里克",
     "安妮",
     "艾克",
-    "悠米",
     "塔莉垭",
+    "塔里克",
+    "悠米",
     "蔚"
    ],
    "sourceUrl": "https://tftnotes.com/guides/juggernaut-taliyah?team=lv8&from=%2F%23guide-card-patch-juggernaut-taliyah-0d46e6e0-95ac-4126-8d1b-508ea1fbe121%7E0d46e6e0-95ac-4126-8d1b-508ea1fbe121",
    "rank": 8,
    "prevRank": 8,
    "rankDelta": 0,
-   "avgDelta": -0.13,
-   "trend": "keep"
-  },
-  {
-   "id": "S19-classic-wr-f357c0",
-   "name": "骑熊安妮",
-   "tier": "B",
-   "grade": "B",
-   "avgPlacement": 4.51,
-   "top4Rate": 0.495,
-   "winRate": 0.066,
-   "sampleSize": 666,
-   "core": [
-    "安妮",
-    "提伯斯",
-    "格温"
-   ],
-   "board": [
-    "提伯斯",
-    "希瓦娜",
-    "奎桑提",
-    "格温",
-    "伊莉丝",
-    "安妮",
-    "阿萝拉",
-    "拉克丝",
-    "梅尔"
-   ],
-   "sourceUrl": "https://tftnotes.com/guides/rider-annie?team=lv8-seven-ionic&from=%2F%23guide-card-patch-sample-block-0466-41eb2d7f-98a7-4ded-b81d-2f093efb6ec5%7E41eb2d7f-98a7-4ded-b81d-2f093efb6ec5",
-   "rank": 9,
-   "prevRank": 9,
-   "rankDelta": 0,
-   "avgDelta": -0.12,
+   "avgDelta": null,
    "trend": "keep"
   },
   {
@@ -328,11 +299,11 @@
     "蔚"
    ],
    "sourceUrl": "https://tftnotes.com/guides/ocean-ashe-lulu?team=lv6&from=%2F%23guide-card-patch-ocean-ashe-lulu-e2b6876c-da3d-4d8f-9561-c1e4bd502ca0%7Ee2b6876c-da3d-4d8f-9561-c1e4bd502ca0",
-   "rank": 10,
+   "rank": 9,
    "prevRank": 10,
-   "rankDelta": 0,
+   "rankDelta": 1,
    "avgDelta": null,
-   "trend": "keep"
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-f81e76",
@@ -360,11 +331,11 @@
     "崔斯特"
    ],
    "sourceUrl": "https://tftnotes.com/guides/juggernaut-graves?team=4-jugg-graves&from=%2F%23guide-card-patch-juggernaut-graves-00000000-0000-4000-8000-000000001261%7E00000000-0000-4000-8000-000000001261",
-   "rank": 11,
+   "rank": 10,
    "prevRank": 11,
-   "rankDelta": 0,
+   "rankDelta": 1,
    "avgDelta": null,
-   "trend": "keep"
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-1925d2",
@@ -392,11 +363,11 @@
     "梅尔"
    ],
    "sourceUrl": "https://tftnotes.com/guides/classical-jhin?team=lv8&from=%2F%23guide-card-patch-sample-block-0051-00000000-0000-4000-8000-000000000059%7E00000000-0000-4000-8000-000000000059",
-   "rank": 12,
+   "rank": 11,
    "prevRank": 12,
-   "rankDelta": 0,
+   "rankDelta": 1,
    "avgDelta": null,
-   "trend": "keep"
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-b89a0c",
@@ -415,20 +386,20 @@
    "board": [
     "孙悟空",
     "奎桑提",
+    "李青",
     "蕾欧娜",
     "蒙多医生",
-    "李青",
     "厄斐琉斯",
     "厄运小姐",
     "拉露恩",
     "迦娜"
    ],
    "sourceUrl": "https://tftnotes.com/guides/guofeng-xayah?team=95-lv9&from=%2F%23guide-card-patch-sample-block-0214-00000000-0000-4000-8000-000000000104%7E00000000-0000-4000-8000-000000000104",
-   "rank": 13,
+   "rank": 12,
    "prevRank": 13,
-   "rankDelta": 0,
+   "rankDelta": 1,
    "avgDelta": null,
-   "trend": "keep"
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-985e2e",
@@ -456,11 +427,43 @@
     "泽丽"
    ],
    "sourceUrl": "https://tftnotes.com/guides/lifeguard-renekton?team=lv8-ashe&from=%2F%23guide-card-patch-sample-block-0171-d78a44d5-edd8-4481-8efb-35333087cd33%7Ed78a44d5-edd8-4481-8efb-35333087cd33",
-   "rank": 14,
+   "rank": 13,
    "prevRank": 14,
-   "rankDelta": 0,
+   "rankDelta": 1,
    "avgDelta": null,
-   "trend": "keep"
+   "trend": "up"
+  },
+  {
+   "id": "S19-classic-wr-f357c0",
+   "name": "骑熊安妮",
+   "tier": "B",
+   "grade": "B",
+   "avgPlacement": null,
+   "top4Rate": null,
+   "winRate": null,
+   "sampleSize": null,
+   "core": [
+    "安妮",
+    "提伯斯",
+    "格温"
+   ],
+   "board": [
+    "提伯斯",
+    "希瓦娜",
+    "奎桑提",
+    "格温",
+    "伊莉丝",
+    "安妮",
+    "阿萝拉",
+    "拉克丝",
+    "梅尔"
+   ],
+   "sourceUrl": "https://tftnotes.com/guides/rider-annie?team=lv8-seven-ionic&from=%2F%23guide-card-patch-sample-block-0466-41eb2d7f-98a7-4ded-b81d-2f093efb6ec5%7E41eb2d7f-98a7-4ded-b81d-2f093efb6ec5",
+   "rank": 14,
+   "prevRank": 9,
+   "rankDelta": -5,
+   "avgDelta": null,
+   "trend": "down"
   }
  ]
 }
