@@ -145,18 +145,18 @@ def score_comp(board: dict, comp: dict, ctx: dict) -> dict:
             pivot_cost += rules.unit_price(u["cost"], 2)
 
     breakdown = {
-        "core_units": round(core_ratio, 3),
-        "trait_fit": round(trait_score, 3),
-        "item_reuse": round(item_score, 3),
+        "core_units": _round3(core_ratio),
+        "trait_fit": _round3(trait_score),
+        "item_reuse": _round3(item_score),
         "strength": _round3(_strength_norm(comp)),
         "augment_fit": augment_score,
-        "level_fit": round(level_score, 3),
-        "pivot": round(1.0 - min(1.0, pivot_cost / 40.0), 3),
+        "level_fit": _round3(level_score),
+        "pivot": _round3(1.0 - min(1.0, pivot_cost / 40.0)),
     }
     total = 0.0
     for k, w in WEIGHTS.items():
         total += breakdown[k] * w
-    total = round(max(0.0, min(1.0, total)), 4)
+    total = math.floor(max(0.0, min(1.0, total)) * 10000 + 0.5) / 10000
 
     # 可读理由
     reasons: list[str] = []

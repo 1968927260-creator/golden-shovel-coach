@@ -12,7 +12,9 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from urllib.parse import urljoin
 
 from .web_review import build_comp, fetch_text
@@ -45,6 +47,21 @@ def build_maps(payload: dict) -> tuple[dict, dict]:
         slug = _norm(aid.split(":")[-1].replace("DA_", ""))
         if slug:
             item_map[slug] = it["name"]
+    # 国服 payload 只给散件 + 部分成装；tftnotes 详情页用 TFT_Item_* 英文 slug，
+    # 用本地 cdragon 缓存补齐成装中文名（仅填 payload 没有的键，不覆盖国服译名）。
+    cdragon_cache = Path(__file__).resolve().parents[2] / "data" / "cache" / "cdragon_tft_zh_cn.json"
+    if cdragon_cache.exists():
+        try:
+            data = json.loads(cdragon_cache.read_text(encoding="utf-8"))
+            for it in data.get("items", []):
+                api = it.get("apiName") or ""
+                name = it.get("name") or ""
+                if api.startswith("TFT_Item_") and not api.endswith("Radiant") and name:
+                    slug = _norm(api)
+                    if slug:
+                        item_map.setdefault(slug, name)
+        except (OSError, ValueError):
+            pass
     return unit_map, item_map
 
 
@@ -102,7 +119,7 @@ def parse_guide(html: str, unit_map: dict, item_map: dict) -> list[dict]:
     body = body.split("</section>")[0] if "</section>" in body else body[:200_000]
 
     tokens = re.findall(
-        r'<img[^>]+src="/assets/(datatft/[^"]+-portrait\.(?:webp|jpg|png)|items/[^"]+\.webp)"[^>]*?(?:class="([^"]*)")?[^>]*/?>',
+        r'<img[^>]+src="/assets/(datatft/[^"]+-portrait\.(?:webp|jpg|png)|(?:compact/)?items/[^"]+\.webp)"[^>]*?(?:class="([^"]*)")?[^>]*/?>',
         body, re.S,
     )
     units: list[dict] = []
@@ -119,7 +136,7 @@ def parse_guide(html: str, unit_map: dict, item_map: dict) -> list[dict]:
                 continue
             pending = {"name": name, "star": 2, "items": []}
             units.append(pending)
-        elif src.startswith("items/") and pending:
+        elif "/items/" in src and pending:
             slug = _norm(src.rsplit("/", 1)[-1].rsplit(".", 1)[0])
             item = item_map.get(slug) or item_map.get(slug.replace("tftitem", ""))
             if item and item not in pending["items"] and len(pending["items"]) < 3:

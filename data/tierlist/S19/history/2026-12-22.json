@@ -1,7 +1,7 @@
 {
  "meta": {
   "season": "S19",
-  "fetchedAt": "2026-12-22 01:54",
+  "fetchedAt": "2026-12-22 14:51",
   "date": "2026-12-22",
   "source": "tftnotes",
   "count": 12,
@@ -12,17 +12,18 @@
    "C": 0
   },
   "diff": {
-   "up": 3,
-   "down": 4,
+   "up": 5,
+   "down": 3,
    "new": 4,
-   "gone": 9,
+   "gone": 8,
    "significant": true,
    "reasons": [
-    "新上榜：爵士乐天使史密奇、探戈爵士乐卡牌、爵士乐国风霞、四大触打击乐德莱文",
-    "掉榜：四主宰花式薇恩 · 薇恩派克、高能流行芬妮&炸弹、主宰寒冰、六舞者佛耶戈、双电子泽丽、四花式卡莎阿木木、救生员鳄鱼 · 扎克三追、爵士金克丝、编舞师阿狸拉露恩",
+    "新上榜：探戈爵士乐卡牌、爵士乐国风霞、安可塔莉垭&悠米、四大触打击乐德莱文",
+    "掉榜：双电子泽丽、主宰塔莉垭&悠米、骑熊安妮、高能流行芬妮&炸弹、主宰寒冰、六舞者佛耶戈、救生员鳄鱼 · 扎克三追、编舞师阿狸拉露恩",
     "前三换位：非主流奇亚娜伊芙琳→爵士乐天使史密奇→探戈爵士乐卡牌",
-    "上升：四主宰男枪(+2)、四古典烬(+2)、四国风霞(+2)",
-    "下降：安可塔莉垭&悠米(-3)、爵士派克兔牛(-3)、K/DA转芬妮(-3)、武器芬妮(-3)"
+    "上升：非主流奇亚娜伊芙琳(+4)、爵士乐天使史密奇(+1)、四主宰男枪(+3)、四古典烬(+3)",
+    "下降：爵士派克兔牛(-4)、K/DA转芬妮(-1)、武器芬妮(-4)",
+    "均名波动：非主流奇亚娜伊芙琳(+0.17)、武器芬妮(-0.19)"
    ]
   },
   "errors": []
@@ -53,10 +54,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/renegade-qiyana-evelynn?team=lv6&from=%2F%23guide-card-patch-renegade-qiyana-evelynn-3ef809aa-be66-4eb0-872f-b44a9255cce0%7E3ef809aa-be66-4eb0-872f-b44a9255cce0",
    "rank": 1,
-   "prevRank": 1,
-   "rankDelta": 0,
-   "avgDelta": 0.01,
-   "trend": "keep"
+   "prevRank": 5,
+   "rankDelta": 4,
+   "avgDelta": 0.17,
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-40b34e",
@@ -84,10 +85,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/jazz-smeech?team=lv8&from=%2F%23guide-card-patch-sample-block-0275-00000000-0000-4000-8000-000000000014%7E00000000-0000-4000-8000-000000000014",
    "rank": 2,
-   "prevRank": null,
-   "rankDelta": null,
-   "trend": "new",
-   "avgDelta": null
+   "prevRank": 3,
+   "rankDelta": 1,
+   "avgDelta": 0.0,
+   "trend": "up"
   },
   {
    "id": "S19-classic-wr-554a5e",
@@ -179,10 +180,10 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/juggernaut-taliyah?team=lv8&from=%2F%23guide-card-patch-juggernaut-taliyah-0d46e6e0-95ac-4126-8d1b-508ea1fbe121%7E0d46e6e0-95ac-4126-8d1b-508ea1fbe121",
    "rank": 5,
-   "prevRank": 2,
-   "rankDelta": -3,
-   "avgDelta": -0.05,
-   "trend": "down"
+   "prevRank": null,
+   "rankDelta": null,
+   "trend": "new",
+   "avgDelta": null
   },
   {
    "id": "S19-classic-wr-0d64dc",
@@ -211,9 +212,9 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/jazz-pyke-aurora?team=lv8&from=%2F%23guide-card-patch-sample-block-1090-00000000-0000-4000-8000-000000001241%7E00000000-0000-4000-8000-000000001241",
    "rank": 6,
-   "prevRank": 3,
-   "rankDelta": -3,
-   "avgDelta": -0.01,
+   "prevRank": 2,
+   "rankDelta": -4,
+   "avgDelta": -0.1,
    "trend": "down"
   },
   {
@@ -241,9 +242,9 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/kda-seraphine?team=lv6&from=%2F%23guide-card-patch-sample-block-0367-00000000-0000-4000-8000-000000000094%7E00000000-0000-4000-8000-000000000094",
    "rank": 7,
-   "prevRank": 4,
-   "rankDelta": -3,
-   "avgDelta": 0.01,
+   "prevRank": 6,
+   "rankDelta": -1,
+   "avgDelta": -0.03,
    "trend": "down"
   },
   {
@@ -270,9 +271,9 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/bodyguard-jax-seraphine?team=lv6&from=%2F%23guide-card-patch-bodyguard-jax-seraphine-ffb93b66-c3cc-4630-8cf4-fef7a19055ee%7Effb93b66-c3cc-4630-8cf4-fef7a19055ee",
    "rank": 8,
-   "prevRank": 5,
-   "rankDelta": -3,
-   "avgDelta": 0.02,
+   "prevRank": 4,
+   "rankDelta": -4,
+   "avgDelta": -0.19,
    "trend": "down"
   },
   {
@@ -302,8 +303,8 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/juggernaut-graves?team=4-jugg-graves&from=%2F%23guide-card-patch-juggernaut-graves-00000000-0000-4000-8000-000000001261%7E00000000-0000-4000-8000-000000001261",
    "rank": 9,
-   "prevRank": 11,
-   "rankDelta": 2,
+   "prevRank": 12,
+   "rankDelta": 3,
    "avgDelta": null,
    "trend": "up"
   },
@@ -334,8 +335,8 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/classical-jhin?team=lv8&from=%2F%23guide-card-patch-sample-block-0051-00000000-0000-4000-8000-000000000059%7E00000000-0000-4000-8000-000000000059",
    "rank": 10,
-   "prevRank": 12,
-   "rankDelta": 2,
+   "prevRank": 13,
+   "rankDelta": 3,
    "avgDelta": null,
    "trend": "up"
   },
@@ -366,8 +367,8 @@
    ],
    "sourceUrl": "https://tftnotes.com/guides/guofeng-xayah?team=lv9-miss-fortune&from=%2F%23guide-card-patch-sample-block-0214-00000000-0000-4000-8000-000000000070%7E00000000-0000-4000-8000-000000000070",
    "rank": 11,
-   "prevRank": 13,
-   "rankDelta": 2,
+   "prevRank": 14,
+   "rankDelta": 3,
    "avgDelta": null,
    "trend": "up"
   },
